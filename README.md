@@ -30,7 +30,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 
 
-[^DEFINING-BROWSERS]: The set of targetable browsers is defined by their bundle IDs. By default, Linkler targets Waterfox ("net.waterfox.waterfox"), Helium ("net.imput.helium"), Safari ("com.apple.safari"), and Chrome ("com.google.chrome"). See “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below. Note there that some of Linkler’s functionalities (capturing the current URL of the active browser and opening all bookmarks of a folder into a single browser window) require browser-specific magic that Linkler has implemented only for these four browsers. Thus, while most of Linkler’s functionality can be extended to additional browsers by a single `defaults write` command (see “Add or remove browsers as targets for opening bookmark” below), capturing a browser’s current URLs and opening a folder of bookmarks in a single browser window would require browser-specific modifications in Linkler. Feel free to fork and ask Codex, Claude, etc. to make the necessary modifications.
+[^DEFINING-BROWSERS]: The set of targetable browsers is defined by their bundle IDs. By default, Linkler targets Waterfox ("net.waterfox.waterfox"), Helium ("net.imput.helium"), Safari ("com.apple.safari"), and Chrome ("com.google.chrome"). See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks).”)
 
 [^CONFIGURE_HOTKEY]: This hotkey can be changed in the **Shortcut** tab of Linkler’s settings. (Linkler’s settings can be accessed (a) from Linkler’s **Linkler** menu, (b) from Linkler’s menu-bar pulldown menu, or (c) by typing ⌘, when Linkler is the active app.)
 
@@ -92,13 +92,13 @@ Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows 
 
 ## Add or remove browsers as targets for opening bookmarks
 
-By default, Linkler lets you open bookmarks in the following browsers, specified by their bundle IDs:
+The set of targetable browsers is defined by their bundle IDs. By default, Linkler lets you open bookmarks in the following browsers, specified by their bundle IDs:
 - Chrome ("com.google.chrome")
 - Helium ("net.imput.helium")
 - Safari ("com.apple.safari")
 - Waterfox ("net.waterfox.waterfox")
 
-You can change the list of targetable browsers using the terminal, using the following command as a model:[^FIND_BUNDLE_ID]
+You can change the list of targetable browsers using the terminal, using the following command as a model:[^BACKSLASH_LINE_ENDS]
 ```sh
 defaults write com.virtualperfection.linkler BrowserBundleIDs -array \
   com.google.Chrome \
@@ -106,11 +106,14 @@ defaults write com.virtualperfection.linkler BrowserBundleIDs -array \
   com.apple.Safari \
   net.waterfox.waterfox
 ```
+by adding the bundle ID of a different browser,[^FIND_BUNDLE_ID] or deleting the bundle ID of a browser you want to remove from the list.
 
 > [!IMPORTANT]
-> Linkler currently supports (a) opening an entire folder of bookmarks into a single browser window and (b) capturing the active tab of the active browser **only for Chrome, Helium, Safari, and Waterfox**.[^BROWSER_COMPATIBILITY_ISSUES] Thus, while most of Linkler’s functionality can be extended to additional browsers by a single `defaults write` command, capturing a browser’s current URLs and opening a folder of bookmarks in a single browser window would require browser-specific modifications in Linkler. Feel free to fork and ask Codex, Claude, etc.
+> Linkler currently supports (a) opening an entire folder of bookmarks into a single browser window and (b) capturing the active tab of the active browser **only for Chrome, Helium, Safari, and Waterfox**.[^BROWSER_COMPATIBILITY_ISSUES] Thus, while most of Linkler’s functionality can be extended to additional browsers by a single `defaults write` command, capturing a browser’s current URLs and opening a folder of bookmarks in a single browser window would require browser-specific modifications in Linkler. Feel free to fork and ask Codex, Claude, etc. to make the necessary modifications.
 
-[^FIND_BUNDLE_ID]: You’ll need the bundle ID of any browser you want to add. Either (a) see “[Get the bundle ID for a Mac app](https://support.apple.com/guide/deployment/get-the-bundle-id-for-a-mac-app-dep0af2cd611/web),” Apple Platform Development, or (b) in the terminal, `mdls -name kMDItemCFBundleIdentifier -r /Applications/Safari.app`, where `/Applications/Safari.app` would be replaced by the path to the browser you want to add.
+[^BACKSLASH_LINE_ENDS]: The backslash (“\”) at the end of each line allows the command to continue to the next line. The backslash must be the last character on the line: no whitespace character may follow it.
+
+[^FIND_BUNDLE_ID]: You’ll need the bundle ID of any browser you want to add. Either (a) see “[Get the bundle ID for a Mac app](https://support.apple.com/guide/deployment/get-the-bundle-id-for-a-mac-app-dep0af2cd611/web),” Apple Platform Development, or (b) in the terminal, the following command prints the bundle ID: `mdls -name kMDItemCFBundleIdentifier -r /Applications/Safari.app`, where `/Applications/Safari.app` would be replaced by the path to the browser you want to add.
 
 [^BROWSER_COMPATIBILITY_ISSUES]: To bookmark the current tab, Linkler uses (a) a browser-specific AppleScript for Safari, Chrome, and Helium and (b) macOS Accessibility to read the URL and title of the current tab for Waterfox. For opening all bookmarks in a folder in a single browser window, Linkler uses (a) Apple Events for Safari, Chrome, and Helium and (b) macOS Accessibility for Waterfox.
 
