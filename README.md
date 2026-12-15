@@ -22,11 +22,11 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
 		- Using Linkler’s menu-bar pulldown menu, you can control where the new bookmark is stored: Within that pulldown menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.[^BROWSER_MUST_BE_ACTIVE_APP]
 	- Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** function.)[^POST-IMPORT_CLEANUP]
-	- Subscribe to one or more Markdown files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality.
+	- Subscribe to one or more Markdown files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality. (See “[Subscriptions](#subscriptions)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply Markdown files—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
-	- By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[CHANGE_CONFIG_PATH_WITH_TERMINAL] However, the user can subscribe to a bookmark-collection Markdown file anywhere.
+	- By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[^CHANGE_CONFIG_PATH_WITH_TERMINAL] Nevertheless, the user can subscribe to a bookmark-collection Markdown file anywhere, not just the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
 	- Each top-level folder of bookmarks corresponds to a single Markdown file. The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file. Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
-- Linkler uses native SwiftUI menus and windows and targets macOS 14 and later (however, I have tested it only in macOS 27 Golden Gate).
+- Linkler uses native SwiftUI menus and windows and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.)
 
 
 
@@ -38,7 +38,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 [^POST-IMPORT_CLEANUP]: When browsers export their bookmarks, they often add one or two higher-level wrapping folders that bury the ones you care about. You can elevate the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension.
 
-[^CHANGE_CONFIG_PATH_WITH_TERMINAL]: This directory can be changed in the terminal with `defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/Linkler`
+[^CHANGE_CONFIG_PATH_WITH_TERMINAL]: This directory can also be changed in the terminal with `defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/Linkler`
 
 ## Subscriptions
 
