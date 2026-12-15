@@ -10,14 +10,18 @@ A macOS browser-independent bookmark-management app inspired by the UI and funct
 Rather than create and store bookmarks specifically in a particular browser, create and store them in Linkler, from which you can open them in any browser you want from Linker’s menu-bar pulldown menu.
 
 ## Features
-- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser[^DEFINING-BROWSERS] from either (a) the menu-bar pulldown menu or (b) the bookmark-management window (accessed either (a) from the application menu: **Window » Manage Bookmarks…** or (b) from the menu-bar pulldown menu **Manage Bookmarks…** item).
+- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser[^DEFINING-BROWSERS] from either
+	- the menu-bar pulldown menu or
+	- the bookmark-management window, accessed either from:
+		- the application menu: **Window » Manage Bookmarks…**
+		- the menu-bar pulldown menu **Manage Bookmarks…** item.
 - Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop.
 - Bookmarks and bookmark collections can be added by:
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL, using the bookmark-management window. (Right-click on any folder in the bookmark-management window and choose **New Bookmark…**.)
-	- Bookmarking the current URL displayed in a browser:
+	- Bookmarking the current URL that is displayed by a browser:
 		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
-		- Using Linkler’s menu-bar pulldown menu, you can control where the new bookmark is stored: Navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.[^BROWSER_MUST_BE_ACTIVE_APP]
-	- Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** function.)
+		- Using Linkler’s menu-bar pulldown menu, you can control where the new bookmark is stored: Within that pulldown menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.[^BROWSER_MUST_BE_ACTIVE_APP]
+	- Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** function.)[^POST-IMPORT_CLEANUP]
 	- Subscribe to one or more Markdown files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality.
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply Markdown files—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
 	- By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[CHANGE_CONFIG_PATH_WITH_TERMINAL] However, the user can subscribe to a bookmark-collection Markdown file anywhere.
@@ -26,11 +30,13 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 
 
-[^DEFINING-BROWSERS]: The set of targetable browsers is defined by their bundle IDs. By default, Linkler targets Waterfox ("net.waterfox.waterfox"), Helium ("net.imput.helium"), Safari ("com.apple.safari"), and Chrome ("com.google.chrome"). See “Add or remove browsers as targets for opening bookmarks” below. Note there that some of Linkler’s functionalities (capturing the current URL of the active browser and opening all bookmarks of a folder into a single browser window) require browser-specific magic that Linkler has implemented only for these four browsers. Thus, while most of Linkler’s functionality can be extended to additional browsers by a single `defaults write` command (see “Add or remove browsers as targets for opening bookmark” below), capturing a browser’s current URLs and opening a folder of bookmarks in a single browser window would require browser-specific modifications in Linkler. Feel free to fork and ask Codex, Claude, etc.
+[^DEFINING-BROWSERS]: The set of targetable browsers is defined by their bundle IDs. By default, Linkler targets Waterfox ("net.waterfox.waterfox"), Helium ("net.imput.helium"), Safari ("com.apple.safari"), and Chrome ("com.google.chrome"). See “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below. Note there that some of Linkler’s functionalities (capturing the current URL of the active browser and opening all bookmarks of a folder into a single browser window) require browser-specific magic that Linkler has implemented only for these four browsers. Thus, while most of Linkler’s functionality can be extended to additional browsers by a single `defaults write` command (see “Add or remove browsers as targets for opening bookmark” below), capturing a browser’s current URLs and opening a folder of bookmarks in a single browser window would require browser-specific modifications in Linkler. Feel free to fork and ask Codex, Claude, etc. to make the necessary modifications.
 
-[^CONFIGURE_HOTKEY]: This hotkey can be changed in Linkler’s settings. (Linkler’s settings can be accessed (a) from Linkler’s **Linkler** menu, (b) from Linkler’s menu-bar pulldown menu, or (c) by typing ⌘, when Linkler is the active app.)
+[^CONFIGURE_HOTKEY]: This hotkey can be changed in the **Shortcut** tab of Linkler’s settings. (Linkler’s settings can be accessed (a) from Linkler’s **Linkler** menu, (b) from Linkler’s menu-bar pulldown menu, or (c) by typing ⌘, when Linkler is the active app.)
 
 [^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s menu-bar pulldown menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window.)
+
+[^POST-IMPORT_CLEANUP]: When browsers export their bookmarks, they often add one or two higher-level wrapping folders that bury the ones you care about. You can elevate the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension.
 
 [^CHANGE_CONFIG_PATH_WITH_TERMINAL]: This directory can be changed in the terminal with `defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/Linkler`
 
@@ -51,7 +57,7 @@ In that directory, create `0_Linkler_list_of_subscriptions.jsonl`. Put one JSON 
 "Reference.md"
 ```
 
-Use **Subscribe…** in the manager toolbar or the blank-area context menu to select an existing Markdown file. Move any paths from the old `BookmarkPaths` array into this file. Linkler checks subscriptions and bookmark files at launch, when the menu-bar menu opens, when the bookmark manager comes forward, and on Refresh. On launch, Linkler creates a missing list with a commented template. An empty list opens an empty manager. Linkler loads the available files and lists subscription problems in one warning. Files you can read but cannot write show **Editing disabled**.
+Use **Subscribe…** in the manager toolbar or the blank-area context menu to select an existing Markdown file. Linkler checks subscriptions and bookmark files at launch, when the menu-bar menu opens, when the bookmark manager comes forward, and on Refresh. On launch, if there is no subscriptions file, Linkler creates one from a commented template. An empty subscriptions list opens an empty manager. Linkler loads the available files and lists subscription problems in one warning. Files you can read but cannot write show **Editing disabled**.
 
 To override the built-in browser list:
 
