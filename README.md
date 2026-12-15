@@ -10,6 +10,11 @@ A macOS browser-independent bookmark-management app inspired by the UI and funct
 Rather than create and store bookmarks specifically in a particular browser, create and store them in Linkler, from which you can open them in any browser you want from Linker’s menu-bar pulldown menu.
 
 ## Features
+- Linkler presents to the user two primary UI elements:
+	- a menu-bar extra popdown menu, labeled by an icon of an outline of a bookmark ribbon with a V-shaped notch at the bottom: <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
+	- a window-management window that can be displayed by the user either from:
+		- the application menu: **Window » Manage Bookmarks…**
+		- the menu-bar pulldown menu **Manage Bookmarks…** item.
 - A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser[^DEFINING-BROWSERS] from either
 	- the menu-bar pulldown menu or
 	- the bookmark-management window, accessed either from:
@@ -30,7 +35,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 
 
-[^DEFINING-BROWSERS]: The set of targetable browsers is defined by their bundle IDs. By default, Linkler targets Waterfox ("net.waterfox.waterfox"), Helium ("net.imput.helium"), Safari ("com.apple.safari"), and Chrome ("com.google.chrome"). See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks).”)
+[^DEFINING-BROWSERS]: By default, Linkler targets Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks).”)
 
 [^CONFIGURE_HOTKEY]: This hotkey can be changed in the **Shortcut** tab of Linkler’s settings. (Linkler’s settings can be accessed (a) from Linkler’s **Linkler** menu, (b) from Linkler’s menu-bar pulldown menu, or (c) by typing ⌘, when Linkler is the active app.)
 
