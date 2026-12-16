@@ -5,9 +5,10 @@
 - [Populate Linkler with bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#populate-linkler-with-bookmarks)
 
 	- [Import bookmarks exported from a browser](https://github.com/jimratliff/linkler/blob/main/README.md#import-bookmarks-exported-from-a-browser)
-	- [Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)
+
 
 	- [Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
+	- [Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)
 - [Open bookmark(s) in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-bookmarks-in-a-browser)
 	- [Open a bookmark in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-a-bookmark-in-a-browser)
 	- [Open a folder of bookmark in a browsers](https://github.com/jimratliff/linkler/blob/main/README.md#open-a-folder-of-bookmark-in-a-browsers)
@@ -62,7 +63,51 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 ## Populate Linkler with bookmarks
 
+### Manually add a bookmark
 
+### Quickly bookmark a webpage or webpages currently open in a browser
+
+[^BROWSER_MUST_BE_ACTIVE_APP]
+		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
+		- Using Linkler’s status menu, you can control where the new bookmark is stored: Within that status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
+
+Press **Control–Option–Command–B** from a supported browser to save its active tab in **Quick Links**. Linkler maintains this last folder in `Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
+
+Change the shortcut in **Linkler → Settings**, or run a command such as:
+
+```sh
+defaults write com.virtualperfection.linkler QuickBookmarkHotKey -string 'control+option+command+B'
+```
+
+Use a letter or digit and include Control or Command. Option and Shift are also available. Refresh or relaunch Linkler after changing this key in Terminal.
+
+In the menu-bar extra, choose a writable folder while a supported browser is active, then choose **Bookmark All Tabs in Current Window** to add the window’s tabs in order. Browser-internal pages with unsupported URL schemes are skipped. Waterfox may briefly select each tab to read it and then restore the original selection.
+
+
+
+
+
+###  Import bookmarks exported from a browser
+
+Choose **File → Import Bookmarks…** and select an HTML bookmark export. Linkler creates a new subscribed Markdown file named after the export and preserves its folder hierarchy. It imports HTTP, HTTPS, and absolute file URLs and skips browser-specific metadata. Imports beyond Markdown’s six heading levels stop with an error.
+
+[^POST-IMPORT_CLEANUP]
+
+[^POST-IMPORT_CLEANUP]: When browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
+
+### Organize and reorganize bookmarks
+
+Use **Add Folder…** in the manager toolbar to create and subscribe to a top-level Markdown file in the configuration directory. If the filename is taken, Linkler adds a number. Use **Add Folder…** in a folder’s context menu to create a subfolder. Use **Delete Bookmark…** to remove a link. Use **Delete Folder…** to remove a subfolder and its contents. Use **Unsubscribe…** on a top-level folder to remove its entry from this subscription list while preserving the shared Markdown file.
+
+Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows to place an item before another of the same kind. For subfolders, drop near the top or bottom edge of another subfolder’s row to place it before or after that folder, or drop in the middle to nest it. Drag top-level folders between other top-level rows to reorder subscriptions. Drop a subfolder between top-level rows or below the last folder to move it to its own subscribed Markdown file. The Markdown format stores a folder’s direct bookmarks before its subfolder headings.
+
+## Open bookmark(s) in a browser
+
+### Open a bookmark in a browser
+
+### Open a folder of bookmark in a browsers
+
+## Advanced topics
 
 ### Linkler bookmark-collection files
 
@@ -111,28 +156,6 @@ Use **Subscribe…** in the manager toolbar or the blank-area context menu to se
 
 Use a level-one heading on the first line, levels two through six for subfolders, and standalone Markdown links (optionally prefixed with a dash or asterisk). An empty file appears under its filename. Its first edit creates a level-one heading. Use **Add Folder…** on a writable folder to create a subfolder in the same Markdown file. Each folder’s **Open All** applies to its direct links. Refresh reloads the configured files and preferences. Editing an existing bookmark rereads its file before saving and replaces that bookmark’s line atomically.
 
-###  Import bookmarks exported from a browser
-
-Choose **File → Import Bookmarks…** and select an HTML bookmark export. Linkler creates a new subscribed Markdown file named after the export and preserves its folder hierarchy. It imports HTTP, HTTPS, and absolute file URLs and skips browser-specific metadata. Imports beyond Markdown’s six heading levels stop with an error.
-
-[^POST-IMPORT_CLEANUP]
-
-[^POST-IMPORT_CLEANUP]: When browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
-
-### Organize and reorganize bookmarks
-
-Use **Add Folder…** in the manager toolbar to create and subscribe to a top-level Markdown file in the configuration directory. If the filename is taken, Linkler adds a number. Use **Add Folder…** in a folder’s context menu to create a subfolder. Use **Delete Bookmark…** to remove a link. Use **Delete Folder…** to remove a subfolder and its contents. Use **Unsubscribe…** on a top-level folder to remove its entry from this subscription list while preserving the shared Markdown file.
-
-Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows to place an item before another of the same kind. For subfolders, drop near the top or bottom edge of another subfolder’s row to place it before or after that folder, or drop in the middle to nest it. Drag top-level folders between other top-level rows to reorder subscriptions. Drop a subfolder between top-level rows or below the last folder to move it to its own subscribed Markdown file. The Markdown format stores a folder’s direct bookmarks before its subfolder headings.
-
-## Open bookmark(s) in a browser
-
-### Open a bookmark in a browser
-
-### Open a folder of bookmark in a browsers
-
-## Advanced topics
-
 ### Add or remove browsers as targets for opening bookmarks
 
 The set of targetable browsers is defined by their bundle IDs. By default, Linkler lets you open bookmarks in the following browsers, specified by their bundle IDs:
@@ -165,23 +188,7 @@ To restore the default set of targetable browsers:
 defaults delete com.virtualperfection.linkler BrowserBundleIDs
 ```
 
-### Quickly bookmark a webpage or webpages currently open in a browser
 
-[^BROWSER_MUST_BE_ACTIVE_APP]
-		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
-		- Using Linkler’s status menu, you can control where the new bookmark is stored: Within that status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
-
-Press **Control–Option–Command–B** from a supported browser to save its active tab in **Quick Links**. Linkler maintains this last folder in `Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
-
-Change the shortcut in **Linkler → Settings**, or run a command such as:
-
-```sh
-defaults write com.virtualperfection.linkler QuickBookmarkHotKey -string 'control+option+command+B'
-```
-
-Use a letter or digit and include Control or Command. Option and Shift are also available. Refresh or relaunch Linkler after changing this key in Terminal.
-
-In the menu-bar extra, choose a writable folder while a supported browser is active, then choose **Bookmark All Tabs in Current Window** to add the window’s tabs in order. Browser-internal pages with unsupported URL schemes are skipped. Waterfox may briefly select each tab to read it and then restore the original selection.
 
 ## Developer topics
 ### Build
