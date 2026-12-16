@@ -54,7 +54,9 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 [^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY]: If the Markdown file is empty, an empty folder of bookmarks is created and its name is the filename of the empty Markdown file (sans extension). A later-provided level-1 heading different from the filename would rename the folder next time it reads the file.
 
-## Selected topics
+## Populate Linkler with bookmarks
+
+
 
 ### Linkler bookmark-collection files
 
@@ -111,15 +113,19 @@ Choose **File → Import Bookmarks…** and select an HTML bookmark export. Link
 
 [^POST-IMPORT_CLEANUP]: When browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
 
-### Open a bookmark in a browser
-
-### Open a folder of bookmark in a browsers
-
 ### Organize and reorganize bookmarks
 
 Use **Add Folder…** in the manager toolbar to create and subscribe to a top-level Markdown file in the configuration directory. If the filename is taken, Linkler adds a number. Use **Add Folder…** in a folder’s context menu to create a subfolder. Use **Delete Bookmark…** to remove a link. Use **Delete Folder…** to remove a subfolder and its contents. Use **Unsubscribe…** on a top-level folder to remove its entry from this subscription list while preserving the shared Markdown file.
 
 Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows to place an item before another of the same kind. For subfolders, drop near the top or bottom edge of another subfolder’s row to place it before or after that folder, or drop in the middle to nest it. Drag top-level folders between other top-level rows to reorder subscriptions. Drop a subfolder between top-level rows or below the last folder to move it to its own subscribed Markdown file. The Markdown format stores a folder’s direct bookmarks before its subfolder headings.
+
+## Open bookmark(s) in a browser
+
+### Open a bookmark in a browser
+
+### Open a folder of bookmark in a browsers
+
+## Advanced
 
 ### Add or remove browsers as targets for opening bookmarks
 
