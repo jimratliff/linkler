@@ -106,11 +106,11 @@ Use **Add Folder…** in the manager toolbar to create and subscribe to a top-le
 
 Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows to place an item before another of the same kind. For subfolders, drop near the top or bottom edge of another subfolder’s row to place it before or after that folder, or drop in the middle to nest it. Drag top-level folders between other top-level rows to reorder subscriptions. Drop a subfolder between top-level rows or below the last folder to move it to its own subscribed Markdown file. The Markdown format stores a folder’s direct bookmarks before its subfolder headings.
 
-## Open bookmark(s) in a browser
+## Open bookmark(s) in the default browser or a chosen browser
 
-### Open a bookmark in a browser
+### Open a bookmark in the default browser or a chosen browser
 
-### Open a folder of bookmarks in a single browser window
+### Open a folder of bookmarks in the default browser or a chosen browser
 
 ## Advanced topics
 
