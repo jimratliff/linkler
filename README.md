@@ -23,7 +23,7 @@
 ## Overview
 Linkler is a native-macOS browser-independent bookmark-management app inspired by the UI and functionality of Otto Bruni’s [Bookmark Bar](https://www.8mobile.org/bookmarkbar/), but aimed at a very specific, perhaps idiosyncratic, use case:
 - Multiple users, each of whom wants to subscribe to a user-specific subset of shared bookmark collections—in addition to creating and opening the user’s private bookmarks.
-- Each user’s set of Linkler bookmark collections should be able to be synced across Macs by specifying the user’s Linkler configuration directory to reside in a cloud-syncing directory (e.g., Dropbox).
+- Each user’s set of Linkler bookmark collections should be able to be synced across Macs by placeing the user’s Linkler configuration directory in a cloud-syncing directory (e.g., Dropbox).
 - Configuration of both Linkler and its associated bookmark collections should be amenable to declarative automation.[^DECLARATIVE-AUTOMATION]
 
 [^DECLARATIVE-AUTOMATION]: In my case, I use [GenoMac-user](https://github.com/jimratliff/GenoMac-user) to automate the configuration of these users.
@@ -33,11 +33,11 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 ## Features
 - Linkler presents to the user three primary UI elements:
 	- a status menu (i.e., in the right-most side of the menu bar), labeled by an icon of an outline of a bookmark ribbon with a V-shaped notch at the bottom: <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
-	- a window-management window that can be displayed by the user either from:
+	- a bookmark-management window that can be displayed by the user either from:
 		- the application menu: **Window » Manage Bookmarks…**
 		- the status menu’s **Manage Bookmarks…** item.
 	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
-- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either the status menu or the bookmark-management window. (See “Open a bookmark in a browser” below. TODO: LINK NEEDED)
+- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either the status menu or the bookmark-management window. (See “[Open bookmark(s) in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-bookmarks-in-a-browser)” below.)
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
 - Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop. See “[Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)” below.
 - Bookmarks and bookmark collections can be added by:
