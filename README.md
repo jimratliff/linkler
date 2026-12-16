@@ -10,7 +10,7 @@
 	- [Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)
 - [Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)
 	- [Open a bookmark in the default browser or a chosen browser](#open-a-bookmark-in-the-default-browser-or-a-chosen-browser)
-	- [Open a folder of bookmarks in a single browser window](#open-a-folder-of-bookmarks-in-a-single-browser-window)
+	- [Open a folder of bookmarks in a single browser window](#open-a-folder-of-bookmarks-in-a-single-window-of-the-default-browser-or-a-chosen-browser)
 - [Advanced topics](#advanced-topics) 
 	- [Linkler bookmark-collection files](#linkler-bookmark-collection-files)
 	- [Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list)
