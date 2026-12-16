@@ -27,7 +27,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
 		- Using Linkler’s status menu, you can control where the new bookmark is stored: Within that status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 	- Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** command.)[^POST-IMPORT_CLEANUP]
-	- Subscribe to one or more Markdown files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality. (See “[Subscriptions](#subscriptions)” below.)
+	- Subscribing to one or more Linkler bookmark-collection files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality. (See “[Subscriptions](#subscriptions)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply Markdown files—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
 	- By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[^CHANGE_CONFIG_PATH_WITH_TERMINAL] Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
 	- Each top-level folder of bookmarks corresponds to a single Markdown file. The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file.[^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY] Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
@@ -46,7 +46,9 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 ## Selected topics
 
-### Subscriptions
+### Linkler bookmark-collection files
+
+### Subscriptions and the Linker subscription list
 Subscriptions allow a user to define some or all of the user’s bookmarks by specifying one of more Markdown files of bookmarks to subscribe to. By subscribing to a Markdown file of bookmarks:
 - The user will receive any changes to the bookmarks in that file either (a) when Linkler launches, (b) whenever the user chooses Linkler’s **Refresh** command,[^REFRESH] or (c) whenever the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, which automatically triggers a **Refresh**..
 - If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the appropriate Markdown file so that other users that subscribe to that Markdown file will also see those changes to bookmark. (This assumes that the user has write permissions for that Markdown file.)
@@ -77,14 +79,7 @@ In that directory, create `0_Linkler_list_of_subscriptions.jsonl`. Put one JSON 
 
 Use **Subscribe…** in the manager toolbar or the blank-area context menu to select an existing Markdown file. Linkler checks subscriptions and bookmark files at launch, when the menu-bar menu opens, when the bookmark manager comes forward, and on Refresh. On launch, if there is no subscriptions file, Linkler creates one from a commented template. An empty subscriptions list opens an empty manager. Linkler loads the available files and lists subscription problems in one warning. Files you can read but cannot write show **Editing disabled**.
 
-To override the built-in browser list:
 
-```sh
-defaults write com.virtualperfection.linkler BrowserBundleIDs -array \
-  com.google.chrome net.imput.helium com.apple.safari net.waterfox.waterfox
-```
-
-The explicit browser menu shows eligible installed browsers. The default-browser command follows macOS.
 
 ## Markdown
 
@@ -98,17 +93,17 @@ The explicit browser menu shows eligible installed browsers. The default-browser
 
 Use a level-one heading on the first line, levels two through six for subfolders, and standalone Markdown links (optionally prefixed with a dash or asterisk). An empty file appears under its filename. Its first edit creates a level-one heading. Use **Add Folder…** on a writable folder to create a subfolder in the same Markdown file. Each folder’s **Open All** applies to its direct links. Refresh reloads the configured files and preferences. Editing an existing bookmark rereads its file before saving and replaces that bookmark’s line atomically.
 
-## Import browser bookmarks
+### Import browser bookmarks
 
 Choose **File → Import Bookmarks…** and select an HTML bookmark export. Linkler creates a new subscribed Markdown file named after the export and preserves its folder hierarchy. It imports HTTP, HTTPS, and absolute file URLs and skips browser-specific metadata. Imports beyond Markdown’s six heading levels stop with an error.
 
-## Organize bookmarks
+### Organize bookmarks
 
 Use **Add Folder…** in the manager toolbar to create and subscribe to a top-level Markdown file in the configuration directory. If the filename is taken, Linkler adds a number. Use **Add Folder…** in a folder’s context menu to create a subfolder. Use **Delete Bookmark…** to remove a link. Use **Delete Folder…** to remove a subfolder and its contents. Use **Unsubscribe…** on a top-level folder to remove its entry from this subscription list while preserving the shared Markdown file.
 
 Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows to place an item before another of the same kind. For subfolders, drop near the top or bottom edge of another subfolder’s row to place it before or after that folder, or drop in the middle to nest it. Drag top-level folders between other top-level rows to reorder subscriptions. Drop a subfolder between top-level rows or below the last folder to move it to its own subscribed Markdown file. The Markdown format stores a folder’s direct bookmarks before its subfolder headings.
 
-## Add or remove browsers as targets for opening bookmarks
+### Add or remove browsers as targets for opening bookmarks
 
 The set of targetable browsers is defined by their bundle IDs. By default, Linkler lets you open bookmarks in the following browsers, specified by their bundle IDs:
 - Chrome ("com.google.chrome")
