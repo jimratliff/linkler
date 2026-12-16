@@ -143,7 +143,7 @@ struct QuickBookmarkSettings: View {
                     }
                 }
             }
-            Text("The global shortcut saves the active browser tab to Quick Links.")
+            Text("The global shortcut saves the active browser tab to \(Subscriptions.quickLinksName).")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let error = hotKey.error {

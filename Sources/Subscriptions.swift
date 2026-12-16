@@ -3,7 +3,7 @@ import Foundation
 struct Subscriptions {
     static let filename = "0_Linkler_list_of_subscriptions.jsonl"
     static let pathKey = "ConfigPath"
-    static let quickLinksName = "Quick Links"
+    static let quickLinksName = "⚡️ Quick Links"
 
     var quickLinksURL: URL {
         listURL.deletingLastPathComponent().appending(path: Self.quickLinksName + ".md").standardizedFileURL

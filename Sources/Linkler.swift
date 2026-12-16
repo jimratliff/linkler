@@ -138,7 +138,7 @@ final class Library {
         guard !isCapturing, let browser = captureBrowser else { return }
         refreshIfChanged()
         guard let file = files.last, isQuickLinks(file) else {
-            auxiliaryWindows.showError("Couldn’t Save Quick Bookmark", "Linkler couldn’t open Quick Links.md in the configuration folder.")
+            auxiliaryWindows.showError("Couldn’t Save Quick Bookmark", "Linkler couldn’t open \(Subscriptions.quickLinksName).md in the configuration folder.")
             return
         }
         await bookmarkCurrentPage(in: file.root, file: file, browser: browser)

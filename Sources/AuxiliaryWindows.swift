@@ -77,7 +77,7 @@ private struct ConfigurationSettings: View {
                     .labelsHidden()
                 Button("Choose…", action: chooseFolder)
             }
-            Text("Linkler reads its subscription list and stores Quick Links in this folder.")
+            Text("Linkler reads its subscription list and stores \(Subscriptions.quickLinksName) in this folder.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let error {
