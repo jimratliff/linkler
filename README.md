@@ -6,7 +6,7 @@
 	- [Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
 	- [Manually add a bookmark](#manually-add-a-bookmark)
 	- [Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)
-	- Subscribe to an existing Linkler bookmark collection
+	- [Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)
 	- [Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)
 - [Open bookmark(s) in a browser](#open-bookmarks-in-a-browser)
 	- [Open a bookmark in a browser](#open-a-bookmark-in-a-browser)
@@ -16,8 +16,8 @@
 	- [Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list)
 	- [The user’s Linkler directory](#the-users-linkler-directory)
 	- [Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)
-- [Developer topics](https://github.com/jimratliff/linkler/blob/main/README.md#developer-topics)
-	- [Build](https://github.com/jimratliff/linkler/blob/main/README.md#build)
+- [Developer topics](#developer-topics)
+	- [Build](#build)
 
 ## Overview
 Linkler is a native-macOS browser-independent bookmark-management app inspired by the UI and functionality of Otto Bruni’s [Bookmark Bar](https://www.8mobile.org/bookmarkbar/), but aimed at a very specific, perhaps idiosyncratic, use case:
@@ -36,14 +36,14 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 		- the application menu: **Window » Manage Bookmarks…**
 		- the status menu’s **Manage Bookmarks…** item.
 	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
-- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either the status menu or the bookmark-management window. (See “[Open bookmark(s) in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-bookmarks-in-a-browser)” below.)
+- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either the status menu or the bookmark-management window. (See “[Open bookmark(s) in a browser](#open-bookmarks-in-a-browser)” below.)
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
-- Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop. See “[Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)” below.
+- Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop. See “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below.
 - Bookmarks and bookmark collections can be added by:
 	- Bookmarking the current URL that is displayed by a browser (or bookmarking all the tabs in the active browser window). See “[Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL. (See “[Manually add a bookmark](#manually-add-a-bookmark)” below.)
 	- Importing an `.html` file of bookmarks exported by a browser. (See “[Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)” below.)
-	- Subscribing to one or more Linkler bookmark-collection files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality. (See “[Subscriptions](#subscriptions)” below.)
+	- Subscribing to one or more existing Linkler bookmark-collection files. (See “[Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
 	- By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[^CHANGE_CONFIG_PATH_WITH_TERMINAL] Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
 	- Each top-level folder of bookmarks corresponds to a single Markdown file. The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file.[^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY] Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
