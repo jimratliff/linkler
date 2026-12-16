@@ -10,19 +10,22 @@ A macOS browser-independent bookmark-management app inspired by the UI and funct
 Rather than create and store bookmarks specifically in a particular browser, create and store them in Linkler, from which you can open them in any browser you want.
 
 ## Features
-- Linkler presents to the user two primary UI elements:
+- Linkler presents to the user three primary UI elements:
 	- a status menu (in the right-hand side of the menu bar), labeled by an icon of an outline of a bookmark ribbon with a V-shaped notch at the bottom: <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
 	- a window-management window that can be displayed by the user either from:
 		- the application menu: **Window » Manage Bookmarks…**
 		- the status menu’s **Manage Bookmarks…** item.
 	- Linkler’s settings can be accessed (a) from Linkler’s **Linkler** menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
-- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either the status menu or the bookmark-management window. By default, Linkler targets Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks) below to add or subtract browsers from this list.”)
+- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either:
+	- the status menu or
+	- the bookmark-management window.
+- By default, Linkler targets Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks) below to add or subtract browsers from this list.”)
 - Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop.
 - Bookmarks and bookmark collections can be added by:
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL, using the bookmark-management window. (Right-click on any folder in the bookmark-management window and choose **New Bookmark…**.)
-	- Bookmarking the current URL that is displayed by a browser:
+	- Bookmarking the current URL that is displayed by a browser that is the *active app*:[^BROWSER_MUST_BE_ACTIVE_APP]
 		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
-		- Using Linkler’s status menu, you can control where the new bookmark is stored: Within that status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.[^BROWSER_MUST_BE_ACTIVE_APP]
+		- Using Linkler’s status menu, you can control where the new bookmark is stored: Within that status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 	- Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** command.)[^POST-IMPORT_CLEANUP]
 	- Subscribe to one or more Markdown files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality. (See “[Subscriptions](#subscriptions)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply Markdown files—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
