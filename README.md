@@ -8,8 +8,8 @@
 	- [Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)
 	- [Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)
 	- [Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)
-- [Open bookmark(s) in a browser](#open-bookmarks-in-a-browser)
-	- [Open a bookmark in a browser](#open-a-bookmark-in-a-browser)
+- [Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)
+	- [Open a bookmark in the default browser or a chosen browser](#open-a-bookmark-in-the-default-browser-or-a-chosen-browser)
 	- [Open a folder of bookmarks in a single browser window](#open-a-folder-of-bookmarks-in-a-single-browser-window)
 - [Advanced topics](#advanced-topics) 
 	- [Linkler bookmark-collection files](#linkler-bookmark-collection-files)
@@ -110,7 +110,7 @@ Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows 
 
 ### Open a bookmark in the default browser or a chosen browser
 
-### Open a folder of bookmarks in the default browser or a chosen browser
+### Open a folder of bookmarks in a single window of the default browser or a chosen browser
 
 ## Advanced topics
 
