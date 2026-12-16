@@ -39,8 +39,8 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
 - Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop. See “[Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)” below.
 - Bookmarks and bookmark collections can be added by:
-	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL, using the bookmark-management window. (Right-click on any folder in the bookmark-management window and choose **New Bookmark…**.)
-	- Bookmarking the current URL that is displayed by a browser that is the *active app*. See “[Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
+	- Bookmarking the current URL that is displayed by a browser (or bookmarking all the tabs in the active browser window). See “[Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
+	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL. (See “[Manually add a bookmark](#manually-add-a-bookmark)” below.)
 	- Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** command.)[^POST-IMPORT_CLEANUP]
 	- Subscribing to one or more Linkler bookmark-collection files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality. (See “[Subscriptions](#subscriptions)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
@@ -62,6 +62,8 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 ## Populate Linkler with bookmarks
 
 ### Bookmark a webpage or webpages currently open in a browser
+
+Bookmarking the current URL that is displayed by a browser that is the *active app*. See “[Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
 
 #### Bookmark the webpage currently displayed in the active browser window
 
@@ -85,7 +87,7 @@ In the menu-bar extra, choose a writable folder while a supported browser is act
 
 
 ### Manually add a bookmark
-
+Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL, using the bookmark-management window. (Right-click on any folder in the bookmark-management window and choose **New Bookmark…**.)
 
 ###  Import bookmarks exported from a browser
 
