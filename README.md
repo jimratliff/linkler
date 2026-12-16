@@ -6,6 +6,7 @@
 	- [Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
 	- [Manually add a bookmark](#manually-add-a-bookmark)
 	- [Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)
+	- Subscribe to an existing Linkler bookmark collection
 	- [Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)
 - [Open bookmark(s) in a browser](#open-bookmarks-in-a-browser)
 	- [Open a bookmark in a browser](#open-a-bookmark-in-a-browser)
@@ -41,7 +42,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 - Bookmarks and bookmark collections can be added by:
 	- Bookmarking the current URL that is displayed by a browser (or bookmarking all the tabs in the active browser window). See “[Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL. (See “[Manually add a bookmark](#manually-add-a-bookmark)” below.)
-	- Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** command.)[^POST-IMPORT_CLEANUP]
+	- Importing an `.html` file of bookmarks exported by a browser. (See “[Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)” below.)
 	- Subscribing to one or more Linkler bookmark-collection files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality. (See “[Subscriptions](#subscriptions)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
 	- By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[^CHANGE_CONFIG_PATH_WITH_TERMINAL] Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
@@ -91,11 +92,17 @@ Manually adding a bookmark in any subfolder by specifying a URL and the title yo
 
 ###  Import bookmarks exported from a browser
 
+Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** command.)[^POST-IMPORT_CLEANUP]
+
 Choose **File → Import Bookmarks…** and select an HTML bookmark export. Linkler creates a new subscribed Markdown file named after the export and preserves its folder hierarchy. It imports HTTP, HTTPS, and absolute file URLs and skips browser-specific metadata. Imports beyond Markdown’s six heading levels stop with an error.
 
 [^POST-IMPORT_CLEANUP]
 
 [^POST-IMPORT_CLEANUP]: When browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
+
+### Subscribe to an existing Linkler bookmark collection
+
+Subscribing to one or more Linkler bookmark-collection files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality.
 
 ### Organize and reorganize bookmarks
 
