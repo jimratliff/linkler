@@ -9,7 +9,7 @@
 	- [Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)
 - [Open bookmark(s) in a browser](#open-bookmarks-in-a-browser)
 	- [Open a bookmark in a browser](#open-a-bookmark-in-a-browser)
-	- [Open a folder of bookmarks in a single browser window](#open-a-folder-of-bookmarks-in-a-browser)
+	- [Open a folder of bookmarks in a single browser window](#open-a-folder-of-bookmarks-in-a-single-browser-window)
 - [Advanced topics](#advanced-topics) 
 	- [Linkler bookmark-collection files](#linkler-bookmark-collection-files)
 	- [Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list)
