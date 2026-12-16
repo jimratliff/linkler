@@ -1,4 +1,10 @@
 # Linkler
+## Overview
+
+- [Overview](https://github.com/jimratliff/linkler/blob/main/README.md#overview)
+- [Features](https://github.com/jimratliff/linkler/blob/main/README.md#features)
+- [Selected topics](https://github.com/jimratliff/linkler/blob/main/README.md#selected-topics)
+- Subscriptions and the Linkler subscription list
 
 A macOS browser-independent bookmark-management app inspired by the UI and functionality of Otto Bruni’s [Bookmark Bar](https://www.8mobile.org/bookmarkbar/), but aimed at a very specific, perhaps idiosyncratic, use case:
 - Multiple users, each of whom wants to subscribe to a user-specific subset of shared bookmark collections—in addition to creating and opening the user’s private bookmarks.
@@ -48,7 +54,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 ### Linkler bookmark-collection files
 
-### Subscriptions and the Linker subscription list
+### Subscriptions and the Linkler subscription list
 Subscriptions allow a user to define some or all of the user’s bookmarks by specifying one of more Markdown files of bookmarks to subscribe to. By subscribing to a Markdown file of bookmarks:
 - The user will receive any changes to the bookmarks in that file either (a) when Linkler launches, (b) whenever the user chooses Linkler’s **Refresh** command,[^REFRESH] or (c) whenever the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, which automatically triggers a **Refresh**..
 - If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the appropriate Markdown file so that other users that subscribe to that Markdown file will also see those changes to bookmark. (This assumes that the user has write permissions for that Markdown file.)
