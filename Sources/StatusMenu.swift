@@ -125,9 +125,17 @@ final class StatusMenu: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindo
 
     private func bookmarkItem(_ node: BookmarkNode, file: BookmarkFile, browser: NSRunningApplication?) -> NSMenuItem {
         guard let children = node.children else {
-            return item(node.title) { [unowned self] in
-                if let url = node.url { library.open(url) }
+            guard let url = node.url else { return NSMenuItem(title: node.title, action: nil, keyEquivalent: "") }
+            let bookmark = NSMenuItem(title: node.title, action: nil, keyEquivalent: "")
+            let browsers = browserMenu(title: node.title) { [unowned self] app in
+                library.open(url, browser: app)
             }
+            if !browsers.items.isEmpty { browsers.insertItem(.separator(), at: 0) }
+            browsers.insertItem(item("Open in Default Browser") { [unowned self] in
+                library.open(url)
+            }, at: 0)
+            bookmark.submenu = browsers
+            return bookmark
         }
         let title = node.line == 0 && library.isQuickLinks(file) ? Subscriptions.quickLinksName : node.title
         let folder = NSMenu(title: title)
@@ -146,20 +154,26 @@ final class StatusMenu: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindo
             add("Open All in Default Browser", to: folder) { [unowned self] in
                 library.openFolder(node, browser: nil)
             }
-            let browsers = NSMenu(title: "Open All In")
-            for id in library.browserIDs {
-                if let app = library.browserURL(id) {
-                    let name = FileManager.default.displayName(atPath: app.path).replacingOccurrences(of: ".app", with: "")
-                    add(name, to: browsers) { [unowned self] in library.openFolder(node, browser: app) }
-                }
-            }
             let openIn = NSMenuItem(title: "Open All In", action: nil, keyEquivalent: "")
-            openIn.submenu = browsers
+            openIn.submenu = browserMenu(title: "Open All In") { [unowned self] app in
+                library.openFolder(node, browser: app)
+            }
             folder.addItem(openIn)
         }
         let folderItem = NSMenuItem(title: title, action: nil, keyEquivalent: "")
         folderItem.submenu = folder
         return folderItem
+    }
+
+    private func browserMenu(title: String, open: @escaping (URL) -> Void) -> NSMenu {
+        let menu = NSMenu(title: title)
+        for id in library.browserIDs {
+            if let app = library.browserURL(id) {
+                let name = FileManager.default.displayName(atPath: app.path).replacingOccurrences(of: ".app", with: "")
+                add(name, to: menu) { open(app) }
+            }
+        }
+        return menu
     }
 
     private func add(_ title: String, to menu: NSMenu, action: @escaping () -> Void) {
