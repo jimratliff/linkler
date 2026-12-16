@@ -1,20 +1,20 @@
 # Linkler
 
-- [Overview](https://github.com/jimratliff/linkler/blob/main/README.md#overview)
-- [Features](https://github.com/jimratliff/linkler/blob/main/README.md#features)
-- [Populate Linkler with bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#populate-linkler-with-bookmarks)
-	- [Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
-	- [Manually add a bookmark](https://github.com/jimratliff/linkler/blob/main/README.md#manually-add-a-bookmark)
-	- [Import bookmarks exported from a browser](https://github.com/jimratliff/linkler/blob/main/README.md#import-bookmarks-exported-from-a-browser)
-	- [Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)
-- [Open bookmark(s) in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-bookmarks-in-a-browser)
-	- [Open a bookmark in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-a-bookmark-in-a-browser)
-	- [Open a folder of bookmark in a browsers](https://github.com/jimratliff/linkler/blob/main/README.md#open-a-folder-of-bookmark-in-a-browser)
-- [Advanced topics](https://github.com/jimratliff/linkler/blob/main/README.md#advanced-topics) 
-	- [Linkler bookmark-collection files](https://github.com/jimratliff/linkler/blob/main/README.md#linkler-bookmark-collection-files)
-	- [Subscriptions and the Linkler subscription list](https://github.com/jimratliff/linkler/blob/main/README.md#subscriptions-and-the-linkler-subscription-list)
-	- [The user’s Linkler directory](https://github.com/jimratliff/linkler/blob/main/README.md#the-users-linkler-directory)
-	- [Add or remove browsers as targets for opening bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#add-or-remove-browsers-as-targets-for-opening-bookmarks)
+- [Overview](#overview)
+- [Features](#features)
+- [Populate Linkler with bookmarks](#populate-linkler-with-bookmarks)
+	- [Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
+	- [Manually add a bookmark](#manually-add-a-bookmark)
+	- [Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)
+	- [Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)
+- [Open bookmark(s) in a browser](#open-bookmarks-in-a-browser)
+	- [Open a bookmark in a browser](#open-a-bookmark-in-a-browser)
+	- [Open a folder of bookmarks in a browser](#open-a-folder-of-bookmarks-in-a-browser)
+- [Advanced topics](#advanced-topics) 
+	- [Linkler bookmark-collection files](#linkler-bookmark-collection-files)
+	- [Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list)
+	- [The user’s Linkler directory](#the-users-linkler-directory)
+	- [Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)
 - [Developer topics](https://github.com/jimratliff/linkler/blob/main/README.md#developer-topics)
 	- [Build](https://github.com/jimratliff/linkler/blob/main/README.md#build)
 
@@ -61,9 +61,11 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 ## Populate Linkler with bookmarks
 
-### Manually add a bookmark
+### Bookmark a webpage or webpages currently open in a browser
 
-### Quickly bookmark a webpage or webpages currently open in a browser
+#### Bookmark the webpage currently displayed in the active browser window
+
+#### Bookmark all of the tabs in the active browser window
 
 [^BROWSER_MUST_BE_ACTIVE_APP]
 		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
@@ -82,7 +84,7 @@ Use a letter or digit and include Control or Command. Option and Shift are also 
 In the menu-bar extra, choose a writable folder while a supported browser is active, then choose **Bookmark All Tabs in Current Window** to add the window’s tabs in order. Browser-internal pages with unsupported URL schemes are skipped. Waterfox may briefly select each tab to read it and then restore the original selection.
 
 
-
+### Manually add a bookmark
 
 
 ###  Import bookmarks exported from a browser
@@ -103,7 +105,7 @@ Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows 
 
 ### Open a bookmark in a browser
 
-### Open a folder of bookmark in a browser
+### Open a folder of bookmarks in a browser
 
 ## Advanced topics
 
