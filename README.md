@@ -4,7 +4,9 @@
 - [Overview](https://github.com/jimratliff/linkler/blob/main/README.md#overview)
 - [Features](https://github.com/jimratliff/linkler/blob/main/README.md#features)
 - [Selected topics](https://github.com/jimratliff/linkler/blob/main/README.md#selected-topics)
-- Subscriptions and the Linkler subscription list
+	- [Linkler bookmark-collection files](https://github.com/jimratliff/linkler/blob/main/README.md#linkler-bookmark-collection-files)
+	- [Subscriptions and the Linkler subscription list](https://github.com/jimratliff/linkler/blob/main/README.md#subscriptions-and-the-linkler-subscription-list)
+	- [The user’s Linkler directory](https://github.com/jimratliff/linkler/blob/main/README.md#the-users-linkler-directory)
 
 A macOS browser-independent bookmark-management app inspired by the UI and functionality of Otto Bruni’s [Bookmark Bar](https://www.8mobile.org/bookmarkbar/), but aimed at a very specific, perhaps idiosyncratic, use case:
 - Multiple users, each of whom wants to subscribe to a user-specific subset of shared bookmark collections—in addition to creating and opening the user’s private bookmarks.
@@ -99,11 +101,11 @@ Use **Subscribe…** in the manager toolbar or the blank-area context menu to se
 
 Use a level-one heading on the first line, levels two through six for subfolders, and standalone Markdown links (optionally prefixed with a dash or asterisk). An empty file appears under its filename. Its first edit creates a level-one heading. Use **Add Folder…** on a writable folder to create a subfolder in the same Markdown file. Each folder’s **Open All** applies to its direct links. Refresh reloads the configured files and preferences. Editing an existing bookmark rereads its file before saving and replaces that bookmark’s line atomically.
 
-### Import browser bookmarks
+###  Import bookmarks exported from a browser
 
 Choose **File → Import Bookmarks…** and select an HTML bookmark export. Linkler creates a new subscribed Markdown file named after the export and preserves its folder hierarchy. It imports HTTP, HTTPS, and absolute file URLs and skips browser-specific metadata. Imports beyond Markdown’s six heading levels stop with an error.
 
-### Organize bookmarks
+### Organize and reorganize bookmarks
 
 Use **Add Folder…** in the manager toolbar to create and subscribe to a top-level Markdown file in the configuration directory. If the filename is taken, Linkler adds a number. Use **Add Folder…** in a folder’s context menu to create a subfolder. Use **Delete Bookmark…** to remove a link. Use **Delete Folder…** to remove a subfolder and its contents. Use **Unsubscribe…** on a top-level folder to remove its entry from this subscription list while preserving the shared Markdown file.
 
@@ -141,7 +143,7 @@ To restore the default set of targetable browsers:
 defaults delete com.virtualperfection.linkler BrowserBundleIDs
 ```
 
-## Quick bookmarks and browser tabs
+### Quickly bookmark a webpage or webpages currently open in a browser
 
 Press **Control–Option–Command–B** from a supported browser to save its active tab in **Quick Links**. Linkler maintains this last folder in `Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
 
@@ -155,7 +157,8 @@ Use a letter or digit and include Control or Command. Option and Shift are also 
 
 In the menu-bar extra, choose a writable folder while a supported browser is active, then choose **Bookmark All Tabs in Current Window** to add the window’s tabs in order. Browser-internal pages with unsupported URL schemes are skipped. Waterfox may briefly select each tab to read it and then restore the original selection.
 
-## Build
+## Developer topics
+### Build
 
 Build and run the Linkler scheme from `Linkler.xcodeproj`, or use:
 
