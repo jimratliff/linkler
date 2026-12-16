@@ -31,34 +31,25 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 ## Features
 - Linkler presents to the user three primary UI elements:
-	- a status menu (i.e., in the right-most side of the menu bar), labeled by an icon of an outline of a bookmark ribbon with a V-shaped notch at the bottom: <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
+	- a status menu (i.e., in the right-most side of the menu bar), labeled by an icon (viz., outline of a bookmark ribbon with a V-shaped notch at the bottom): <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
 	- a bookmark-management window that can be displayed by the user from either (a) the application menu: **Window » Manage Bookmarks…** or (b) the status menu’s **Manage Bookmarks…** item.
 	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
-- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser. (See “[Open bookmark(s) in a browser](#open-bookmarks-in-a-browser)” below.)
+- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser. (See “[Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)” below.)
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
 - Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop. See “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below.
 - Bookmarks and bookmark collections can be added by:
-	- Bookmarking the current URL that is displayed by a browser (or bookmarking all the tabs in the active browser window). See “[Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
+	- Bookmarking the current URL that is displayed by a browser (or bookmarking all the tabs in the active browser window). (See “[Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.)
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL. (See “[Manually add a bookmark](#manually-add-a-bookmark)” below.)
 	- Importing an `.html` file of bookmarks exported by a browser. (See “[Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)” below.)
 	- Subscribing to one or more existing Linkler bookmark-collection files. (See “[Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox. (See “[The user’s Linkler directory](#the-users-linkler-directory)” and “[Linkler bookmark-collection files](#linkler-bookmark-collection-files)” below.)
 - Linkler uses native SwiftUI menus and windows and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.)
 
-
-[^CONFIGURE_HOTKEY]: This hotkey can be changed in the **Shortcut** tab of Linkler’s settings.
-
-[^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window.)
-
-
-
-
-
-
-
 ## Populate Linkler with bookmarks
 
 ### Bookmark a webpage or webpages currently open in a browser
+
+You can bookmark the active tab of a browser (or all tabs in a browser window) when that browser is the active app.[^BROWSER_MUST_BE_ACTIVE_APP]
 
 Bookmarking the current URL that is displayed by a browser that is the *active app*. See “[Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
 
@@ -66,11 +57,15 @@ Bookmarking the current URL that is displayed by a browser that is the *active a
 
 #### Bookmark all of the tabs in the active browser window
 
-[^BROWSER_MUST_BE_ACTIVE_APP]
-		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
+
+		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “⚡️ Quick Links” folder.
 		- Using Linkler’s status menu, you can control where the new bookmark is stored: Within that status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
-Press **Control–Option–Command–B** from a supported browser to save its active tab in **Quick Links**. Linkler maintains this last folder in `Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
+[^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window.)
+
+[^CONFIGURE_HOTKEY]: This hotkey can be changed in the **Shortcut** tab of Linkler’s settings.
+
+Press **Control–Option–Command–B** from a supported browser to save its active tab in **⚡️ Quick Links**. Linkler maintains this last folder in `⚡️ Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
 
 Change the shortcut in **Linkler → Settings**, or run a command such as:
 
