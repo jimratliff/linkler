@@ -30,9 +30,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 		- the application menu: **Window » Manage Bookmarks…**
 		- the status menu’s **Manage Bookmarks…** item.
 	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
-- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either:
-	- the status menu or
-	- the bookmark-management window.
+- A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either the status menu or the bookmark-management window. (See “Open a bookmark in a browser” below. TODO: LINK NEEDED)
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
 - Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop. See “[Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)” below.
 - Bookmarks and bookmark collections can be added by:
@@ -113,7 +111,9 @@ Choose **File → Import Bookmarks…** and select an HTML bookmark export. Link
 
 [^POST-IMPORT_CLEANUP]: When browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
 
+### Open a bookmark in a browser
 
+### Open a folder of bookmark in a browsers
 
 ### Organize and reorganize bookmarks
 
