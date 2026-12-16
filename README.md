@@ -2,14 +2,20 @@
 
 - [Overview](https://github.com/jimratliff/linkler/blob/main/README.md#overview)
 - [Features](https://github.com/jimratliff/linkler/blob/main/README.md#features)
-- [Selected topics](https://github.com/jimratliff/linkler/blob/main/README.md#selected-topics)
+- [Populate Linkler with bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#populate-linkler-with-bookmarks)
+
+	- [Import bookmarks exported from a browser](https://github.com/jimratliff/linkler/blob/main/README.md#import-bookmarks-exported-from-a-browser)
+	- [Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)
+
+	- [Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
+- [Open bookmark(s) in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-bookmarks-in-a-browser)
+	- [Open a bookmark in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-a-bookmark-in-a-browser)
+	- [Open a folder of bookmark in a browsers](https://github.com/jimratliff/linkler/blob/main/README.md#open-a-folder-of-bookmark-in-a-browsers)
+- [Advanced topics](https://github.com/jimratliff/linkler/blob/main/README.md#advanced-topics) 
 	- [Linkler bookmark-collection files](https://github.com/jimratliff/linkler/blob/main/README.md#linkler-bookmark-collection-files)
 	- [Subscriptions and the Linkler subscription list](https://github.com/jimratliff/linkler/blob/main/README.md#subscriptions-and-the-linkler-subscription-list)
 	- [The user’s Linkler directory](https://github.com/jimratliff/linkler/blob/main/README.md#the-users-linkler-directory)
-	- [Import bookmarks exported from a browser](https://github.com/jimratliff/linkler/blob/main/README.md#import-bookmarks-exported-from-a-browser)
-	- [Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)
 	- [Add or remove browsers as targets for opening bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#add-or-remove-browsers-as-targets-for-opening-bookmarks)
-	- [Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
 - [Developer topics](https://github.com/jimratliff/linkler/blob/main/README.md#developer-topics)
 	- [Build](https://github.com/jimratliff/linkler/blob/main/README.md#build)
 
@@ -125,7 +131,7 @@ Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows 
 
 ### Open a folder of bookmark in a browsers
 
-## Advanced
+## Advanced topics
 
 ### Add or remove browsers as targets for opening bookmarks
 
