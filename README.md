@@ -29,7 +29,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- a window-management window that can be displayed by the user either from:
 		- the application menu: **Window » Manage Bookmarks…**
 		- the status menu’s **Manage Bookmarks…** item.
-	- Linkler’s settings, which can be accessed (a) from Linkler’s **Linkler** menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
+	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
 - A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser from either:
 	- the status menu or
 	- the bookmark-management window.
@@ -40,7 +40,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- Bookmarking the current URL that is displayed by a browser that is the *active app*. See “[Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
 	- Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** command.)[^POST-IMPORT_CLEANUP]
 	- Subscribing to one or more Linkler bookmark-collection files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality. (See “[Subscriptions](#subscriptions)” below.)
-- All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply Markdown files—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
+- All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox.
 	- By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[^CHANGE_CONFIG_PATH_WITH_TERMINAL] Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
 	- Each top-level folder of bookmarks corresponds to a single Markdown file. The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file.[^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY] Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
 - Linkler uses native SwiftUI menus and windows and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.)
