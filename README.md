@@ -44,14 +44,21 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 [^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY]: If the Markdown file is empty, an empty folder of bookmarks is created and its name is the filename of the empty Markdown file (sans extension). A later-provided level-1 heading different from the filename would rename the folder next time it reads the file.
 
-## Subscriptions
+## Selected topics
 
+### Subscriptions
 Subscriptions allow a user to define some or all of the user’s bookmarks by specifying one of more Markdown files of bookmarks to subscribe to. By subscribing to a Markdown file of bookmarks:
 - The user will receive any changes to the bookmarks in that file either (a) when Linkler launches, (b) whenever the user chooses Linkler’s **Refresh** command,[^REFRESH] or (c) whenever the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, which automatically triggers a **Refresh**..
-- 
+- If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the appropriate Markdown file so that other users that subscribe to that Markdown file will also see those changes to bookmark. (This assumes that the user has write permissions for that Markdown file.)
+
+### The user’s Linkler directory
+Each user has a directory where Linkler looks for (a) the list of Markdown files to which
+
 [^REFRESH]: The **Refresh** command re-reads all the Markdown files of bookmarks to which the user is subscribed, ensuring the user sees the latest versions of the files. The user can execute the **Refresh** command by either (a) `⌘R` when Linkler is the active app, (b) by choosing **File » Refresh** from Linkler’s application menuu, or (c) choosing **Refresh** from Linkler’s status menu.
 
-Whenever the user constructs a new top-level folder of bookmarks, that creates a new Markdown file to which the user is automatically subscribed.
+Whenever the user constructs a new top-level folder of bookmarks, that creates a new Markdown file, in the user’s Linkler directory, to which the user is automatically subscribed.
+
+
 
 Linkler looks in `~/Documents/Linkler` by default. To use another directory, set this per macOS login:
 
