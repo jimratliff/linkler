@@ -3,11 +3,9 @@
 - [Overview](https://github.com/jimratliff/linkler/blob/main/README.md#overview)
 - [Features](https://github.com/jimratliff/linkler/blob/main/README.md#features)
 - [Populate Linkler with bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#populate-linkler-with-bookmarks)
-
+-	- [Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
+	- [Manually add a bookmark](https://github.com/jimratliff/linkler/blob/main/README.md#manually-add-a-bookmark)
 	- [Import bookmarks exported from a browser](https://github.com/jimratliff/linkler/blob/main/README.md#import-bookmarks-exported-from-a-browser)
-
-
-	- [Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)
 	- [Organize and reorganize bookmarks](https://github.com/jimratliff/linkler/blob/main/README.md#organize-and-reorganize-bookmarks)
 - [Open bookmark(s) in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-bookmarks-in-a-browser)
 	- [Open a bookmark in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#open-a-bookmark-in-a-browser)
