@@ -30,6 +30,7 @@ Linkler is a native-macOS browser-independent bookmark-management app inspired b
 Rather than create and store bookmarks specifically in a particular browser, create and store them in Linkler, from which you can open them in any browser you want.
 
 ## Features
+- Free and open source, made available under [the MIT License](https://opensource.org/license/mit).
 - Linkler presents to the user three primary UI elements:
 	- a status menu (i.e., in the right-most side of the menu bar), labeled by an icon (viz., outline of a bookmark ribbon with a V-shaped notch at the bottom): <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
 	- a bookmark-management window that can be displayed by the user from either (a) the application menu: **Window » Manage Bookmarks…** or (b) the status menu’s **Manage Bookmarks…** item.
@@ -51,21 +52,23 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 You can bookmark the active tab of a browser (or all tabs in a browser window) when that browser is the active app.[^BROWSER_MUST_BE_ACTIVE_APP]
 
-Bookmarking the current URL that is displayed by a browser that is the *active app*. See “[Quickly bookmark a webpage or webpages currently open in a browser](https://github.com/jimratliff/linkler/blob/main/README.md#quickly-bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.
+#### Bookmark the active tab in the active browser window
 
-#### Bookmark the webpage currently displayed in the active browser window
+There are two ways to quickly bookmark a browser tab (after making sure that (a) the browser is the active app, (b) the right browser window is active, and (c) the desired tab is the active tab):
+- From the keyboard, hit `⌃⌥B` (control-option-B). 
+
 
 #### Bookmark all of the tabs in the active browser window
 
 
-		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “⚡️ Quick Links” folder.
+		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
 		- Using Linkler’s status menu, you can control where the new bookmark is stored: Within that status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
 [^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window.)
 
 [^CONFIGURE_HOTKEY]: This hotkey can be changed in the **Shortcut** tab of Linkler’s settings.
 
-Press **Control–Option–Command–B** from a supported browser to save its active tab in **⚡️ Quick Links**. Linkler maintains this last folder in `⚡️ Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
+Press **Control–Option–Command–B** from a supported browser to save its active tab in **Quick Links**. Linkler maintains this last folder in `Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
 
 Change the shortcut in **Linkler → Settings**, or run a command such as:
 
