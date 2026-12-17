@@ -129,7 +129,7 @@ Whichever mechanism you use to summon the Add Folder dialog box, you’ll enter 
 
 ##### Remove or unsubscribe from a folder
 
-If a user doesn’t want to see a folder of bookmarks show up in their menus, simply remove it using the bookmark-management window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select either **Unsubscribe/Remove Folder** or **Remove Folder…**, depending on whether the folder is top level or a subfolder, respectively.[^REMOVE_UNSUBSCRIBE_DIFFERENCE]
+If a user doesn’t want to see a folder of bookmarks show up in their menus, simply remove it using the bookmark-management window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select whichever of **Unsubscribe/Remove Folder** or **Remove Folder…** you see. (This depends on whether the folder is top level or a subfolder, respectively.[^REMOVE_UNSUBSCRIBE_DIFFERENCE])
 
 [^REMOVE_UNSUBSCRIBE_DIFFERENCE]: Removing vis-à-vis unsubscribing from a folder typically looks the same to a user. If the folder of bookmarks is stored outside the user’s Linkler directory, it’s assumed that other users might want to subscribe to it. Thus, if one user wants to “remove” that folder, the source file is retained but the folder is simply not displayed to the removing user, i.e., that user unsubscribes from it. However, if a user removes a folder of bookmarks that corresponds to a Linkler bookmark collection Markdown file in that user’s Linkler directory, Linkler deletes that Markdown file. Therefore, don’t place any Linkler bookmark collection in a user’s Linkler directory if you want other users to be able to subscribe to it.
 
