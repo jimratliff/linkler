@@ -53,14 +53,16 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 You can bookmark the active tab of a browser (or all tabs in a browser window) when that browser is the active app.[^BROWSER_MUST_BE_ACTIVE_APP]
 
+[^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window but only through Linkler’s status menu, which doesn’t change the active app to Linkler.)
+
 #### Bookmark the active tab in the active browser window
 
 There are two ways to quickly bookmark a browser tab: The first is likely faster (at least if you know the keyboard shortcut), but you may want to ultimately move the resulting bookmark into a different folder location later. The second method requires a little more mousing, but the resulting bookmark winds up where you want it the first time.
 
-After making sure that (a) the browser is the active app, (b) the right browser window is active, and (c) the desired tab is the active tab:
+After making sure that (a) the desired browser is the active app, (b) the desired browser window is active, and (c) the desired tab is the active tab:
 
 - Use a keyboard shortcut to create a bookmark in Linkler’s dedicated “⚡️ Quick Links” folder.
-	- From the keyboard, hit `⌃⌥⌘B` (control-option-command B).
+	- From the keyboard, hit `⌃⌥⌘B` (control-option-command B). This puts a bookmark of the active tab into “⚡️ Quick Links” folder, from where you can relocate it if necessary.
 - Use Linkler’s status menu to create a bookmark in any folder you want. 
 	- Within the status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
@@ -70,39 +72,26 @@ Regarding the first method:
 
 [^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST]: This folder is *not* listed in the user’s subscription list, since it is automatically created. (See “[Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list).”)
 
-
-
-
 #### Bookmark all of the tabs in the active browser window
+You can bookmark all of the tabs in the active browser window using the same technique as the more-mousey method for bookmarking a single tab. (See “[Bookmark the active tab in the active browser window](#bookmark-the-active-tab-in-the-active-browser-window)” above.)
 
+After making sure that (a) the desired browser is the active app and (b) the desired browser window is active, use the Linkler status menu and navigate to the folder/subfolder into which you want to place the new bookmarks and choose **Bookmark All Tabs in Current Window** to add the window’s tabs in order.[^ALL_TABS_CAVEATS]
 
-
-
-[^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window but only through Linkler’s status menu, which doesn’t change the active app to Linkler.)
-
-
-
-Press **Control–Option–Command–B** from a supported browser to save its active tab in **Quick Links**. Linkler maintains this last folder in `Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
-
-Change the shortcut in **Linkler → Settings**, or run a command such as:
-
-
-
-In the menu-bar extra, choose a writable folder while a supported browser is active, then choose **Bookmark All Tabs in Current Window** to add the window’s tabs in order. Browser-internal pages with unsupported URL schemes are skipped. Waterfox may briefly select each tab to read it and then restore the original selection.
+[^ALL_TABS_CAVEATS]: Browser-internal pages with unsupported URL schemes are skipped. Waterfox may briefly select each tab to read it and then restore the original selection.
 
 
 ### Manually add a bookmark
-Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL, using the bookmark-management window. (Right-click on any folder in the bookmark-management window and choose **New Bookmark…**.)
+You can manually add a bookmark (for example, if you have the URL but don’t have the webpage open in any browser) in any subfolder. In the bookmark-management window, right-click on any folder and choose **New Bookmark…**. This presents a “New Bookmark” dialog box with two text fields: “Title” and “URL”. Underneath “New Bookmark,” it states “Save in ‘*Some folder*’” so that you can confirm the destination before clicking the “Save” button.
 
 ###  Import bookmarks exported from a browser
 
-Importing an `.html` file of bookmarks exported by a browser. (Use Linkler’s **File » Import Bookmarks…** command.)[^POST-IMPORT_CLEANUP]
+You can import bookmarks from a browser, if you export the bookmarks in that browser as an `.html` file: Use Linkler’s **File » Import Bookmarks…** command, which presents an Open file dialog.
 
-Choose **File → Import Bookmarks…** and select an HTML bookmark export. Linkler creates a new subscribed Markdown file named after the export and preserves its folder hierarchy. It imports HTTP, HTTPS, and absolute file URLs and skips browser-specific metadata. Imports beyond Markdown’s six heading levels stop with an error.
+After selecting the .html file in the Open dialog, Linkler creates a new top-level folder of bookmarks.
 
-[^POST-IMPORT_CLEANUP]
+Linkler creates bookmarks from `http`, `https`, and absolute file URLS (e.g., `file:///`) and skips browser-specific metadata.
 
-[^POST-IMPORT_CLEANUP]: When browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
+Note that, when browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
 
 ### Subscribe to an existing Linkler bookmark collection
 
