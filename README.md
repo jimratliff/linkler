@@ -131,12 +131,20 @@ Whichever mechanism you use to summon the Add Folder dialog box, you’ll enter 
 
 If a user doesn’t want to see a folder of bookmarks show up in their menus, simply remove it using the bookmark-management window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select either **Unsubscribe/Remove Folder** or **Remove Folder…**, depending on whether the folder is top level or a subfolder, respectively.[^REMOVE_UNSUBSCRIBE_DIFFERENCE]
 
-[^REMOVE_UNSUBSCRIBE_DIFFERENCE]: Removing vis-à-vis unsubscribing from a folder typically looks the same to a user. If the folder of bookmarks is stored outside the user’s Linkler directory, it’s assumed that other users might want to subscribe to it. Thus, if one user wants to “remove” that folder, the source file is retained but the folder is simply not displayed to the removing user, i.e., that user unsubscribes from it.
+[^REMOVE_UNSUBSCRIBE_DIFFERENCE]: Removing vis-à-vis unsubscribing from a folder typically looks the same to a user. If the folder of bookmarks is stored outside the user’s Linkler directory, it’s assumed that other users might want to subscribe to it. Thus, if one user wants to “remove” that folder, the source file is retained but the folder is simply not displayed to the removing user, i.e., that user unsubscribes from it. However, if a user removes a folder of bookmarks that corresponds to a Linkler bookmark collection Markdown file in that user’s Linkler directory, Linkler deletes that Markdown file. Therefore, don’t place any Linkler bookmark collection in a user’s Linkler directory if you want other users to be able to subscribe to it.
 
-
+##### Rename a folder
+To rename a folder, in the bookmark-management window, navigate to and locate the folder you want to rename. Then right-click on it and select **Rename Folder…**. This will present a dialog box showing the current folder name in an editable text field. Edit that text and click “Save” (or bail out with “Cancel”.)
 
 #### Bookmark operations
- Use **Delete Bookmark…** to remove a link. Use **Delete Folder…** to remove a subfolder and its contents. Use **Unsubscribe…** on a top-level folder to remove its entry from this subscription list while preserving the shared Markdown file.
+
+##### Removing a bookmark
+To remove a bookmark, in the bookmark-management window, navigate to and locate the bookmark you want to remove. Right-click on that bookmark and select **Delete Bookmark…**. Before deleting, Linkler presents a “Delete Bookmark?” confirmation dialog.
+
+#### Editing a bookmark’s title and/or URL
+To edit a bookmark’s title and/or URL, in the bookmark-management window, navigate to and locate the bookmark you want to edit. Right-click on that bookmark and select **Edit Bookmark…**. This presents a dialog box with two editable text fields: “Title” and “URL”.
+
+
 
 #### Reordering bookmarks and folders
 
