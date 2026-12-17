@@ -165,6 +165,7 @@ By default, Linkler respects the user’s choice of default browser set in Syste
 The user can open in the specified browser either
 - a particular bookmark
 - an entire folder of bookmarks
+
 using either
 - Linkler’s bookmark-management window
 - Linkler’s status menu.
