@@ -114,13 +114,20 @@ You can organize and reorganize your Linkler bookmark collections by the followi
 - reordering and changing the hierarchical relationships between folders of bookmarks using drag-and-drop
 
 #### Folder operations
-Use **Add Folder…** in the manager toolbar to create and subscribe to a top-level Markdown file in the configuration directory. If the filename is taken, Linkler adds a number. Use **Add Folder…** in a folder’s context menu to create a subfolder.
 
-Adding a new top-level folder has slightly different options than adding a subfolder.
+##### Add a folder
+
+Adding a new top-level folder has slightly different options and instructions than adding a subfolder.
 
 To add a new top-level folder, either:
 - Click the “Folder+” icon (<img src="docs/images/folder.badge.plus.png" width="16" alt="Linkler’s new-folder icon">) in the toolbar of the bookmark-management window
 - Right-click in an empty region of the bookmark-management window (e.g., either to the right of or below the displayed folders) and choose **Add folder…**.
+
+To add a new subfolder, in the bookmark-management window, navigate to and locate the folder into which you want to add a subfolder. Right-click on that folder and select **Add Folder…**.
+
+Whichever mechanism you use to summon the Add Folder dialog box, you’ll enter the desired folder name there.
+
+
 
 
 
