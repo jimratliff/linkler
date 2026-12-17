@@ -68,7 +68,7 @@ Regarding the first method:
 - The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal (see “[Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)” below).
 - The “⚡️ Quick Links” folder is automatically created by Linkler and is dedicated to playing this role of housing these quickly captured bookmarks. This folder is always listed last of all top-level folders by Linkler.[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST] It cannot be reordered.
 
-[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST]: This folder is *not* listed in the user’s subscription list. (See “[Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list).”)
+[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST]: This folder is *not* listed in the user’s subscription list, since it is automatically created. (See “[Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list).”)
 
 
 
