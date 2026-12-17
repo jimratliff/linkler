@@ -16,6 +16,7 @@
 	- [Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list)
 	- [The user’s Linkler directory](#the-users-linkler-directory)
 	- [Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)
+	- [Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)
 - [Developer topics](#developer-topics)
 	- [Build](#build)
 
@@ -64,7 +65,12 @@ After making sure that (a) the browser is the active app, (b) the right browser 
 	- Within the status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
 Regarding the first method:
-- The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal (see “Change the keyboard shortcut for quickly bookmarking the active tab using the terminal” below).
+- The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal (see “[Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)” below).
+- The “⚡️ Quick Links” folder is automatically created by Linkler and is dedicated to playing this role of housing these quickly captured bookmarks. This folder is always listed last of all top-level folders by Linkler.[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST] It cannot be reordered.
+
+[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST]: This folder is *not* listed in the user’s subscription list. (See “[Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list).”)
+
+
 
 
 #### Bookmark all of the tabs in the active browser window
@@ -74,17 +80,13 @@ Regarding the first method:
 
 [^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window but only through Linkler’s status menu, which doesn’t change the active app to Linkler.)
 
-[^CONFIGURE_HOTKEY]: This hotkey can be changed in the **Shortcut** tab of Linkler’s settings.
+
 
 Press **Control–Option–Command–B** from a supported browser to save its active tab in **Quick Links**. Linkler maintains this last folder in `Quick Links.md` in the configuration directory. It appears automatically and has no required JSONL entry.
 
 Change the shortcut in **Linkler → Settings**, or run a command such as:
 
-```sh
-defaults write com.virtualperfection.linkler QuickBookmarkHotKey -string 'control+option+command+B'
-```
 
-Use a letter or digit and include Control or Command. Option and Shift are also available. Refresh or relaunch Linkler after changing this key in Terminal.
 
 In the menu-bar extra, choose a writable folder while a supported browser is active, then choose **Bookmark All Tabs in Current Window** to add the window’s tabs in order. Browser-internal pages with unsupported URL schemes are skipped. Waterfox may briefly select each tab to read it and then restore the original selection.
 
@@ -209,6 +211,13 @@ defaults delete com.virtualperfection.linkler BrowserBundleIDs
 ```
 
 ### Change the keyboard shortcut for quickly bookmarking the active tab using the terminal
+In addition to configuring the keyboard shortcut for quickly bookmarking the active tab in Linkler’s Settings, you can do this in the terminal by executing a command such as:
+
+```sh
+defaults write com.virtualperfection.linkler QuickBookmarkHotKey -string 'control+option+command+B'
+```
+
+Use a letter or digit and include Control or Command. Option and Shift are also available. Refresh or relaunch Linkler after changing this key in Terminal.
 
 
 ## Developer topics
