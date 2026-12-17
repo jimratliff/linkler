@@ -109,9 +109,9 @@ Alternatively, you can directly edit the user’s subscriptions list and add the
 ### Organize and reorganize bookmarks
 
 You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s bookmark-management window (not the status menu):
-- adding, removing, or renaming a folder of bookmarks
-- adding or removing a bookmark or edit its title and/or URL
-- reordering and changing the hierarchical relationships between folders of bookmarks using drag-and-drop
+- add, remove, or rename a folder of bookmarks
+- add or remove a bookmark or edit its title and/or URL
+- reorder and change the hierarchical relationships between folders of bookmarks using drag-and-drop
 
 #### Folder operations
 
@@ -153,12 +153,21 @@ Note that, within a folder that has both bookmarks and subfolders, the bookmarks
 [^WHY_BOOKMARKS_BEFORE_FOLDERS]: This is a limitation imposed by using a Markdown document to represent a folder’s hierarchical structure. Whereas a browser’s internal bookmark representation allows bookmarks and folders to be intermingled, a bookmark folder in Markdown can be immediately followed only by another bookmark folder, not by a “loose bookmark.” A Markdown heading can *begin* the contents of a folder, but there’s no closing tag to a heading in Markdown. A “folder” of bookmarks that begins with a heading can be ended only with a heading of that level or numerically lower (to be clear, for example, a heading-2 can be ended with a next heading-2 or a next heading-1). Thus, you can’t have loose bookmarks between two subfolders with Markdown, but you can with a browser’s bookmarks. As a result, all loose bookmarks within a folder must be listed before the first subfolder.
 
 - Drag-and-drop a bookmark or folder onto a folder to move it inside.
-- Drag-and-drop a bookmark or older between rows to place an item before another of the same kind.
-- Drag-and-drop a subfolder either (a) between two top-level folders or (b) below the last folder to promote it to a top-level folder.
+- Drag-and-drop a bookmark or folder between rows to place an item before another of the same kind.
+- Drag-and-drop a subfolder either (a) between two top-level folders or (b) below the last top-level folder to promote it to a top-level folder.
 
 Note that the “⚡️ Quick Links” folder, which is automatically created by Linkler, is always the last top-level folder displayed.
 
 ## Open bookmark(s) in the default browser or a chosen browser
+
+By default, Linkler respects the user’s choice of default browser set in System Settings » Desktop & Dock » Default web browser. Alternatively, Linkler can target a particular browser (regardless of whether it’s the user’s default browser).
+
+The user can open in the specified browser either
+- a particular bookmark
+- an entire folder of bookmarks
+using either
+- Linkler’s bookmark-management window
+- Linkler’s status menu.
 
 ### Open a bookmark in the default browser or a chosen browser
 
