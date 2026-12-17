@@ -505,7 +505,7 @@ struct Manager: View {
             if node.line == 0 || file.isWritable {
                 row = AnyView(row.dropDestination(for: BookmarkDrag.self) { items, location in
                     if node.line == 0, let drag = items.first,
-                       drag.line == 0 || drag.isFolder && location.y < rowHeight / 3 {
+                       drag.isFolder && location.y < rowHeight / 3 {
                         return acceptDrop(items, file: file, parent: nil, sibling: node)
                     }
                     guard file.isWritable else { return false }
@@ -557,8 +557,21 @@ struct Manager: View {
         guard items.count == 1, let drag = items.first,
               let source = library.files.first(where: { $0.snapshotID == drag.snapshotID }),
               let node = source.root.node(at: drag.line) else { return false }
-        if let parent, let file, node.line > 0 {
-            return perform { try source.move(node, to: file, parent: parent, before: sibling) }
+        if let parent, let file {
+            if node.line > 0 {
+                return perform { try source.move(node, to: file, parent: parent, before: sibling) }
+            }
+            guard source.id != file.id, sibling == nil, !library.isQuickLinks(source) else { return false }
+            return perform {
+                try source.move(node, to: file, parent: parent, before: nil) {
+                    if library.subscriptions.isLocalFile(source.id) {
+                        try library.subscriptions.trashLocalFolder(source)
+                    } else {
+                        try library.subscriptions.unsubscribe(from: source.id)
+                    }
+                }
+                expanded = expanded.filter { $0.file != source.id }
+            }
         }
         let before = file.flatMap { library.isQuickLinks($0) ? nil : $0.id }
         if parent == nil, node.line == 0, !library.isQuickLinks(source) {

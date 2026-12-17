@@ -320,12 +320,20 @@ struct BookmarkFile: Identifiable {
         try updated.write(to: id, atomically: true, encoding: .utf8)
     }
 
-    func move(_ node: BookmarkNode, to destination: BookmarkFile, parent: BookmarkNode, before sibling: BookmarkNode?) throws {
-        guard node.line > 0 else { throw Problem.invalidMove }
-        let source = try BookmarkFile(id)
+    func move(
+        _ node: BookmarkNode, to destination: BookmarkFile, parent: BookmarkNode,
+        before sibling: BookmarkNode?, completingRootMove: (() throws -> Void)? = nil
+    ) throws {
         let sameFile = id == destination.id
+        if node.line == 0 {
+            guard !sameFile, sibling == nil, completingRootMove != nil else { throw Problem.invalidMove }
+            guard parent.children?.contains(where: { $0.children != nil && $0.title == node.title }) != true else {
+                throw Problem.duplicateFolder
+            }
+        }
+        let source = try BookmarkFile(id)
         let target = sameFile ? source : try BookmarkFile(destination.id)
-        guard source.isWritable, target.isWritable else { throw Problem.readOnly }
+        guard target.isWritable, node.line == 0 || source.isWritable else { throw Problem.readOnly }
         guard source.text == text, target.text == destination.text else { throw Problem.staleMove }
 
         let sourceRanges = source.lineRanges
@@ -351,8 +359,13 @@ struct BookmarkFile: Identifiable {
         }
 
         let ending = target.text.first(where: \.isNewline).map(String.init) ?? "\n"
-        var addition = try source.shiftedLines(sourceLines, ranges: sourceRanges, by: levelShift)
-            .joined(separator: ending)
+        var addition: String
+        if node.line == 0 && source.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            addition = String(repeating: "#", count: levelShift + 1) + " " + node.title
+        } else {
+            addition = try source.shiftedLines(sourceLines, ranges: sourceRanges, by: levelShift)
+                .joined(separator: ending)
+        }
         let offset = insertion < targetRanges.count ? targetRanges[insertion].lowerBound : target.text.endIndex
         if offset != target.text.startIndex, target.text[..<offset].last?.isNewline != true {
             addition = ending + addition
@@ -377,10 +390,14 @@ struct BookmarkFile: Identifiable {
             } else {
                 updatedTarget.insert(contentsOf: addition, at: offset)
             }
-            updatedSource.removeSubrange(sourceBlock)
             try updatedTarget.write(to: target.id, atomically: true, encoding: .utf8)
             do {
-                try updatedSource.write(to: source.id, atomically: true, encoding: .utf8)
+                if let completingRootMove {
+                    try completingRootMove()
+                } else {
+                    updatedSource.removeSubrange(sourceBlock)
+                    try updatedSource.write(to: source.id, atomically: true, encoding: .utf8)
+                }
             } catch {
                 do {
                     try target.text.write(to: target.id, atomically: true, encoding: .utf8)
@@ -419,7 +436,7 @@ struct BookmarkFile: Identifiable {
     ) throws -> [String] {
         try lines.map { line in
             let contents = text[ranges[line]]
-            let level = Self.headingLevel(in: contents)
+            let level = line == 0 ? 1 : Self.headingLevel(in: contents)
             guard shift != 0, level != 0 else { return String(contents) }
             guard level + shift >= minimumLevel else { throw Problem.invalidMove }
             return String(repeating: "#", count: level + shift) + contents.dropFirst(level)
