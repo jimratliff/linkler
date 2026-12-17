@@ -64,7 +64,7 @@ After making sure that (a) the browser is the active app, (b) the right browser 
 	- Within the status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
 Regarding the first method:
-- The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal (see ).
+- The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal (see “Change the keyboard shortcut for quickly bookmarking the active tab using the terminal” below).
 
 
 #### Bookmark all of the tabs in the active browser window
@@ -208,7 +208,7 @@ To restore the default set of targetable browsers:
 defaults delete com.virtualperfection.linkler BrowserBundleIDs
 ```
 
-### Change the keyboard shortcut for quickly bookmarking the active tab
+### Change the keyboard shortcut for quickly bookmarking the active tab using the terminal
 
 
 ## Developer topics
