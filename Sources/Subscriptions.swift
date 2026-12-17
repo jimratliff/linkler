@@ -35,29 +35,49 @@ struct Subscriptions {
         defer {
             if includeQuickLinks { loadQuickLinks(previous: previousFiles[quickLinksURL]) }
         }
-        let contents: String
         do {
-            contents = try String(contentsOf: listURL, encoding: .utf8)
-        } catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile {
-            guard createIfMissing else { return }
-            do {
-                try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
-                try Data(Self.template.utf8).write(to: listURL, options: .withoutOverwriting)
-            } catch let error as CocoaError where error.code == .fileWriteFileExists {
-                let existing = Subscriptions(directory: directory, previous: previous)
-                files = existing.files
-                warnings = existing.warnings
-            } catch {
-                warnings.append("\(listURL.path): \(error.localizedDescription)")
-            }
-            return
+            let contents = try subscriptionContents(createIfMissing: createIfMissing)
+            loadSubscriptions(contents, previous: previousFiles)
         } catch {
             warnings.append("\(listURL.path): \(error.localizedDescription)")
-            return
         }
+    }
 
+    private func subscriptionContents(createIfMissing: Bool) throws -> String {
+        do {
+            return try String(contentsOf: listURL, encoding: .utf8)
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile {
+            guard createIfMissing else { throw error }
+            try FileManager.default.createDirectory(at: listURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+            do {
+                try Data(Self.template.utf8).write(to: listURL, options: .withoutOverwriting)
+                return Self.template
+            } catch let error as CocoaError where error.code == .fileWriteFileExists {
+                return try String(contentsOf: listURL, encoding: .utf8)
+            }
+        }
+    }
+
+    func isLocalFile(_ file: URL) -> Bool {
+        file.deletingLastPathComponent().standardizedFileURL.path
+            == listURL.deletingLastPathComponent().standardizedFileURL.path
+    }
+
+    private mutating func loadSubscriptions(_ contents: String, previous: [URL: BookmarkFile]) {
+        let base = listURL.deletingLastPathComponent()
+        let entries: [URL]?
+        do {
+            entries = try FileManager.default.contentsOfDirectory(
+                at: base, includingPropertiesForKeys: [.isRegularFileKey]
+            ).map(\.standardizedFileURL)
+        } catch {
+            entries = nil
+            warnings.append("\(base.path): \(error.localizedDescription)")
+        }
+        let localNames = entries.map { Set($0.map(\.lastPathComponent)) }
         let decoder = JSONDecoder()
         var seen = Set<URL>()
+        var removed: [Range<String.Index>] = []
         for (index, raw) in contents.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).enumerated() {
             let line = raw.trimmingCharacters(in: .whitespaces)
             guard !line.isEmpty, !line.hasPrefix("#"), !line.hasPrefix("//") else { continue }
@@ -68,18 +88,56 @@ struct Subscriptions {
                 continue
             }
             let url = Self.resolve(path, relativeTo: base)
-            guard seen.insert(url).inserted else { continue }
-            guard Self.isMarkdownFile(url) else {
-                warnings.append("No Markdown file at \(url.path)")
+            if isLocalFile(url), localNames?.contains(url.lastPathComponent) == false,
+               !FileManager.default.fileExists(atPath: url.path) {
+                let end = raw.endIndex == contents.endIndex ? raw.endIndex : contents.index(after: raw.endIndex)
+                removed.append(raw.startIndex..<end)
                 continue
             }
-            do {
-                files.append(try BookmarkFile(url, previous: previousFiles[url]))
-            } catch {
-                warnings.append("\(url.path): \(error.localizedDescription)")
+            guard seen.insert(url).inserted else { continue }
+            loadBookmarkFile(url, previous: previous[url])
+        }
+
+        let additions = (entries ?? []).filter { $0 != quickLinksURL && !seen.contains($0) && Self.isMarkdownFile($0) }
+            .sorted { first, second in
+                let order = first.lastPathComponent.localizedStandardCompare(second.lastPathComponent)
+                return order == .orderedSame ? first.lastPathComponent < second.lastPathComponent : order == .orderedAscending
             }
+        for url in additions { loadBookmarkFile(url, previous: previous[url]) }
+        guard !removed.isEmpty || !additions.isEmpty else { return }
+
+        do {
+            var updated = contents
+            for range in removed.reversed() { updated.removeSubrange(range) }
+            let ending = contents.first(where: \.isNewline).map(String.init) ?? "\n"
+            if !additions.isEmpty, !updated.isEmpty, updated.last?.isNewline != true { updated += ending }
+            let encoder = JSONEncoder()
+            for url in additions {
+                updated += String(decoding: try encoder.encode(url.lastPathComponent), as: UTF8.self) + ending
+            }
+            guard FileManager.default.isWritableFile(atPath: listURL.path) else { throw BookmarkFile.Problem.readOnly }
+            guard try readList() == contents else {
+                warnings.append("The subscription list changed during refresh. Its latest changes will be picked up on the next refresh.")
+                return
+            }
+            try updated.write(to: listURL, atomically: true, encoding: .utf8)
+        } catch {
+            warnings.append("\(listURL.path): \(error.localizedDescription)")
         }
     }
+
+    private mutating func loadBookmarkFile(_ url: URL, previous: BookmarkFile?) {
+        guard Self.isMarkdownFile(url) else {
+            warnings.append("No Markdown file at \(url.path)")
+            return
+        }
+        do {
+            files.append(try BookmarkFile(url, previous: previous))
+        } catch {
+            warnings.append("\(url.path): \(error.localizedDescription)")
+        }
+    }
+
     private mutating func loadQuickLinks(previous: BookmarkFile?) {
         let url = quickLinksURL
         files.removeAll { $0.id == url }
@@ -245,6 +303,14 @@ struct Subscriptions {
         }
         lines.insert(contentsOf: entries, at: index)
         try lines.joined(separator: ending).write(to: listURL, atomically: true, encoding: .utf8)
+    }
+
+    func trashLocalFolder(_ file: BookmarkFile) throws {
+        guard isLocalFile(file.id), file.id != quickLinksURL else { throw BookmarkFile.Problem.staleFolder }
+        let current = try BookmarkFile(file.id)
+        guard current.isWritable else { throw BookmarkFile.Problem.readOnly }
+        guard current.hasSameContents(as: file) else { throw BookmarkFile.Problem.staleFolder }
+        try FileManager.default.trashItem(at: file.id, resultingItemURL: nil)
     }
 
     func unsubscribe(from file: URL) throws {

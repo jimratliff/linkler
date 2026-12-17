@@ -82,7 +82,7 @@ final class Library {
     func refreshIfChanged() { reload(UserDefaults.standard) }
 
     private func reload(_ defaults: UserDefaults) {
-        let latest = Subscriptions(directory: Subscriptions.configuredDirectory(defaults), previous: subscriptions.files,
+        let latest = Subscriptions(directory: Subscriptions.configuredDirectory(defaults), createIfMissing: true, previous: subscriptions.files,
                                    includeQuickLinks: true)
         if !subscriptions.hasSameContents(as: latest) {
             subscriptions = latest
@@ -354,14 +354,18 @@ struct Manager: View {
         .sheet(isPresented: $library.addingRoot) {
             RootFolderEditor(library: library)
         }
-        .confirmationDialog(deleting.map { removalTitle(for: $0.node) + "?" } ?? "", isPresented: Binding(
+        .confirmationDialog(deleting.map { removalTitle(for: $0) + "?" } ?? "", isPresented: Binding(
             get: { deleting != nil },
             set: { if !$0 { deleting = nil } }
         ), titleVisibility: .visible, presenting: deleting) { draft in
-            Button(removalTitle(for: draft.node), role: draft.node.line == 0 ? nil : .destructive) {
+            Button(removalTitle(for: draft), role: isExternalSubscription(draft) ? nil : .destructive) {
                 perform {
                     if draft.node.line == 0 {
-                        try library.subscriptions.unsubscribe(from: draft.file.id)
+                        if isExternalSubscription(draft) {
+                            try library.subscriptions.unsubscribe(from: draft.file.id)
+                        } else {
+                            try library.subscriptions.trashLocalFolder(draft.file)
+                        }
                         expanded = expanded.filter { $0.file != draft.file.id }
                     } else if draft.isNew {
                         try draft.file.deleteFolder(draft.node)
@@ -372,8 +376,10 @@ struct Manager: View {
                 }
             }
         } message: { draft in
-            if draft.node.line == 0 {
+            if isExternalSubscription(draft) {
                 Text("“\(draft.node.title)” will be removed from this subscription list. The Markdown file will remain available to subscribers.")
+            } else if draft.node.line == 0 {
+                Text("“\(draft.file.id.lastPathComponent)” and all its bookmarks will be moved to the Trash.")
             } else if draft.isNew {
                 Text("“\(draft.node.title)” and all its bookmarks and subfolders will be removed from the Markdown file.")
             } else {
@@ -390,9 +396,12 @@ struct Manager: View {
         }
     }
 
-    private func removalTitle(for node: BookmarkNode) -> String {
-        if node.line == 0 { return "Unsubscribe" }
-        return node.children == nil ? "Delete Bookmark" : "Delete Folder"
+    private func isExternalSubscription(_ draft: BookmarkDraft) -> Bool {
+        draft.node.line == 0 && !library.subscriptions.isLocalFile(draft.file.id)
+    }
+
+    private func removalTitle(for draft: BookmarkDraft) -> String {
+        draft.isNew ? "Remove Folder" : "Delete Bookmark"
     }
 
     @ViewBuilder private var rootCommands: some View {
@@ -476,15 +485,16 @@ struct Manager: View {
                     }
                 }
                 if node.line != 0 {
-                    Button("Delete Folder…", role: .destructive) {
+                    Button("Remove Folder…", role: .destructive) {
                         deleting = BookmarkDraft(file: file, node: node)
                     }
                 }
             }
             if node.line == 0 && !isQuickLinksRoot {
-                Button("Unsubscribe…") {
+                Button("Remove Folder…") {
                     deleting = BookmarkDraft(file: file, node: node)
                 }
+                .disabled(library.subscriptions.isLocalFile(file.id) && !file.isWritable)
             }
         }
         var row = AnyView(label)
