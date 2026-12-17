@@ -37,8 +37,8 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
 - A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser. (See “[Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)” below.)
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
-- Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be reorganized in the bookmark-management window using drag-and-drop. See “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below.
-- Bookmarks and bookmark collections can be added by:
+- Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be renamed and reorganized (using drag-and-drop) in the bookmark-management window. See “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below.
+- Bookmarks and/or bookmark collections can be added by:
 	- Bookmarking the current URL that is displayed by a browser (or bookmarking all the tabs in the active browser window). (See “[Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.)
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL. (See “[Manually add a bookmark](#manually-add-a-bookmark)” below.)
 	- Importing an `.html` file of bookmarks exported by a browser. (See “[Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)” below.)
@@ -54,15 +54,23 @@ You can bookmark the active tab of a browser (or all tabs in a browser window) w
 
 #### Bookmark the active tab in the active browser window
 
-There are two ways to quickly bookmark a browser tab (after making sure that (a) the browser is the active app, (b) the right browser window is active, and (c) the desired tab is the active tab):
-- From the keyboard, hit `⌃⌥B` (control-option-B). 
+There are two ways to quickly bookmark a browser tab: The first is likely faster (at least if you know the keyboard shortcut), but you may want to ultimately move the resulting bookmark into a different folder location later. The second method requires a little more mousing, but the resulting bookmark winds up where you want it the first time.
+
+After making sure that (a) the browser is the active app, (b) the right browser window is active, and (c) the desired tab is the active tab:
+
+- Use a keyboard shortcut to create a bookmark in Linkler’s dedicated “⚡️ Quick Links” folder.
+	- From the keyboard, hit `⌃⌥⌘B` (control-option-command B).
+- Use Linkler’s status menu to create a bookmark in any folder you want. 
+	- Within the status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
+
+Regarding the first method:
+- The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal (see ).
 
 
 #### Bookmark all of the tabs in the active browser window
 
 
-		- Using a user-configurable hotkey (⌃⌥⌘-B by default),[^CONFIGURE_HOTKEY] the new bookmark is stored in Linkler’s “Quick Links” folder.
-		- Using Linkler’s status menu, you can control where the new bookmark is stored: Within that status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
+
 
 [^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window but only through Linkler’s status menu, which doesn’t change the active app to Linkler.)
 
@@ -200,6 +208,7 @@ To restore the default set of targetable browsers:
 defaults delete com.virtualperfection.linkler BrowserBundleIDs
 ```
 
+### Change the keyboard shortcut for quickly bookmarking the active tab
 
 
 ## Developer topics
