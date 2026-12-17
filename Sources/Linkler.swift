@@ -491,7 +491,7 @@ struct Manager: View {
                 }
             }
             if node.line == 0 && !isQuickLinksRoot {
-                Button("Remove Folder…") {
+                Button("Unsubscribe/Remove Folder…") {
                     deleting = BookmarkDraft(file: file, node: node)
                 }
                 .disabled(library.subscriptions.isLocalFile(file.id) && !file.isWritable)
