@@ -110,7 +110,7 @@ Alternatively, you can directly edit the user’s subscriptions list and add the
 
 You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s bookmark-management window (not the status menu):
 - adding, removing, or renaming a folder of bookmarks
-- adding or removing a bookmark or edit its title or URL
+- adding or removing a bookmark or edit its title and/or URL
 - reordering and changing the hierarchical relationships between folders of bookmarks using drag-and-drop
 
 #### Folder operations
@@ -141,14 +141,22 @@ To rename a folder, in the bookmark-management window, navigate to and locate th
 ##### Removing a bookmark
 To remove a bookmark, in the bookmark-management window, navigate to and locate the bookmark you want to remove. Right-click on that bookmark and select **Delete Bookmark…**. Before deleting, Linkler presents a “Delete Bookmark?” confirmation dialog.
 
-#### Editing a bookmark’s title and/or URL
+##### Editing a bookmark’s title and/or URL
 To edit a bookmark’s title and/or URL, in the bookmark-management window, navigate to and locate the bookmark you want to edit. Right-click on that bookmark and select **Edit Bookmark…**. This presents a dialog box with two editable text fields: “Title” and “URL”.
-
-
 
 #### Reordering bookmarks and folders
 
-Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows to place an item before another of the same kind. For subfolders, drop near the top or bottom edge of another subfolder’s row to place it before or after that folder, or drop in the middle to nest it. Drag top-level folders between other top-level rows to reorder subscriptions. Drop a subfolder between top-level rows or below the last folder to move it to its own subscribed Markdown file. The Markdown format stores a folder’s direct bookmarks before its subfolder headings.
+You can reorder folders and bookmarks, including moving folders into or out from other folds, using the bookmark-management window.
+
+Note that, within a folder that has both bookmarks and subfolders, the bookmarks are necessarily listed first followed by the folders.[^WHY_BOOKMARKS_BEFORE_FOLDERS]
+
+[^WHY_BOOKMARKS_BEFORE_FOLDERS]: This is a limitation imposed by using a Markdown document to represent a folder’s hierarchical structure. Whereas, a browser’s internal bookmark representation allows bookmarks and folders to be intermingled, a bookmark folder in Markdown can be immediately followed only by another bookmark folder, not by a “loose bookmark.” A Markdown heading can begin the contents of a folder, but there’s no closing tag to a heading in Markdown. A “folder” of bookmarks that begins with a heading can be ended only with a heading of that level or numerically lower (to be clear, for example, a heading-2 can be ended with a next heading-2 or a next heading-1). Thus, you can’t have loose bookmarks between two subfolders with Markdown, but you can with a browser’s bookmarks.
+
+- Drag a bookmark or subfolder onto a folder to move it inside.
+- Drop a bookmark or subfolder between rows to place an item before another of the same kind.
+	- For subfolders, drop the subfolder near the top or bottom edge of another subfolder’s row to place it before or after that folder, or drop in the middle to nest it.
+	- Drag top-level folders between other top-level rows to reorder subscriptions.
+	- Drop a subfolder between top-level rows or below the last folder to move it to its own subscribed Markdown file. The Markdown format stores a folder’s direct bookmarks before its subfolder headings.
 
 ## Open bookmark(s) in the default browser or a chosen browser
 
