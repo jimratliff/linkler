@@ -81,7 +81,11 @@ After making sure that (a) the desired browser is the active app and (b) the des
 
 
 ### Manually add a bookmark
-You can manually add a bookmark (for example, if you have the URL but don’t have the webpage open in any browser) in any subfolder. In the bookmark-management window, right-click on any folder and choose **New Bookmark…**. This presents a “New Bookmark” dialog box with two text fields: “Title” and “URL”. Underneath “New Bookmark,” it states “Save in ‘*Some folder*’” so that you can confirm the destination before clicking the “Save” button.
+You can manually add a bookmark (for example, if you have the URL but don’t have the webpage open in any browser) in any subfolder.
+
+In the bookmark-management window, right-click on any folder and choose **New Bookmark…**.
+
+This presents a “New Bookmark” dialog box with two text fields: “Title” and “URL”. Underneath “New Bookmark,” it states “Save in ‘*Some folder*’” so that you can confirm the destination before clicking the “Save” button.
 
 ###  Import bookmarks exported from a browser
 
@@ -91,15 +95,39 @@ After selecting the .html file in the Open dialog, Linkler creates a new top-lev
 
 Linkler creates bookmarks from `http`, `https`, and absolute file URLS (e.g., `file:///`) and skips browser-specific metadata.
 
-Note that, when browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop. You can also or instead create more-targeted exports using the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
+Note that, when browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop (see “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below). You can instead create more-targeted exports using, for example, the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
 
 ### Subscribe to an existing Linkler bookmark collection
+You may have access to an existing Linkler bookmark collection. This would be a Markdown-formatted text file (extension `.md`) with links and perhaps hierarchical headings. (See “[Linkler bookmark-collection files](#linkler-bookmark-collection-files)” below.)
 
-Subscribing to one or more Linkler bookmark-collection files, each of which corresponds to a top-level folder of bookmarks, using Linkler’s **File » Subscribe…** functionality.
+You can “subscribe” to that bookmark collection by using Linkler’s **File » Subscribe…** command, which presents an Open file dialog.
+
+After navigating to and choosing the Markdown file, Linkler will create a new top-level of bookmarks from that file, maintaining the hierarchical structure specified there.
+
+Alternatively, you can directly edit the user’s subscriptions list and add the Markdown file to it. (See “[Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list)” below.)
 
 ### Organize and reorganize bookmarks
 
-Use **Add Folder…** in the manager toolbar to create and subscribe to a top-level Markdown file in the configuration directory. If the filename is taken, Linkler adds a number. Use **Add Folder…** in a folder’s context menu to create a subfolder. Use **Delete Bookmark…** to remove a link. Use **Delete Folder…** to remove a subfolder and its contents. Use **Unsubscribe…** on a top-level folder to remove its entry from this subscription list while preserving the shared Markdown file.
+You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s bookmark-management window (not the status menu):
+- adding, removing, or renaming a folder of bookmarks
+- adding or removing a bookmark or edit its title or URL
+- reordering and changing the hierarchical relationships between folders of bookmarks using drag-and-drop
+
+#### Folder operations
+Use **Add Folder…** in the manager toolbar to create and subscribe to a top-level Markdown file in the configuration directory. If the filename is taken, Linkler adds a number. Use **Add Folder…** in a folder’s context menu to create a subfolder.
+
+Adding a new top-level folder has slightly different options than adding a subfolder.
+
+To add a new top-level folder, either:
+- Click the “Folder+” icon (<img src="docs/images/folder.badge.plus.png" width="16" alt="Linkler’s new-folder icon">) in the toolbar of the bookmark-management window
+- Right-click in an empty region of the bookmark-management window (e.g., either to the right of or below the displayed folders) and choose **Add folder…**.
+
+
+
+#### Bookmark operations
+ Use **Delete Bookmark…** to remove a link. Use **Delete Folder…** to remove a subfolder and its contents. Use **Unsubscribe…** on a top-level folder to remove its entry from this subscription list while preserving the shared Markdown file.
+
+#### Reordering bookmarks and folders
 
 Drag a bookmark or subfolder onto a folder to move it inside. Drop between rows to place an item before another of the same kind. For subfolders, drop near the top or bottom edge of another subfolder’s row to place it before or after that folder, or drop in the middle to nest it. Drag top-level folders between other top-level rows to reorder subscriptions. Drop a subfolder between top-level rows or below the last folder to move it to its own subscribed Markdown file. The Markdown format stores a folder’s direct bookmarks before its subfolder headings.
 
