@@ -160,22 +160,30 @@ Note that the “⚡️ Quick Links” folder, which is automatically created by
 
 ## Open bookmark(s) in the default browser or a chosen browser
 
-By default, Linkler respects the user’s choice of default browser set in System Settings » Desktop & Dock » Default web browser. Alternatively, Linkler can target a particular browser (regardless of whether it’s the user’s default browser).
+By default, Linkler respects the user’s choice of default browser set in System Settings » Desktop & Dock » Default web browser. Alternatively, Linkler can target a particular browser (regardless of whether it’s the user’s default browser). By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
 
 The user can open in the specified browser either
 - a particular bookmark
 - an entire folder of bookmarks
 
 using either
-- Linkler’s Manager window
-- Linkler’s status menu.
+- Linkler’s status menu
+- Linkler’s Manager window.
 
-### Open a bookmark in the default browser or a chosen browser
+### Open a single bookmark in the default browser or a chosen browser
 
-#### Using Linkler’s status menu
-When you hover over a folder or subfolder in Linkler’s status menu, this opens a submenu split vertically by a horizontal divider. The top half lists the bookmarks at the root level of that folder, followed by any subfolders within that folder. The botton half
+In either (a) Linkler’s status menu or (b) Linkler’s Manager window:
+- Navigate through the folders and subfolders, if necessary, to find the bookmark you want to open.
+- Hover over the bookmark to open a submenu that gives you the following options:
+	- Open in Default Browser
+	- _______________________
+	- Open in Google Chrome
+	- Open in Helium
+	- Open in Safari
+	- Open in Waterfox
+- Select the option you want, and that browser will open a new window and display the site corresponding to that bookmark.
 
-#### Using Linkler’s Manager window
+
 
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
 
