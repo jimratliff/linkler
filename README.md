@@ -184,7 +184,7 @@ In either (a) Linkler’s status menu or (b) Linkler’s Manager window:
 - Click the browser option you want, and that browser will open a new window and display the site corresponding to that bookmark.
 
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
-You can open all of the bookmarks in a folder in the browser of your choice using either (a) Linkler’s status menu or (b) Linkler’s Manager window. (This opens only those bookmarks that are at the root level of that folder. It doesn’t open bookmarks in subfolders of that folder.)
+You can open all of a folder’s bookmarks in the browser of your choice using either (a) Linkler’s status menu or (b) Linkler’s Manager window. (This opens only those bookmarks that are at the root level of that folder. It doesn’t open bookmarks in subfolders of that folder.)
 
 #### In Linkler’s status menu
 - Navigate through the folders and subfolders, if necessary, to find the folder whose bookmarks you want to open.
@@ -194,25 +194,64 @@ You can open all of the bookmarks in a folder in the browser of your choice usin
 		- —————————————
 		- Open All in Default Browser
 		- Open All in > *(which opens a submenu to select the particular browser you want)*
-- Click the browser option you want, and that browser will open a new window create a tab for each bookmark.
-
-
-
+- Click the browser option you want, and that browser will open a new window and create a tab for each bookmark.
 
 ## Advanced topics
 
-### Linkler bookmark-collection files
+### Introduction
 
-Each top-level folder of bookmarks corresponds to a single Markdown file. The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file.[^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY] Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
+A typical user does *not* need to know the information in this section. For example, it’s possible for a user to create and maintain a robust set of bookmarks without knowing the inner workings of how Linkler manages them under the hood.
 
-[^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY]: If the Markdown file is empty, an empty folder of bookmarks is created and its name is the filename of the empty Markdown file (sans extension). A later-provided level-1 heading different from the filename would rename the folder next time it reads the file.
+However, the following may be of interest to those with certain more-advanced usecases, such as:
+- You want to sync some or all of your bookmarks either (a) with yourself on another Mac or (b) with others.
+- You want to programmatically configure user accounts.
 
-### Subscriptions and the Linkler subscription list
-Subscriptions allow a user to define some or all of the user’s bookmarks by specifying one of more Markdown files of bookmarks to subscribe to. By subscribing to a Markdown file of bookmarks:
-- The user will receive any changes to the bookmarks in that file either (a) when Linkler launches, (b) whenever the user chooses Linkler’s **Refresh** command,[^REFRESH] or (c) whenever the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, which automatically triggers a **Refresh**..
-- If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the appropriate Markdown file so that other users that subscribe to that Markdown file will also see those changes to bookmark. (This assumes that the user has write permissions for that Markdown file.)
+### Linkler’s bookmark-management architecture
+
+#### Bookmark collections
+
+Every top-level folder of bookmarks used by a user corresponds to a Markdown-formated text file (called a Linkler bookmark collection) which provides:
+- the name of the top-level folder
+- the names and hierarchiy of all the subfolders
+- for each bookmark a (title, link) pairs defining that bookmark
+- in what folder each bookmark belongs
+
+A bookmark-collection file has the following characteristics:
+- its file extension is `.md`
+- it uses Markdown headings to indicate the top-level folder’s name and Markdown subheadings to indicate subfolders
+- it uses Markdown-formatted links for each bookmark (e.g., `[TItle](https://example.com)`)
+- it uses Markdown-list formatting for the sequences of bookmarks
+
+For example, here is an example Linkler bookmark collection, with filename `📰 News sites.md`:
+```md
+# 📰 News sites
+## US news
+- [The New York Times](https://www.nytimes.com/)
+- [The Washington Post](https://www.washingtonpost.com/)
+- [The Guardian](https://www.theguardian.com/us)
+### US sports
+- [ESPN - Serving Sports Fans. Anytime. Anywhere.](https://www.espn.com/)
+- [CBS Sports | News, live scores, schedules, Fantasy, and more](https://www.cbssports.com/)
+- [Yahoo Sports: News, Scores, Video, Fantasy Games, Schedules & More - Yahoo Sports](https://sports.yahoo.com/)
+## Local news
+- [San Francisco Chronicle - Bay Area news, sports, tech, food](https://www.sfchronicle.com/)
+- [Oakland news | The Oaklandside](https://oaklandside.org/)
+```
+
+For each user, Linkler maintains a subscription list in a file named `0_Linkler_list_of_subscriptions.jsonl`. This file contains a list of paths, a path for each Linkler bookmark collection the user wants (with the exception of the “⚡️ Quick Links” folder, which is automatically present).
+
+Each user has a designated Linkler directory. This is where the following reside:
+- The user’s subscription list, `0_Linkler_list_of_subscriptions.jsonl`.
+- `⚡️ Quick Links.md`, the Linkler bookmark collection corresponding to the “⚡️ Quick Links” folder.
+- The Linkler bookmark collection corresponding to any top-level folder of bookmarks that Linkler creates, for example, if the user executes an **Add Folder…** command.
+
+Optionally, the Linkler directory can also house Linkler bookmark collections that a user creates manually, or that have been passed down through the centuries from parents to children, from teachers to students, or saviors to disciples. This is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
+
+The user’s subscription list can include paths that point into the user’s Linkler directory but also include paths that are external to the user’s Linkler directory.
 
 ### The user’s Linkler directory
+
+Each user has a Linkler directory in which (a) Linkler stores a subscription list
 
 By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[^CHANGE_CONFIG_PATH_WITH_TERMINAL] Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
 
@@ -232,6 +271,21 @@ Linkler looks in `~/Documents/Linkler` by default. To use another directory, set
 defaults write com.virtualperfection.linkler ConfigPath -string \
   "$HOME/Library/CloudStorage/Dropbox/path/to/Linkler"
 ```
+
+
+
+### Linkler bookmark-collection files
+
+Each top-level folder of bookmarks corresponds to a single Markdown file. The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file.[^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY] Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
+
+[^FOLDER_NAME_WHEN_MARKDOWN_FILE_IS_EMPTY]: If the Markdown file is empty, an empty folder of bookmarks is created and its name is the filename of the empty Markdown file (sans extension). A later-provided level-1 heading different from the filename would rename the folder next time it reads the file.
+
+### Subscriptions and the Linkler subscription list
+Subscriptions allow a user to define some or all of the user’s bookmarks by specifying one of more Markdown files of bookmarks to subscribe to. By subscribing to a Markdown file of bookmarks:
+- The user will receive any changes to the bookmarks in that file either (a) when Linkler launches, (b) whenever the user chooses Linkler’s **Refresh** command,[^REFRESH] or (c) whenever the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, which automatically triggers a **Refresh**..
+- If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the appropriate Markdown file so that other users that subscribe to that Markdown file will also see those changes to bookmark. (This assumes that the user has write permissions for that Markdown file.)
+
+
 
 In that directory, create `0_Linkler_list_of_subscriptions.jsonl`. Put one JSON string per line, in the order you want the folders displayed. Paths can be absolute, start with `~/`, or be relative to the subscriptions directory. Use JSON escaping for quotes and backslashes. Linkler also accepts blank lines and whole-line comments beginning with `#` or `//`.
 
