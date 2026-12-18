@@ -52,9 +52,11 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 ### Bookmark a webpage or webpages currently open in a browser
 
-You can bookmark the active tab of a browser (or all tabs in a browser window) when that browser is the active app.[^BROWSER_MUST_BE_ACTIVE_APP]
+You can bookmark the active tab of a browser (or all tabs in a browser window) when that browser is the active app.[^BROWSER_MUST_BE_ACTIVE_APP] (The first time Linkler is asked to do this for a particular browser, macOS may request certain authorization from the user.[^AUTHORIZATION_TO_CAPTURE_TABS])
 
 [^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s Manager window but only through Linkler’s status menu, which doesn’t change the active app to Linkler.)
+
+[^AUTHORIZATION_TO_CAPTURE_TABS]: For Google Chrome, Helium, and Safari, Linkler uses AppleScript to retrieve the titles and URLs of browser tabs. The relevant permissions are managed in System Settings » Privacy & Security » Automation. For Waterfox, Linkler uses the macOS Accessibility API. The location of the relevant permission settings depends on your macOS version (which is System & App Protection Override, beginning in macOS 27.3).
 
 #### Bookmark the active tab in the active browser window
 
@@ -193,7 +195,7 @@ In either (a) Linkler’s status menu or (b) Linkler’s Manager window:
 	- Open in Helium
 	- Open in Safari
 	- Open in Waterfox
-- Click the browser option you want, and that browser will open a new window and display the site corresponding to that bookmark.
+- Click the browser option you want, and that browser will display the site corresponding to that bookmark.
 
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
 You can open all of a folder’s bookmarks in the browser of your choice using either (a) Linkler’s status menu or (b) Linkler’s Manager window. (This opens only those bookmarks that are at the root level of that folder. It doesn’t open bookmarks in subfolders of that folder.)
@@ -351,10 +353,11 @@ In addition to configuring the keyboard shortcut for quickly bookmarking the act
 defaults write com.virtualperfection.linkler QuickBookmarkHotKey -string 'control+option+command+B'
 ```
 subject to:
-- the hotkey must include either 'control' or 'command' (or both)
-- the hotkey may also include 'option' and/or 'shift'
+- the hotkey must include either the modifier 'control' or 'command' (or both)
+- the hotkey may also include the modifiers 'option' and/or 'shift'
 - the modifier(s) may appear in any order (but any modifier may appear only once)
-- the non-modifier character must be a single letter or digit
+- the non-modifier character must be a single ASCII letter (`A`–`Z`) or digit (`0`–`9`)
+- the non-modifier character must follow all the modifiers
 - the modifier names and the non-modifier letter are case insensitive.[^CASE_INSENSITIVE_HOTKEY]
 
 [^CASE_INSENSITIVE_HOTKEY]: E.g., `command+control+b` and `Control+Command+B` are equivalent.
@@ -365,7 +368,23 @@ To restore the default hotkey:
 ```sh
 defaults delete com.virtualperfection.linkler QuickBookmarkHotKey
 ```
+### What Linkler does during a **Refresh**
+A **Refresh** is triggered whenever:
+- Linkler launches
+- the user chooses Linkler’s **Refresh** command
+- the user adds, deletes, or makes a change to any bookmark
+- the status menu is opened
+- the Manager window is opened or becomes the active window
+- before processing the global Quick Bookmark key
 
+Because Linkler executes a **Refresh** so frequently, it would be rare for a user to need to trigger one manually.
+
+When a **Refresh** occurs:
+- Linkler consults the user’s Linkler subscription list to identify Linkler bookmark-collection files to process.
+- Linkler removes from the user’s Linkler subscription list any references to files within the user’s Linkler directory that don’t exist.
+- Linkler issues a warning if the user’s Linkler subscription list references a file outside the user’s Linkler directory that doesn’t exist, but retains that reference in the subscription list.
+- Linkler auto-discovers Markdown files directly within the user’s Linkler directory, even if they aren’t listed in the user’s Linkler subscription list. Any such newly discovered files are appended to that list.
+- The existing hierarchy of folders and bookmarks is preserved.
 
 ## Developer topics
 ### Build
