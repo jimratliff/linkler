@@ -354,8 +354,8 @@ subject to:
 - the hotkey must include either 'control' or 'command' (or both)
 - the hotkey may also include 'option' and/or 'shift'
 - the modifier(s) may appear in any order (but any modifier may appear only once)
-- the modifier names and the non-modifier letter are case insensitive[^CASE_INSENSITIVE_HOTKEY]
 - the non-modifier character must be a single letter or digit
+- the modifier names and the non-modifier letter are case insensitive.[^CASE_INSENSITIVE_HOTKEY]
 
 [^CASE_INSENSITIVE_HOTKEY]: E.g., `command+control+b` and `Control+Command+B` are equivalent.
 
@@ -379,5 +379,3 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ```
 
 The resulting app is at `build/Build/Products/Debug/Linkler.app`. Safari may prompt for permission to let Linkler automate it.
-
-The initial browser window implementations need hands-on verification. Extended selection, duplication, export, and Linkler’s incoming AppleScript interface are still pending.
