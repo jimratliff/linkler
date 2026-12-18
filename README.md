@@ -90,7 +90,7 @@ This presents a “New Bookmark” dialog box with two text fields: “Title” 
 
 ###  Import bookmarks exported from a browser
 
-You can import bookmarks from a browser, if you export the bookmarks in that browser as an `.html` file: Use Linkler’s **File » Import Bookmarks…** command, which presents an Open file dialog.
+You can import bookmarks from a browser, if you first export the bookmarks in that browser as an `.html` file: Use Linkler’s **File » Import Bookmarks…** command, which presents an Open file dialog.
 
 After selecting the .html file in the Open dialog, Linkler creates a new top-level folder of bookmarks.
 
@@ -101,9 +101,9 @@ Note that, when browsers export their bookmarks, they often add one or two highe
 ### Subscribe to an existing Linkler bookmark collection
 You may have access to an existing Linkler bookmark collection. This would be a Markdown-formatted text file (extension `.md`) with links and perhaps hierarchical headings. (See “[Linkler bookmark collections](#linkler-bookmark-collections)” below.)
 
-You can “subscribe” to that bookmark collection by using Linkler’s **File » Subscribe…** command, which presents an Open file dialog. Then navigate to and choose the Markdown file you want to subscribe to.[^DIRECTLY_EDIT_SUBSCRIPTION_LIST]
+You can “subscribe” to that bookmark collection by using Linkler’s **File » Subscribe…** command, which presents an Open file dialog. Then navigate to and choose the Markdown file you want to which you want to subscribe.[^DIRECTLY_EDIT_SUBSCRIPTION_LIST]
 
-[^DIRECTLY_EDIT_SUBSCRIPTION_LIST]: Alternatively, you can directly edit the user’s subscriptions list and add the Markdown file to it. (See “[Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list).”)
+[^DIRECTLY_EDIT_SUBSCRIPTION_LIST]: Alternatively, you can directly edit the user’s subscriptions list and add the path to the Markdown file. (See “[A user’s subscription list](#a-users-subscription-list).”)
 
 When you subscribe to a Linkler bookmark collection, Linkler creates a new top-level folder of bookmarks from that file, maintaining the hierarchical structure specified there.
 
