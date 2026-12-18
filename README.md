@@ -109,7 +109,7 @@ When you subscribe to a Linkler bookmark collection, Linkler creates a new top-l
 
 By subscribing to a Markdown file of bookmarks:
 - The user will receive any changes made by others to the bookmarks in that file either (a) when Linkler launches, (b) whenever the user chooses Linkler’s **Refresh** command,[^REFRESH] or (c) whenever the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, which automatically triggers a **Refresh**..
-- If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the appropriate Linkler bookmark-collection file so that other users that subscribe to that Linkler bookmark-collection file will also see those changes.
+- If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the subscribed Linkler bookmark-collection file so that other users who subscribe to that Linkler bookmark-collection file will also see those changes.
 
 [^REFRESH]: The **Refresh** command re-reads all the Markdown files of bookmarks to which the user is subscribed, ensuring the user sees the latest versions of the files. The user can execute the **Refresh** command by either (a) `⌘R` when Linkler is the active app, (b) by choosing **File » Refresh** from Linkler’s application menuu, or (c) choosing **Refresh** from Linkler’s status menu.
 
@@ -118,7 +118,7 @@ By subscribing to a Markdown file of bookmarks:
 You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s Manager window (not the status menu):
 - add, remove, or rename a folder of bookmarks
 - add or remove a bookmark or edit its title and/or URL
-- reorder and change the hierarchical relationships between folders of bookmarks using drag-and-drop
+- reorder bookmarks and folders of bookmarks and change the hierarchical relationships between folders of bookmarks using drag-and-drop
 
 #### Folder operations
 
@@ -136,36 +136,33 @@ To add a new subfolder, in the Manager window, navigate to and locate the folder
 
 Whichever mechanism you use to summon the Add Folder dialog box, you’ll enter the desired folder name there.
 
-
-
 ##### Remove or unsubscribe from a folder
 
-If a user doesn’t want to see a folder of bookmarks show up in their menus, simply remove it using the Manager window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select whichever of **Unsubscribe/Remove Folder** or **Remove Folder…** you see. (This depends on whether the folder is top level or a subfolder, respectively.[^REMOVE_UNSUBSCRIBE_DIFFERENCE])
+If you don’t want to see a folder of bookmarks show up in your menus, simply remove it using the Manager window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select whichever of **Unsubscribe/Remove Folder** or **Remove Folder…** you see. (This depends on whether the folder is top level or a subfolder, respectively.[^REMOVE_UNSUBSCRIBE_DIFFERENCE])
 
-[^REMOVE_UNSUBSCRIBE_DIFFERENCE]: Removing vis-à-vis unsubscribing from a folder typically looks the same to a user. If the folder of bookmarks is stored outside the user’s Linkler directory, it’s assumed that other users might want to subscribe to it. Thus, if one user wants to “remove” that folder, the source file is retained but the folder is simply not displayed to the removing user, i.e., that user unsubscribes from it. However, if a user removes a folder of bookmarks that corresponds to a Linkler bookmark collection Markdown file in that user’s Linkler directory, Linkler deletes that Markdown file. Therefore, don’t place any Linkler bookmark collection in a user’s Linkler directory if you want other users to be able to subscribe to it.
+[^REMOVE_UNSUBSCRIBE_DIFFERENCE]: Removing vis-à-vis unsubscribing from a folder typically looks the same to a user. If the folder of bookmarks is stored outside the user’s Linkler directory, it’s assumed that other users might want to subscribe to it. Thus, if one user wants to “remove” that folder, the source file is retained but the folder is simply not displayed to the removing user, i.e., that user unsubscribes from it. However, if a user removes a folder of bookmarks that corresponds to a Linkler bookmark collection Markdown file in that user’s Linkler directory, Linkler deletes that Markdown file. Therefore, it’s safer not to place any Linkler bookmark collection in a user’s Linkler directory if you want other users to be able to subscribe to it.
 
 ##### Rename a folder
-To rename a folder, in the Manager window, navigate to and locate the folder you want to rename. Then right-click on it and select **Rename Folder…**. This will present a dialog box showing the current folder name in an editable text field. Edit that text and click “Save” (or bail out with “Cancel”.)
+To rename a folder, in the Manager window navigate to and locate the folder you want to rename. Then right-click on it and select **Rename Folder…**. This will present a dialog box showing the current folder name in an editable text field. Edit that text and click “Save” (or bail out with “Cancel”).
 
 #### Bookmark operations
 
 ##### Removing a bookmark
-To remove a bookmark, in the Manager window, navigate to and locate the bookmark you want to remove. Right-click on that bookmark and select **Delete Bookmark…**. Before deleting, Linkler presents a “Delete Bookmark?” confirmation dialog.
+To remove a bookmark, in the Manager window navigate to and locate the bookmark you want to remove. Right-click on that bookmark and select **Delete Bookmark…**. Before deleting, Linkler presents a “Delete Bookmark?” confirmation dialog.
 
 ##### Editing a bookmark’s title and/or URL
-To edit a bookmark’s title and/or URL, in the Manager window, navigate to and locate the bookmark you want to edit. Right-click on that bookmark and select **Edit Bookmark…**. This presents a dialog box with two editable text fields: “Title” and “URL”.
+To edit a bookmark’s title and/or URL, in the Manager window navigate to and locate the bookmark you want to edit. Right-click on that bookmark and select **Edit Bookmark…**. This presents a dialog box with two editable text fields: “Title” and “URL”.
 
 #### Reordering bookmarks and folders
 
-You can reorder folders and bookmarks, including moving folders into or out from other folders, using the Manager window.
+You can reorder folders and bookmarks, including moving folders into or out from other folders, using the Manager window:
+- Drag-and-drop a bookmark or folder onto a folder to move it inside.
+- Drag-and-drop a bookmark or folder between rows to place an item before another of the same kind (i.e., folder or bookmark).
+- Drag-and-drop a subfolder either (a) between two top-level folders or (b) below the last top-level folder to promote it to a top-level folder.
 
 Note that, within a folder that has both bookmarks and subfolders, the bookmarks are necessarily listed first followed by the folders.[^WHY_BOOKMARKS_BEFORE_FOLDERS]
 
-[^WHY_BOOKMARKS_BEFORE_FOLDERS]: This is a limitation imposed by using a Markdown document to represent a folder’s hierarchical structure. Whereas a browser’s internal bookmark representation allows bookmarks and folders to be intermingled, a bookmark folder in Markdown can be immediately followed only by another bookmark folder, not by a “loose bookmark.” A Markdown heading can *begin* the contents of a folder, but there’s no closing tag to a heading in Markdown. A “folder” of bookmarks that begins with a heading can be ended only with a heading of that level or numerically lower (to be clear, for example, a heading-2 can be ended with a next heading-2 or a next heading-1). Thus, you can’t have loose bookmarks between two subfolders with Markdown, but you can with a browser’s bookmarks. As a result, all loose bookmarks within a folder must be listed before the first subfolder.
-
-- Drag-and-drop a bookmark or folder onto a folder to move it inside.
-- Drag-and-drop a bookmark or folder between rows to place an item before another of the same kind.
-- Drag-and-drop a subfolder either (a) between two top-level folders or (b) below the last top-level folder to promote it to a top-level folder.
+[^WHY_BOOKMARKS_BEFORE_FOLDERS]: This is a limitation imposed by using a Markdown document to represent a folder’s hierarchical structure. Whereas a browser’s internal bookmark representation allows bookmarks and folders to be intermingled, a bookmark folder in Markdown can be immediately followed only by another bookmark folder, not by a “loose bookmark.” (A Markdown heading can *begin* the contents of a folder, but there’s no closing tag to a heading in Markdown.) A “folder” of bookmarks that begins with a heading can be ended only with a heading of that level or numerically lower (to be clear, for example, a heading-2 can be ended with a next heading-2 or a next heading-1). Thus, you can’t have loose bookmarks between two subfolders with Markdown, but you can with a browser’s bookmarks. As a result, all loose bookmarks within a folder must be listed before the first subfolder.
 
 Note that the “⚡️ Quick Links” folder, which is automatically created by Linkler, is always the last top-level folder displayed.
 
@@ -231,6 +228,8 @@ Each user has a designated Linkler directory. This is where the following reside
 - Optionally, Linkler bookmark-collection Markdown files created other ways, for example, manually created, or harvested from someone else’s Linkler installation, may reside in the user’s Linkler directory.[^OPTIONAL_LBCF_IN_LINKLER_DIRECTORY]
 
 [^OPTIONAL_LBCF_IN_LINKLER_DIRECTORY]: This type of file residing in this directory is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
+
+You can open your Linkler directory with **File » Open Configuration Folder**, but typically there’s no reason for a user to directly view the contents of this folder.
 
 The default location for a user’s Linkler directory is `~/Documents/Linkler`. The location of the user’s Linkler directory can be changed in two ways:
 - in the **Configuration** tab of Linkler’s settings
