@@ -174,18 +174,29 @@ using either
 
 In either (a) Linkler’s status menu or (b) Linkler’s Manager window:
 - Navigate through the folders and subfolders, if necessary, to find the bookmark you want to open.
-- Hover over the bookmark to open a submenu that gives you the following options:
+- Hover over (or right-click on) the bookmark to open a submenu that gives you the following options:
 	- Open in Default Browser
 	- —————————————
 	- Open in Google Chrome
 	- Open in Helium
 	- Open in Safari
 	- Open in Waterfox
-- Select the option you want, and that browser will open a new window and display the site corresponding to that bookmark.
-
-
+- Click the browser option you want, and that browser will open a new window and display the site corresponding to that bookmark.
 
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
+You can open all of the bookmarks in a folder in the browser of your choice using either (a) Linkler’s status menu or (b) Linkler’s Manager window. (This opens only those bookmarks that are at the root level of that folder. It doesn’t open bookmarks in subfolders of that folder.)
+
+#### In Linkler’s status menu
+- Navigate through the folders and subfolders, if necessary, to find the folder whose bookmarks you want to open.
+- Hover over that folder to open a submenu, split vertically.
+	- The top of that submenu shows you any bookmarks and any subfolders in that folder. 
+	- If that folder *does* have root-level bookmarks, you’ll see at the bottom the options:
+		- Open All in Default Browser
+		- Open All in > *(which opens a submenu to select the particular browser you want)*
+- Click the browser option you want, and that browser will open a new window create a tab for each bookmark.
+
+
+
 
 ## Advanced topics
 
