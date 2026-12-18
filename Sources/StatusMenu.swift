@@ -53,15 +53,15 @@ final class StatusMenu: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindo
             let content = Manager(library: library)
                 .frame(minWidth: 450, idealWidth: 640, minHeight: 300, idealHeight: 480)
             let window = NSWindow(contentViewController: NSHostingController(rootView: content))
-            window.title = "Linkler"
+            window.title = "Linkler Manager"
             window.isReleasedWhenClosed = false
             window.isRestorable = false
             window.collectionBehavior.insert(.fullScreenNone)
             let toolbar = NSToolbar(identifier: "Bookmark Manager")
             toolbar.delegate = self
-            toolbar.displayMode = .iconOnly
+            toolbar.displayMode = .iconAndLabel
             window.toolbar = toolbar
-            window.toolbarStyle = .unified
+            window.toolbarStyle = .expanded
             window.center()
             window.delegate = self
             manager = NSWindowController(window: window)
