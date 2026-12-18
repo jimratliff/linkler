@@ -168,7 +168,9 @@ Note that the “⚡️ Quick Links” folder, which is automatically created by
 
 ## Open bookmark(s) in the default browser or a chosen browser
 
-By default, Linkler respects the user’s choice of default browser set in System Settings » Desktop & Dock » Default web browser. Alternatively, Linkler can target a particular browser (regardless of whether it’s the user’s default browser). By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
+By default, Linkler respects the user’s choice of default browser set in System Settings » Desktop & Dock » Default web browser. Alternatively, Linkler can target a particular browser (regardless of whether it’s the user’s default browser).
+
+By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
 
 The user can open in the specified browser either
 - a particular bookmark
@@ -216,7 +218,7 @@ You can open all of a folder’s bookmarks in the browser of your choice using e
 
 The main elements of Linkler’s bookmark-management architecture are:
 - Each user’s Linkler directory. (See “[The user’s Linkler directory](#the-users-linkler-directory)”)
-- Linkler bookmark-collection Markdown files. (See “[Bookmark collections](#bookmark-collections)”)
+- Linkler bookmark-collection Markdown files. (See “[Linkler bookmark collections](#linkler-bookmark-collections)”)
 - Each user’s subscription list. (“[A user’s subscription list](#a-users-subscription-list)”)
 
 ### The user’s Linkler directory
