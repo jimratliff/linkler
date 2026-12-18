@@ -203,24 +203,50 @@ You can open all of a folder’s bookmarks in the browser of your choice using e
 A typical user does *not* need to know the information in this section. For example, it’s possible for a user to create and maintain a robust set of bookmarks without knowing the inner workings of how Linkler manages them under the hood.
 
 However, the following may be of interest to those with certain more-advanced usecases, such as:
-- You want to sync some or all of your bookmarks either (a) with yourself on another Mac or (b) with others.
+- You want to sync some or all of your bookmarks either/both (a) with yourself on another Mac and/or (b) with others.
 - You want to programmatically configure user accounts.
 
 ### Linkler’s bookmark-management architecture
+
+The main elements of Linkler’s bookmark-management architecture are:
+- Each user’s Linkler directory
+- Linkler bookmark-collection Markdown files
+- Each user’s subscription list
+
+#### The user’s Linkler directory
+
+Each user has a designated Linkler directory. This is where the following reside:
+- The user’s subscription list, `0_Linkler_list_of_subscriptions.jsonl`.
+- `⚡️ Quick Links.md`, the Linkler bookmark collection corresponding to the “⚡️ Quick Links” folder.
+- Linkler bookmark-collection Markdown files corresponding to any top-level folder of bookmarks that Linkler itself creates, for example, if the user executes an **Add Folder…** command.
+- Optionally, the Linkler directory can also house Linkler bookmark collections that a user creates manually, or that have been passed down through the centuries from parents to children, from teachers to students, or saviors to disciples. This is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
+
+The default location for a user’s Linkler directory is `~/Documents/Linkler`. This directory can be changed in two ways:
+- in the **Configuration** tab of Linkler’s setting
+- from the terminal, by executing a command such as:
+```sh
+defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/desired_Linkler_folder
+```
+
+By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[^CHANGE_CONFIG_PATH_WITH_TERMINAL] Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
+
+[^CHANGE_CONFIG_PATH_WITH_TERMINAL]: This directory can also be changed in the terminal with, e.g., `defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/desired_Linkler_folder`.
+
+Each user has a directory where Linkler looks for (a) the list of Markdown files to which
 
 #### Bookmark collections
 
 Every top-level folder of bookmarks used by a user corresponds to a Markdown-formated text file (called a Linkler bookmark collection) which provides:
 - the name of the top-level folder
-- the names and hierarchiy of all the subfolders
-- for each bookmark a (title, link) pairs defining that bookmark
+- the names and hierarchy of all the subfolders
+- for each bookmark, a (title, link) pair defining that bookmark
 - in what folder each bookmark belongs
 
 A bookmark-collection file has the following characteristics:
 - its file extension is `.md`
 - it uses Markdown headings to indicate the top-level folder’s name and Markdown subheadings to indicate subfolders
 - it uses Markdown-formatted links for each bookmark (e.g., `[TItle](https://example.com)`)
-- it uses Markdown-list formatting for the sequences of bookmarks
+- it uses Markdown-list formatting for the lists of bookmarks (e.g., a `-` as the first character on a line, followed by a space and then the text of the bookmark specification)
 
 For example, here is an example Linkler bookmark collection, with filename `📰 News sites.md`:
 ```md
@@ -229,35 +255,22 @@ For example, here is an example Linkler bookmark collection, with filename `📰
 - [The New York Times](https://www.nytimes.com/)
 - [The Washington Post](https://www.washingtonpost.com/)
 - [The Guardian](https://www.theguardian.com/us)
-### US sports
-- [ESPN - Serving Sports Fans. Anytime. Anywhere.](https://www.espn.com/)
-- [CBS Sports | News, live scores, schedules, Fantasy, and more](https://www.cbssports.com/)
-- [Yahoo Sports: News, Scores, Video, Fantasy Games, Schedules & More - Yahoo Sports](https://sports.yahoo.com/)
+### US sports news
+- [ESPN](https://www.espn.com/)
+- [CBS Sports](https://www.cbssports.com/)
+- [Yahoo Sports](https://sports.yahoo.com/)
 ## Local news
-- [San Francisco Chronicle - Bay Area news, sports, tech, food](https://www.sfchronicle.com/)
-- [Oakland news | The Oaklandside](https://oaklandside.org/)
+- [San Francisco Chronicle](https://www.sfchronicle.com/)
+- [The Oaklandside](https://oaklandside.org/)
 ```
 
 For each user, Linkler maintains a subscription list in a file named `0_Linkler_list_of_subscriptions.jsonl`. This file contains a list of paths, a path for each Linkler bookmark collection the user wants (with the exception of the “⚡️ Quick Links” folder, which is automatically present).
 
-Each user has a designated Linkler directory. This is where the following reside:
-- The user’s subscription list, `0_Linkler_list_of_subscriptions.jsonl`.
-- `⚡️ Quick Links.md`, the Linkler bookmark collection corresponding to the “⚡️ Quick Links” folder.
-- The Linkler bookmark collection corresponding to any top-level folder of bookmarks that Linkler creates, for example, if the user executes an **Add Folder…** command.
 
-Optionally, the Linkler directory can also house Linkler bookmark collections that a user creates manually, or that have been passed down through the centuries from parents to children, from teachers to students, or saviors to disciples. This is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
 
 The user’s subscription list can include paths that point into the user’s Linkler directory but also include paths that are external to the user’s Linkler directory.
 
-### The user’s Linkler directory
 
-Each user has a Linkler directory in which (a) Linkler stores a subscription list
-
-By default, Linkler stores these files in `~/Documents/Linkler`, but this can be changed in Linkler’s settings.[^CHANGE_CONFIG_PATH_WITH_TERMINAL] Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
-
-[^CHANGE_CONFIG_PATH_WITH_TERMINAL]: This directory can also be changed in the terminal with, e.g., `defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/desired_Linkler_folder`.
-
-Each user has a directory where Linkler looks for (a) the list of Markdown files to which
 
 [^REFRESH]: The **Refresh** command re-reads all the Markdown files of bookmarks to which the user is subscribed, ensuring the user sees the latest versions of the files. The user can execute the **Refresh** command by either (a) `⌘R` when Linkler is the active app, (b) by choosing **File » Refresh** from Linkler’s application menuu, or (c) choosing **Refresh** from Linkler’s status menu.
 
