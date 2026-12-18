@@ -266,6 +266,7 @@ final class Library {
 struct BookmarkActions: View {
     let node: BookmarkNode
     let library: Library
+    var beforeAction: () -> Void = {}
 
     var body: some View {
         if node.url != nil || !node.directBookmarks.isEmpty {
@@ -295,6 +296,7 @@ struct BookmarkActions: View {
     }
 
     private func open(_ browser: URL?) {
+        beforeAction()
         if let url = node.url {
             library.open(url, browser: browser)
         } else {
@@ -479,34 +481,32 @@ struct Manager: View {
         .modifier(RowHoverHighlight())
         .contentShape(Rectangle())
         .contextMenu {
-            BookmarkActions(node: node, library: library)
-            if node.url != nil { Divider() }
-            if !file.isWritable {
-                Text("Editing disabled")
-            } else if node.url != nil {
-                Button("Edit Bookmark…") { editing = BookmarkDraft(file: file, node: node) }
-                Button("Delete Bookmark…", role: .destructive) {
-                    deleting = BookmarkDraft(file: file, node: node)
-                }
+            if node.url != nil {
+                bookmarkCommands(node, file: file)
             } else {
-                Button("New Bookmark…") { editing = BookmarkDraft(file: file, node: node) }
-                Button("Add Folder…") { editing = BookmarkDraft(file: file, node: node, folderAction: .add) }
-                if !isQuickLinksRoot {
-                    Button("Rename Folder…") {
-                        editing = BookmarkDraft(file: file, node: node, folderAction: .rename)
+                BookmarkActions(node: node, library: library)
+                if !file.isWritable {
+                    Text("Editing disabled")
+                } else {
+                    Button("New Bookmark…") { editing = BookmarkDraft(file: file, node: node) }
+                    Button("Add Folder…") { editing = BookmarkDraft(file: file, node: node, folderAction: .add) }
+                    if !isQuickLinksRoot {
+                        Button("Rename Folder…") {
+                            editing = BookmarkDraft(file: file, node: node, folderAction: .rename)
+                        }
+                    }
+                    if node.line != 0 {
+                        Button("Remove Folder…", role: .destructive) {
+                            deleting = BookmarkDraft(file: file, node: node)
+                        }
                     }
                 }
-                if node.line != 0 {
-                    Button("Remove Folder…", role: .destructive) {
+                if node.line == 0 && !isQuickLinksRoot {
+                    Button("Unsubscribe/Remove Folder…") {
                         deleting = BookmarkDraft(file: file, node: node)
                     }
+                    .disabled(library.subscriptions.isLocalFile(file.id) && !file.isWritable)
                 }
-            }
-            if node.line == 0 && !isQuickLinksRoot {
-                Button("Unsubscribe/Remove Folder…") {
-                    deleting = BookmarkDraft(file: file, node: node)
-                }
-                .disabled(library.subscriptions.isLocalFile(file.id) && !file.isWritable)
             }
         }
         var row = AnyView(label)
@@ -556,7 +556,30 @@ struct Manager: View {
                 acceptDrop(items, file: file, parent: parent, sibling: node)
             })
         }
-        return row
+        return AnyView(row.modifier(BookmarkHoverMenu { dismiss in
+            bookmarkCommands(node, file: file, beforeAction: dismiss)
+        }))
+    }
+
+    @ViewBuilder
+    private func bookmarkCommands(
+        _ node: BookmarkNode, file: BookmarkFile, beforeAction: @escaping () -> Void = {}
+    ) -> some View {
+        BookmarkActions(node: node, library: library, beforeAction: beforeAction)
+        Divider()
+        if file.isWritable {
+            Button("Edit Bookmark…") {
+                beforeAction()
+                editing = BookmarkDraft(file: file, node: node)
+            }
+            Button("Delete Bookmark…", role: .destructive) {
+                beforeAction()
+                deleting = BookmarkDraft(file: file, node: node)
+            }
+        } else {
+            Text("Editing disabled")
+                .foregroundStyle(.secondary)
+        }
     }
 
     private func dropSlot(file: BookmarkFile?, parent: BookmarkNode?, sibling: BookmarkNode?) -> some View {
@@ -636,6 +659,74 @@ private struct RowHoverHighlight: ViewModifier {
                     .fill(isHovered ? Color.accentColor.opacity(0.15) : Color.clear)
             }
             .onHover { isHovered = $0 }
+    }
+}
+
+private struct BookmarkHoverMenu<MenuContent: View>: ViewModifier {
+    @ViewBuilder let commands: (@escaping () -> Void) -> MenuContent
+    @State private var isPresented = false
+    @State private var rowHovered = false
+    @State private var menuHovered = false
+    @State private var pending: Task<Void, Never>?
+
+    func body(content: Content) -> some View {
+        content
+            .onHover { inside in
+                rowHovered = inside
+                pending?.cancel()
+                if inside && !isPresented {
+                    pending = Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(450))
+                        guard !Task.isCancelled, rowHovered, NSEvent.pressedMouseButtons == 0 else { return }
+                        isPresented = true
+                    }
+                } else if !inside {
+                    dismissAfterLeaving()
+                }
+            }
+            .popover(isPresented: $isPresented, arrowEdge: .trailing) {
+                VStack(alignment: .leading, spacing: 2) {
+                    commands(dismiss)
+                }
+                .buttonStyle(BookmarkHoverButtonStyle())
+                .padding(6)
+                .frame(minWidth: 190)
+                .onHover { inside in
+                    menuHovered = inside
+                    pending?.cancel()
+                    if !inside { dismissAfterLeaving() }
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification)) { _ in
+                dismiss()
+            }
+            .onDisappear { dismiss() }
+    }
+
+    private func dismissAfterLeaving() {
+        guard isPresented, !rowHovered, !menuHovered else { return }
+        pending = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled, !rowHovered, !menuHovered else { return }
+            dismiss()
+        }
+    }
+
+    private func dismiss() {
+        pending?.cancel()
+        menuHovered = false
+        isPresented = false
+    }
+}
+
+private struct BookmarkHoverButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .modifier(RowHoverHighlight())
+            .contentShape(Rectangle())
     }
 }
 
