@@ -34,7 +34,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 - Free and open source, made available under [the MIT License](https://opensource.org/license/mit).
 - Linkler presents to the user three primary UI elements:
 	- a status menu (i.e., in the right-most side of the menu bar), labeled by an icon (viz., outline of a bookmark ribbon with a V-shaped notch at the bottom): <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
-	- a bookmark-management window that can be displayed by the user from either (a) the application menu: **Window » Manage Bookmarks…** or (b) the status menu’s **Manage Bookmarks…** item.
+	- a bookmark-management window (the Manager) that can be displayed by the user from either (a) the application menu: **Window » Manage Bookmarks…** or (b) the status menu’s **Manage Bookmarks…** item.
 	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
 - A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser. (See “[Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)” below.)
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
@@ -174,6 +174,8 @@ using either
 
 #### Using Linkler’s status menu
 When you hover over a folder or subfolder in Linkler’s status menu, this opens a submenu split vertically by a horizontal divider. The top half lists the bookmarks at the root level of that folder, followed by any subfolders within that folder. The botton half
+
+#### Using Linkler’s bookmark-manager window
 
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
 
