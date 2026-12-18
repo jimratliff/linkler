@@ -57,12 +57,12 @@ You can bookmark the active tab of a browser (or all tabs in a browser window) w
 
 #### Bookmark the active tab in the active browser window
 
-There are two ways to quickly bookmark a browser tab: The first is likely faster (at least if you know the keyboard shortcut), but you may want to ultimately move the resulting bookmark into a different folder location later. The second method requires a little more mousing, but the resulting bookmark winds up where you want it the first time.
+There are two ways to quickly bookmark the currently active browser tab: The first is likely faster (once you know the keyboard shortcut), but you may want to ultimately move the resulting bookmark into a different folder location later. The second method requires a little more mousing, but the resulting bookmark winds up where you want it the first time.
 
 After making sure that (a) the desired browser is the active app, (b) the desired browser window is active, and (c) the desired tab is the active tab:
 
 - Use a keyboard shortcut to create a bookmark in Linkler’s dedicated “⚡️ Quick Links” folder.
-	- From the keyboard, hit `⌃⌥⌘B` (control-option-command B). This puts a bookmark of the active tab into “⚡️ Quick Links” folder, from where you can relocate it if necessary.
+	- From the keyboard, hit `⌃⌥⌘B` (control-option-command B). This puts a bookmark of the active tab into the “⚡️ Quick Links” folder, from where you can relocate it if necessary.
 - Use Linkler’s status menu to create a bookmark in any folder you want. 
 	- Within the status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
@@ -171,6 +171,9 @@ using either
 - Linkler’s status menu.
 
 ### Open a bookmark in the default browser or a chosen browser
+
+#### Using Linkler’s status menu
+When you hover over a folder or subfolder in Linkler’s status menu, this opens a submenu split vertically by a horizontal divider. The top half lists the bookmarks at the root level of that folder, followed by any subfolders within that folder. The botton half
 
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
 
