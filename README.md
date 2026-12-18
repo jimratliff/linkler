@@ -211,17 +211,19 @@ However, the following may be of interest to those with certain more-advanced us
 The main elements of Linkler’s bookmark-management architecture are:
 - Each user’s Linkler directory. (See “[The user’s Linkler directory](#the-users-linkler-directory)”)
 - Linkler bookmark-collection Markdown files. (See “[Bookmark collections](#bookmark-collections)”)
-- Each user’s subscription list
+- Each user’s subscription list. (“[A user’s subscription list](#a-users-subscription-list)”)
 
 #### The user’s Linkler directory
 
 Each user has a designated Linkler directory. This is where the following reside:
-- The user’s subscription list, `0_Linkler_list_of_subscriptions.jsonl`.
+- The user’s subscription list, `0_Linkler_list_of_subscriptions.jsonl`. (See “[A user’s subscription list](#a-users-subscription-list).”)
 - `⚡️ Quick Links.md`, the Linkler bookmark collection corresponding to the “⚡️ Quick Links” folder.
 - Linkler bookmark-collection Markdown files corresponding to any top-level folder of bookmarks that Linkler itself creates, for example, if the user executes an **Add Folder…** command.
-- Optionally, Linkler bookmark-collection Markdown files created other ways, for example, manually created, or harvested from someone else’s Linkler installation. This type of file residing in this directory is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
+- Optionally, Linkler bookmark-collection Markdown files created other ways, for example, manually created, or harvested from someone else’s Linkler installation, may reside in the user’s Linkler directory.[^OPTIONAL_LBCF_IN_LINKLER_DIRECTORY]
 
-The default location for a user’s Linkler directory is `~/Documents/Linkler`. This directory can be changed in two ways:
+[^OPTIONAL_LBCF_IN_LINKLER_DIRECTORY]: This type of file residing in this directory is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
+
+The default location for a user’s Linkler directory is `~/Documents/Linkler`. The location of the user’s Linkler directory can be changed in two ways:
 - in the **Configuration** tab of Linkler’s settings
 - from the terminal, by executing a command such as:
 ```sh
@@ -229,6 +231,8 @@ defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/C
 ```
 
 Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
+
+
 
 #### Bookmark collections
 
