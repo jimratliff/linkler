@@ -9,14 +9,13 @@
 	- [Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)
 	- [Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)
 - [Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)
-	- [Open a bookmark in the default browser or a chosen browser](#open-a-bookmark-in-the-default-browser-or-a-chosen-browser)
+	- [Open a single bookmark in the default browser or a chosen browser](#open-a-single-bookmark-in-the-default-browser-or-a-chosen-browser)
 	- [Open a folder of bookmarks in a single window of the default browser or a chosen browser](#open-a-folder-of-bookmarks-in-a-single-window-of-the-default-browser-or-a-chosen-browser)
 - [Advanced: Linkler’s bookmark-management architecture](#advanced-linklers-bookmark-management-architecture)
 	- [The user’s Linkler directory](#the-users-linkler-directory)
 	- [Linkler bookmark collections](#linkler-bookmark-collections)
 	- [A user’s subscription list](#a-users-subscription-list)
 - [Miscellaenous advanced topics](#miscellaneous-advanced-topics)
-	- [Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list)
 	- [Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)
 	- [Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)
 - [Developer topics](#developer-topics)
@@ -112,6 +111,8 @@ By subscribing to a Markdown file of bookmarks:
 - The user will receive any changes made by others to the bookmarks in that file either (a) when Linkler launches, (b) whenever the user chooses Linkler’s **Refresh** command,[^REFRESH] or (c) whenever the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, which automatically triggers a **Refresh**..
 - If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the appropriate Linkler bookmark-collection file so that other users that subscribe to that Linkler bookmark-collection file will also see those changes.
 
+[^REFRESH]: The **Refresh** command re-reads all the Markdown files of bookmarks to which the user is subscribed, ensuring the user sees the latest versions of the files. The user can execute the **Refresh** command by either (a) `⌘R` when Linkler is the active app, (b) by choosing **File » Refresh** from Linkler’s application menuu, or (c) choosing **Refresh** from Linkler’s status menu.
+
 ### Organize and reorganize bookmarks
 
 You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s Manager window (not the status menu):
@@ -125,13 +126,17 @@ You can organize and reorganize your Linkler bookmark collections by the followi
 
 Adding a new top-level folder has slightly different options and instructions than adding a subfolder.
 
-To add a new top-level folder, either:
+To add a new top-level folder,[^NEW_FOLDER_CREATES_FILE] either:
 - Click the “Folder+” icon (<img src="docs/images/folder.badge.plus.png" width="16" alt="Linkler’s new-folder icon">) in the toolbar of the Manager window
 - Right-click in an empty region of the Manager window (e.g., either to the right of or below the displayed folders) and choose **Add folder…**.
+
+[^NEW_FOLDER_CREATES_FILE]: Whenever the user constructs a new top-level folder of bookmarks, that creates a new Linkler bookmark-collection Markdown file, in the user’s Linkler directory, to which the user is automatically subscribed. (See “[Linkler bookmark collections](#linkler-bookmark-collections).”)
 
 To add a new subfolder, in the Manager window, navigate to and locate the folder into which you want to add a subfolder. Right-click on that folder and select **Add Folder…**.
 
 Whichever mechanism you use to summon the Add Folder dialog box, you’ll enter the desired folder name there.
+
+
 
 ##### Remove or unsubscribe from a folder
 
@@ -304,9 +309,9 @@ When Linkler launches, if there is no subscription-list file, Linkler creates on
 
 ## Miscellaneous advanced topics
 
-[^REFRESH]: The **Refresh** command re-reads all the Markdown files of bookmarks to which the user is subscribed, ensuring the user sees the latest versions of the files. The user can execute the **Refresh** command by either (a) `⌘R` when Linkler is the active app, (b) by choosing **File » Refresh** from Linkler’s application menuu, or (c) choosing **Refresh** from Linkler’s status menu.
 
-Whenever the user constructs a new top-level folder of bookmarks, that creates a new Markdown file, in the user’s Linkler directory, to which the user is automatically subscribed.
+
+
 
 
 ### Add or remove browsers as targets for opening bookmarks
