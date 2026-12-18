@@ -68,8 +68,10 @@ After making sure that (a) the desired browser is the active app, (b) the desire
 	- Within the status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
 Regarding the first, quicker method:
-- The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal (see “[Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)” below).
+- The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal[^TERMINAL_CAPITALIZATION] (see “[Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)” below).
 - The “⚡️ Quick Links” folder is automatically created by Linkler when Linkler launches and is dedicated to playing this role of housing these quickly captured bookmarks. This folder is always listed last of all top-level folders by Linkler.[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST] It cannot be reordered.
+
+[^TERMINAL_CAPITALIZATION]: Throughout, I use lowercase “terminal” to refer to any terminal-emulation application, such as Apple’s Terminal, [iTerm](https://iterm2.com/), [Ghostty](https://ghostty.org/), etc.
 
 [^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST]: This folder is *not* listed in the user’s subscription list, since it is automatically created. (See “[A user’s subscription list](#a-users-subscription-list).”)
 
@@ -231,7 +233,7 @@ Each user has a designated Linkler directory. This is where the following reside
 
 [^OPTIONAL_LBCF_IN_LINKLER_DIRECTORY]: This type of file residing in this directory is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
 
-You can open your Linkler directory with **File » Open Configuration Folder**, but typically there’s no reason for a user to directly view the contents of this folder.
+A user can open their Linkler directory with **File » Open Configuration Folder**, but typically there’s no reason for a user to directly view the contents of this folder.
 
 The default location for a user’s Linkler directory is `~/Documents/Linkler`. The location of the user’s Linkler directory can be changed in two ways:
 - in the **Configuration** tab of Linkler’s settings
@@ -240,7 +242,7 @@ The default location for a user’s Linkler directory is `~/Documents/Linkler`. 
 defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/desired_Linkler_folder
 ```
 
-Nevertheless, the user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
+Note that a user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
 
 ### Linkler bookmark collections
 
@@ -253,8 +255,8 @@ Every top-level folder of bookmarks corresponds to a Markdown-formated text file
 A bookmark-collection file has the following characteristics:
 - its file extension is `.md`
 - it uses Markdown headings to indicate the top-level folder’s name and Markdown subheadings to indicate subfolders[^BOOKMARK_FOLDER_NAME_FROM_HEADINGS]
-- it accepts but doesn’t reqwuire Markdown-formatted links for each bookmark (e.g., `[TItle](https://example.com)`)
-- it uses Markdown-list formatting for the lists of bookmarks (e.g., a `-` as the first character on a line, followed by a space and then the text of the bookmark specification)
+- it uses Markdown-formatted links for each bookmark (e.g., `[Title](https://example.com)`)
+- it accepts but doesn’t require Markdown-list formatting for the lists of bookmarks (e.g., a `-` as the first character on a line, followed by a space and then the text of the bookmark specification)
 
 [^BOOKMARK_FOLDER_NAME_FROM_HEADINGS]: The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file. (If the Markdown file is empty, an empty folder of bookmarks is created and its name is the filename of the empty Markdown file (sans extension). Its first edit creates a level-one heading. A later-provided level-1 heading different from the filename would rename the folder next time it reads the file.) Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
 
@@ -280,13 +282,13 @@ For each user, Linkler maintains a subscription list in a text file named `0_Lin
 
 This file contains a list of paths, with a path for each Linkler bookmark collection the user wants (with the exception of the “⚡️ Quick Links” folder, which is automatically present in Linkler and therefore doesn’t have an entry in the subscription list).
 
-The order in which the paths are listed in the subscription list determines the order in which the corresponding folders of bookmarks will be displayed in Linkler’s interface.
+The order in which the paths are listed in the subscription list determines the order in which the corresponding folders of bookmarks will be displayed in Linkler’s interface, both in the status menu and the Manager window.
 
 Each path can be either (a) an absolute path or (b) a path relative to the user’s Linkler directory.
 - In an absolute path, a tilde ('~') will be expanded to the user’s home directory.
 - As an example of a path relative to the user’s Linkler directory: The above-example Linkler bookmark collection `📰 News sites.md`, which resides in the user’s Linkler directory, could be referenced in the user’s subscription list simply by the relative path `"📰 News sites.md"`.
 
-The user’s subscription list can include paths that reference Linkler bookmark collections in the user’s Linkler directory but also include paths that reference Linkler bookmark collections that are external to the user’s Linkler directory.
+The user’s subscription list can include paths that reference Linkler bookmark collections (a) in the user’s Linkler directory or (b) that are external to the user’s Linkler directory.
 
 Here’s an example `0_Linkler_list_of_subscriptions.jsonl` subscription list:
 ```
@@ -306,7 +308,7 @@ Here’s an example `0_Linkler_list_of_subscriptions.jsonl` subscription list:
 "📰 News sites.md"
 "💰 Accounts to review monthly.md"
 ```
-When Linkler launches, if there is no subscription-list file, Linkler creates one from a commented template. Linkler loads the available files and lists subscription problems in one warning. (An empty subscriptions list opens an empty Manager window.) Files you can read but cannot write show **Editing disabled** when the corresponding folder is selected in the Manager window.
+When Linkler launches, if there is no subscription-list file, Linkler creates one from a commented template. Linkler loads any specified Linkler bookmark-collection files and lists any subscription problems in one warning. (An empty subscriptions list opens an empty Manager window.) Files you can read but cannot write show **Editing disabled** when the corresponding folder is selected in the Manager window.
 
 ## Miscellaneous advanced topics
 
@@ -329,7 +331,7 @@ defaults write com.virtualperfection.linkler BrowserBundleIDs -array \
 by adding the bundle ID of a different browser,[^FIND_BUNDLE_ID] or deleting the bundle ID of a browser you want to remove from the list.
 
 > [!IMPORTANT]
-> Linkler currently supports (a) opening an entire folder of bookmarks into a single browser window and (b) capturing the active tab of the active browser **only for Chrome, Helium, Safari, and Waterfox**.[^BROWSER_COMPATIBILITY_ISSUES] Thus, while most of Linkler’s functionality can be extended to additional browsers by a single `defaults write` command, capturing a browser’s current URLs and opening a folder of bookmarks in a single browser window would require browser-specific modifications in Linkler. Feel free to fork and ask Codex, Claude, etc. to make the necessary modifications.
+> Linkler currently supports (a) opening an entire folder of bookmarks into a single browser window and (b) capturing the active tab of the active browser (or all tabs of the active window) **only for Chrome, Helium, Safari, and Waterfox**.[^BROWSER_COMPATIBILITY_ISSUES] Thus, while most of Linkler’s functionality can be extended to additional browsers by a single `defaults write` command, capturing a browser’s current URL(s) and opening a folder of bookmarks in a single browser window would require browser-specific modifications in Linkler. Feel free to fork this repo and ask Codex, Claude, etc. to make the necessary modifications.
 
 [^BACKSLASH_LINE_ENDS]: The backslash (“\”) at the end of each line allows the command to continue to the next line. The backslash must be the last character on the line: no whitespace character may follow it.
 
@@ -343,13 +345,26 @@ defaults delete com.virtualperfection.linkler BrowserBundleIDs
 ```
 
 ### Change the keyboard shortcut for quickly bookmarking the active tab using the terminal
-In addition to configuring the keyboard shortcut for quickly bookmarking the active tab in Linkler’s Settings, you can do this in the terminal by executing a command such as:
+In addition to configuring the keyboard shortcut for quickly bookmarking the active tab in the **Shortcut** tab of Linkler’s Settings, you can do also this in the terminal by executing a command such as the following (which is the default):
 
 ```sh
 defaults write com.virtualperfection.linkler QuickBookmarkHotKey -string 'control+option+command+B'
 ```
+subject to:
+- the hotkey must include either 'control' or 'command' (or both)
+- the hotkey may also include 'option' and/or 'shift'
+- the modifier(s) may appear in any order (but any modifier may appear only once)
+- the modifier names and the non-modifier letter are case insensitive[^CASE_INSENSITIVE_HOTKEY]
+- the non-modifier character must be a single letter or digit
 
-Use a letter or digit and include Control or Command. Option and Shift are also available. Refresh or relaunch Linkler after changing this key in Terminal.
+[^CASE_INSENSITIVE_HOTKEY]: E.g., `command+control+b` and `Control+Command+B` are equivalent.
+
+**Refresh** or relaunch Linkler after changing this key in the terminal.
+
+To restore the default hotkey:
+```sh
+defaults delete com.virtualperfection.linkler QuickBookmarkHotKey
+```
 
 
 ## Developer topics
