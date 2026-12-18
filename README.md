@@ -176,7 +176,7 @@ In either (a) Linkler’s status menu or (b) Linkler’s Manager window:
 - Navigate through the folders and subfolders, if necessary, to find the bookmark you want to open.
 - Hover over the bookmark to open a submenu that gives you the following options:
 	- Open in Default Browser
-	- _______________________
+	- - - - - - - - - - - - -
 	- Open in Google Chrome
 	- Open in Helium
 	- Open in Safari
