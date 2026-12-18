@@ -11,7 +11,9 @@
 - [Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)
 	- [Open a bookmark in the default browser or a chosen browser](#open-a-bookmark-in-the-default-browser-or-a-chosen-browser)
 	- [Open a folder of bookmarks in a single window of the default browser or a chosen browser](#open-a-folder-of-bookmarks-in-a-single-window-of-the-default-browser-or-a-chosen-browser)
-- [Advanced topics](#advanced-topics) 
+- [Advanced topics](#advanced-topics)
+	- [Introduction](#introduction)
+	- [Linkler’s bookmark-management architecture](#linklers-bookmark-management-architecture)
 	- [Linkler bookmark-collection files](#linkler-bookmark-collection-files)
 	- [Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list)
 	- [The user’s Linkler directory](#the-users-linkler-directory)
@@ -198,15 +200,17 @@ You can open all of a folder’s bookmarks in the browser of your choice using e
 
 ## Advanced topics
 
-### Introduction
 
-A typical user does *not* need to know the information in this section. For example, it’s possible for a user to create and maintain a robust set of bookmarks without knowing the inner workings of how Linkler manages them under the hood.
-
-However, the following may be of interest to those with certain more-advanced usecases, such as:
-- You want to sync some or all of your bookmarks either/both (a) with yourself on another Mac and/or (b) with others.
-- You want to programmatically configure user accounts.
 
 ### Linkler’s bookmark-management architecture
+
+> [!TIP]
+> 
+> A typical user does *not* need to know the information in this section. For example, it’s possible for a user to create and > maintain a robust set of bookmarks without knowing the inner workings of how Linkler manages them under the hood.
+> 
+> However, the following may be of interest to those with certain more-advanced usecases, such as:
+> - You want to sync some or all of your bookmarks either/both (a) with yourself on another Mac and/or (b) with others.
+> - You want to programmatically configure user accounts.
 
 The main elements of Linkler’s bookmark-management architecture are:
 - Each user’s Linkler directory. (See “[The user’s Linkler directory](#the-users-linkler-directory)”)
@@ -265,7 +269,7 @@ For example, here is an example Linkler bookmark collection, with filename `📰
 ```
 A Linkler bookmark-collection file can reside in a user’s Linkler directory, but it need not.
 
-### A user’s subscription list
+#### A user’s subscription list
 For each user, Linkler maintains a subscription list in a text file named `0_Linkler_list_of_subscriptions.jsonl` that resides in the user’s Linkler directory.
 
 This file contains a list of paths, with a path for each Linkler bookmark collection the user wants (with the exception of the “⚡️ Quick Links” folder, which is automatically present).
