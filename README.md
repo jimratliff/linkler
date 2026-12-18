@@ -58,7 +58,7 @@ You can bookmark the active tab of a browser (or all tabs in a browser window) w
 
 #### Bookmark the active tab in the active browser window
 
-There are two ways to quickly bookmark the currently active browser tab: The first is likely faster (once you know the keyboard shortcut), but you may want to ultimately move the resulting bookmark into a different folder location later. The second method requires a little more mousing, but the resulting bookmark winds up where you want it the first time.
+There are two ways to bookmark the currently active browser tab: The first is likely faster (once you know the keyboard shortcut), but, if you use that method, you may ultimately want to move the resulting bookmark into a different folder location later. The second method requires a little more mousing, but the resulting bookmark winds up where you want it the first time.
 
 After making sure that (a) the desired browser is the active app, (b) the desired browser window is active, and (c) the desired tab is the active tab:
 
@@ -67,11 +67,11 @@ After making sure that (a) the desired browser is the active app, (b) the desire
 - Use Linkler’s status menu to create a bookmark in any folder you want. 
 	- Within the status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
-Regarding the first method:
+Regarding the first, quicker method:
 - The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal (see “[Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)” below).
-- The “⚡️ Quick Links” folder is automatically created by Linkler and is dedicated to playing this role of housing these quickly captured bookmarks. This folder is always listed last of all top-level folders by Linkler.[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST] It cannot be reordered.
+- The “⚡️ Quick Links” folder is automatically created by Linkler when Linkler launches and is dedicated to playing this role of housing these quickly captured bookmarks. This folder is always listed last of all top-level folders by Linkler.[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST] It cannot be reordered.
 
-[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST]: This folder is *not* listed in the user’s subscription list, since it is automatically created. (See “[Subscriptions and the Linkler subscription list](#subscriptions-and-the-linkler-subscription-list).”)
+[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST]: This folder is *not* listed in the user’s subscription list, since it is automatically created. (See “[A user’s subscription list](#a-users-subscription-list).”)
 
 #### Bookmark all of the tabs in the active browser window
 You can bookmark all of the tabs in the active browser window using the same technique as the more-mousey method for bookmarking a single tab. (See “[Bookmark the active tab in the active browser window](#bookmark-the-active-tab-in-the-active-browser-window)” above.)
