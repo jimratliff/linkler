@@ -272,14 +272,24 @@ struct BookmarkActions: View {
             Button(node.url == nil ? "Open All in Default Browser" : "Open in Default Browser") {
                 open(nil)
             }
-            Menu(node.url == nil ? "Open All In" : "Open In") {
-                ForEach(library.browserIDs, id: \.self) { id in
-                    if let app = library.browserURL(id) {
-                        Button(FileManager.default.displayName(atPath: app.path).replacingOccurrences(of: ".app", with: "")) {
-                            open(app)
-                        }
+            let browsers = library.browserIDs.compactMap { library.browserURL($0) }
+            if !browsers.isEmpty {
+                if node.url != nil {
+                    Divider()
+                    browserCommands(browsers)
+                } else {
+                    Menu("Open All In") {
+                        browserCommands(browsers)
                     }
                 }
+            }
+        }
+    }
+
+    private func browserCommands(_ browsers: [URL]) -> some View {
+        ForEach(browsers, id: \.self) { app in
+            Button(FileManager.default.displayName(atPath: app.path).replacingOccurrences(of: ".app", with: "")) {
+                open(app)
             }
         }
     }
@@ -466,9 +476,11 @@ struct Manager: View {
         .lineLimit(1)
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: rowHeight)
+        .modifier(RowHoverHighlight())
         .contentShape(Rectangle())
         .contextMenu {
             BookmarkActions(node: node, library: library)
+            if node.url != nil { Divider() }
             if !file.isWritable {
                 Text("Editing disabled")
             } else if node.url != nil {
@@ -611,6 +623,19 @@ private struct BookmarkDrag: Codable, Transferable {
 
     static var transferRepresentation: some TransferRepresentation {
         CodableRepresentation(contentType: .linklerRow).visibility(.ownProcess)
+    }
+}
+
+private struct RowHoverHighlight: ViewModifier {
+    @State private var isHovered = false
+
+    func body(content: Content) -> some View {
+        content
+            .background {
+                RoundedRectangle(cornerRadius: 5)
+                    .fill(isHovered ? Color.accentColor.opacity(0.15) : Color.clear)
+            }
+            .onHover { isHovered = $0 }
     }
 }
 
