@@ -677,27 +677,40 @@ private struct BookmarkHoverMenu<MenuContent: View>: ViewModifier {
                 if inside && !isPresented {
                     pending = Task { @MainActor in
                         try? await Task.sleep(for: .milliseconds(450))
-                        guard !Task.isCancelled, rowHovered, NSEvent.pressedMouseButtons == 0 else { return }
+                        guard !Task.isCancelled, rowHovered, NSEvent.pressedMouseButtons == 0,
+                              NSApp.currentEvent?.type != .leftMouseDragged else { return }
                         isPresented = true
                     }
                 } else if !inside {
                     dismissAfterLeaving()
                 }
             }
-            .popover(isPresented: $isPresented, arrowEdge: .trailing) {
-                VStack(alignment: .leading, spacing: 2) {
-                    commands(dismiss)
+            .background {
+                BookmarkPopoverAnchor(isPresented: $isPresented) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        commands(dismiss)
+                    }
+                    .buttonStyle(BookmarkHoverButtonStyle())
+                    .padding(6)
+                    .frame(width: 220)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .onHover { inside in
+                        menuHovered = inside
+                        pending?.cancel()
+                        if !inside { dismissAfterLeaving() }
+                    }
                 }
-                .buttonStyle(BookmarkHoverButtonStyle())
-                .padding(6)
-                .frame(minWidth: 190)
-                .onHover { inside in
-                    menuHovered = inside
+            }
+            .onChange(of: isPresented) { _, presented in
+                if !presented {
                     pending?.cancel()
-                    if !inside { dismissAfterLeaving() }
+                    menuHovered = false
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification)) { _ in
+                dismiss()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
                 dismiss()
             }
             .onDisappear { dismiss() }
@@ -716,6 +729,62 @@ private struct BookmarkHoverMenu<MenuContent: View>: ViewModifier {
         pending?.cancel()
         menuHovered = false
         isPresented = false
+    }
+}
+
+private struct BookmarkPopoverAnchor<MenuContent: View>: NSViewRepresentable {
+    @Binding var isPresented: Bool
+    @ViewBuilder let menuContent: () -> MenuContent
+
+    final class Anchor: NSView {
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    }
+
+    @MainActor
+    final class Coordinator {
+        let popover = NSPopover()
+        private var mouseMonitor: Any?
+
+        init() {
+            popover.behavior = .applicationDefined
+            popover.animates = false
+        }
+
+        func show(from anchor: Anchor, content: MenuContent, dismiss: @escaping () -> Void) {
+            guard !popover.isShown, anchor.window != nil else { return }
+            let controller = NSHostingController(rootView: content)
+            popover.contentViewController = controller
+            popover.contentSize = controller.view.fittingSize
+            popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .maxX)
+            mouseMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown, .leftMouseDragged]) { [weak self] event in
+                guard let self, event.window !== popover.contentViewController?.view.window else { return event }
+                close()
+                dismiss()
+                // Pass the original event through to the row, including trackpad drags.
+                return event
+            }
+        }
+
+        func close() {
+            if let mouseMonitor { NSEvent.removeMonitor(mouseMonitor) }
+            mouseMonitor = nil
+            if popover.isShown { popover.close() }
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+    func makeNSView(context: Context) -> Anchor { Anchor() }
+
+    func updateNSView(_ anchor: Anchor, context: Context) {
+        if isPresented {
+            context.coordinator.show(from: anchor, content: menuContent()) { isPresented = false }
+        } else {
+            context.coordinator.close()
+        }
+    }
+
+    static func dismantleNSView(_ anchor: Anchor, coordinator: Coordinator) {
+        coordinator.close()
     }
 }
 
