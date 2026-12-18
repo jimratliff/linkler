@@ -45,7 +45,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL. (See “[Manually add a bookmark](#manually-add-a-bookmark)” below.)
 	- Importing an `.html` file of bookmarks exported by a browser. (See “[Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)” below.)
 	- Subscribing to one or more existing Linkler bookmark-collection files. (See “[Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)” below.)
-- All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox. (See “[The user’s Linkler directory](#the-users-linkler-directory)” and “[Linkler bookmark-collection files](#linkler-bookmark-collection-files)” below.)
+- All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox. (See “[Advanced: Linkler’s bookmark-management architecture](#advanced-linklers-bookmark-management-architecture)” below.)
 - Linkler uses native SwiftUI menus and windows and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.)
 
 ## Populate Linkler with bookmarks
@@ -308,11 +308,6 @@ Here’s an example `0_Linkler_list_of_subscriptions.jsonl` subscription list:
 When Linkler launches, if there is no subscription-list file, Linkler creates one from a commented template. Linkler loads the available files and lists subscription problems in one warning. (An empty subscriptions list opens an empty Manager window.) Files you can read but cannot write show **Editing disabled** when the corresponding folder is selected in the Manager window.
 
 ## Miscellaneous advanced topics
-
-
-
-
-
 
 ### Add or remove browsers as targets for opening bookmarks
 
