@@ -191,6 +191,7 @@ You can open all of the bookmarks in a folder in the browser of your choice usin
 - Hover over that folder to open a submenu, split vertically.
 	- The top of that submenu shows you any bookmarks and any subfolders in that folder. 
 	- If that folder *does* have root-level bookmarks, you’ll see at the bottom the options:
+		- —————————————
 		- Open All in Default Browser
 		- Open All in > *(which opens a submenu to select the particular browser you want)*
 - Click the browser option you want, and that browser will open a new window create a tab for each bookmark.
