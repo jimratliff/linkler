@@ -38,7 +38,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
 - A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser. (See “[Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)” below.)
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
-- Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be renamed and reorganized (using drag-and-drop) in the bookmark-management window. See “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below.
+- Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be renamed and reorganized (using drag-and-drop) in the Manager window. See “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below.
 - Bookmarks and/or bookmark collections can be added by:
 	- Bookmarking the current URL that is displayed by a browser (or bookmarking all the tabs in the active browser window). (See “[Bookmark a webpage or webpages currently open in a browser](#bookmark-a-webpage-or-webpages-currently-open-in-a-browser)” below.)
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL. (See “[Manually add a bookmark](#manually-add-a-bookmark)” below.)
@@ -53,7 +53,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 You can bookmark the active tab of a browser (or all tabs in a browser window) when that browser is the active app.[^BROWSER_MUST_BE_ACTIVE_APP]
 
-[^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s bookmark-management window but only through Linkler’s status menu, which doesn’t change the active app to Linkler.)
+[^BROWSER_MUST_BE_ACTIVE_APP]: The browser must be the active app (e.g., the browser’s name must appear immediately to the right of the  menu in the menu bar) when you activate Linkler’s status menu in order for Linkler to know what URL you want to bookmark. (This explains why this bookmarking functionality isn’t available using Linkler’s Manager window but only through Linkler’s status menu, which doesn’t change the active app to Linkler.)
 
 #### Bookmark the active tab in the active browser window
 
@@ -83,7 +83,7 @@ After making sure that (a) the desired browser is the active app and (b) the des
 ### Manually add a bookmark
 You can manually add a bookmark (for example, if you have the URL but don’t have the webpage open in any browser) in any subfolder.
 
-In the bookmark-management window, right-click on any folder and choose **New Bookmark…**.
+In the Manager window, right-click on any folder and choose **New Bookmark…**.
 
 This presents a “New Bookmark” dialog box with two text fields: “Title” and “URL”. Underneath “New Bookmark,” it states “Save in ‘*Some folder*’” so that you can confirm the destination before clicking the “Save” button.
 
@@ -95,7 +95,7 @@ After selecting the .html file in the Open dialog, Linkler creates a new top-lev
 
 Linkler creates bookmarks from `http`, `https`, and absolute file URLS (e.g., `file:///`) and skips browser-specific metadata.
 
-Note that, when browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s bookmark-management window using drag-and-drop (see “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below). You can instead create more-targeted exports using, for example, the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
+Note that, when browsers export their bookmarks, they often add one or two higher-level wrapping folders that undesirably bury the ones you care about. You can promote the desired bookmark folder in Linkler’s Manager window using drag-and-drop (see “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below). You can instead create more-targeted exports using, for example, the “[Selective Bookmarks Export Tool](https://github.com/LightAPIs/free-export-bookmarks)” browser extension, which is available for all major browsers.
 
 ### Subscribe to an existing Linkler bookmark collection
 You may have access to an existing Linkler bookmark collection. This would be a Markdown-formatted text file (extension `.md`) with links and perhaps hierarchical headings. (See “[Linkler bookmark-collection files](#linkler-bookmark-collection-files)” below.)
@@ -108,7 +108,7 @@ Alternatively, you can directly edit the user’s subscriptions list and add the
 
 ### Organize and reorganize bookmarks
 
-You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s bookmark-management window (not the status menu):
+You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s Manager window (not the status menu):
 - add, remove, or rename a folder of bookmarks
 - add or remove a bookmark or edit its title and/or URL
 - reorder and change the hierarchical relationships between folders of bookmarks using drag-and-drop
@@ -120,33 +120,33 @@ You can organize and reorganize your Linkler bookmark collections by the followi
 Adding a new top-level folder has slightly different options and instructions than adding a subfolder.
 
 To add a new top-level folder, either:
-- Click the “Folder+” icon (<img src="docs/images/folder.badge.plus.png" width="16" alt="Linkler’s new-folder icon">) in the toolbar of the bookmark-management window
-- Right-click in an empty region of the bookmark-management window (e.g., either to the right of or below the displayed folders) and choose **Add folder…**.
+- Click the “Folder+” icon (<img src="docs/images/folder.badge.plus.png" width="16" alt="Linkler’s new-folder icon">) in the toolbar of the Manager window
+- Right-click in an empty region of the Manager window (e.g., either to the right of or below the displayed folders) and choose **Add folder…**.
 
-To add a new subfolder, in the bookmark-management window, navigate to and locate the folder into which you want to add a subfolder. Right-click on that folder and select **Add Folder…**.
+To add a new subfolder, in the Manager window, navigate to and locate the folder into which you want to add a subfolder. Right-click on that folder and select **Add Folder…**.
 
 Whichever mechanism you use to summon the Add Folder dialog box, you’ll enter the desired folder name there.
 
 ##### Remove or unsubscribe from a folder
 
-If a user doesn’t want to see a folder of bookmarks show up in their menus, simply remove it using the bookmark-management window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select whichever of **Unsubscribe/Remove Folder** or **Remove Folder…** you see. (This depends on whether the folder is top level or a subfolder, respectively.[^REMOVE_UNSUBSCRIBE_DIFFERENCE])
+If a user doesn’t want to see a folder of bookmarks show up in their menus, simply remove it using the Manager window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select whichever of **Unsubscribe/Remove Folder** or **Remove Folder…** you see. (This depends on whether the folder is top level or a subfolder, respectively.[^REMOVE_UNSUBSCRIBE_DIFFERENCE])
 
 [^REMOVE_UNSUBSCRIBE_DIFFERENCE]: Removing vis-à-vis unsubscribing from a folder typically looks the same to a user. If the folder of bookmarks is stored outside the user’s Linkler directory, it’s assumed that other users might want to subscribe to it. Thus, if one user wants to “remove” that folder, the source file is retained but the folder is simply not displayed to the removing user, i.e., that user unsubscribes from it. However, if a user removes a folder of bookmarks that corresponds to a Linkler bookmark collection Markdown file in that user’s Linkler directory, Linkler deletes that Markdown file. Therefore, don’t place any Linkler bookmark collection in a user’s Linkler directory if you want other users to be able to subscribe to it.
 
 ##### Rename a folder
-To rename a folder, in the bookmark-management window, navigate to and locate the folder you want to rename. Then right-click on it and select **Rename Folder…**. This will present a dialog box showing the current folder name in an editable text field. Edit that text and click “Save” (or bail out with “Cancel”.)
+To rename a folder, in the Manager window, navigate to and locate the folder you want to rename. Then right-click on it and select **Rename Folder…**. This will present a dialog box showing the current folder name in an editable text field. Edit that text and click “Save” (or bail out with “Cancel”.)
 
 #### Bookmark operations
 
 ##### Removing a bookmark
-To remove a bookmark, in the bookmark-management window, navigate to and locate the bookmark you want to remove. Right-click on that bookmark and select **Delete Bookmark…**. Before deleting, Linkler presents a “Delete Bookmark?” confirmation dialog.
+To remove a bookmark, in the Manager window, navigate to and locate the bookmark you want to remove. Right-click on that bookmark and select **Delete Bookmark…**. Before deleting, Linkler presents a “Delete Bookmark?” confirmation dialog.
 
 ##### Editing a bookmark’s title and/or URL
-To edit a bookmark’s title and/or URL, in the bookmark-management window, navigate to and locate the bookmark you want to edit. Right-click on that bookmark and select **Edit Bookmark…**. This presents a dialog box with two editable text fields: “Title” and “URL”.
+To edit a bookmark’s title and/or URL, in the Manager window, navigate to and locate the bookmark you want to edit. Right-click on that bookmark and select **Edit Bookmark…**. This presents a dialog box with two editable text fields: “Title” and “URL”.
 
 #### Reordering bookmarks and folders
 
-You can reorder folders and bookmarks, including moving folders into or out from other folders, using the bookmark-management window.
+You can reorder folders and bookmarks, including moving folders into or out from other folders, using the Manager window.
 
 Note that, within a folder that has both bookmarks and subfolders, the bookmarks are necessarily listed first followed by the folders.[^WHY_BOOKMARKS_BEFORE_FOLDERS]
 
@@ -167,7 +167,7 @@ The user can open in the specified browser either
 - an entire folder of bookmarks
 
 using either
-- Linkler’s bookmark-management window
+- Linkler’s Manager window
 - Linkler’s status menu.
 
 ### Open a bookmark in the default browser or a chosen browser
@@ -175,7 +175,7 @@ using either
 #### Using Linkler’s status menu
 When you hover over a folder or subfolder in Linkler’s status menu, this opens a submenu split vertically by a horizontal divider. The top half lists the bookmarks at the root level of that folder, followed by any subfolders within that folder. The botton half
 
-#### Using Linkler’s bookmark-manager window
+#### Using Linkler’s Manager window
 
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
 
@@ -221,7 +221,7 @@ In that directory, create `0_Linkler_list_of_subscriptions.jsonl`. Put one JSON 
 "Reference.md"
 ```
 
-Use **Subscribe…** in the manager toolbar or the blank-area context menu to select an existing Markdown file. Linkler checks subscriptions and bookmark files at launch, when the menu-bar menu opens, when the bookmark manager comes forward, and on Refresh. On launch, if there is no subscriptions file, Linkler creates one from a commented template. An empty subscriptions list opens an empty manager. Linkler loads the available files and lists subscription problems in one warning. Files you can read but cannot write show **Editing disabled**.
+Use **Subscribe…** in the toolbar of the Manager window or the blank-area context menu to select an existing Markdown file. Linkler checks subscriptions and bookmark files at launch, when the menu-bar menu opens, when the bookmark manager comes forward, and on Refresh. On launch, if there is no subscriptions file, Linkler creates one from a commented template. An empty subscriptions list opens an empty manager. Linkler loads the available files and lists subscription problems in one warning. Files you can read but cannot write show **Editing disabled**.
 
 
 
