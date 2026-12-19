@@ -1,4 +1,4 @@
-# Linkler
+# Linkler — a macOS browser-agnostic bookmark manager
 
 <img src="docs/images/Linkler_in_action.png" alt="Linklerin action">
 
