@@ -18,6 +18,7 @@
 - [Miscellaenous advanced topics](#miscellaneous-advanced-topics)
 	- [Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)
 	- [Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)
+	- [What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)
 - [Developer topics](#developer-topics)
 	- [Build](#build)
 
@@ -65,12 +66,12 @@ There are two ways to bookmark the currently active browser tab: The first is li
 After making sure that (a) the desired browser is the active app, (b) the desired browser window is active, and (c) the desired tab is the active tab:
 
 - Use a keyboard shortcut to create a bookmark in Linkler’s dedicated “⚡️ Quick Links” folder.
-	- From the keyboard, hit `⌃⌥⌘B` (control-option-command B). This puts a bookmark of the active tab into the “⚡️ Quick Links” folder, from where you can relocate it if necessary.
+	- From the keyboard, hit the Quick Bookmark hotkey `⌃⌥⌘B` (control-option-command B). This puts a bookmark of the active tab into the “⚡️ Quick Links” folder, from where you can relocate it if necessary.
 - Use Linkler’s status menu to create a bookmark in any folder you want. 
 	- Within the status menu, navigate to the folder/subfolder into which you want to place the new bookmark and choose **Bookmark Current URL Here**.
 
 Regarding the first, quicker method:
-- The hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal[^TERMINAL_CAPITALIZATION] (see “[Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)” below).
+- The Quick Bookmark hotkey can be changed (a) in the **Shortcut** tab of Linkler’s settings or (b) in the terminal[^TERMINAL_CAPITALIZATION] (see “[Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)” below).
 - The “⚡️ Quick Links” folder is automatically created by Linkler when Linkler launches and is dedicated to playing this role of housing these quickly captured bookmarks. This folder is always listed last of all top-level folders by Linkler.[^QUICKLINKS_NOT_IN_SUBSCRIPTION_LIST] It cannot be reordered.
 
 [^TERMINAL_CAPITALIZATION]: Throughout, I use lowercase “terminal” to refer to any terminal-emulation application, such as Apple’s Terminal, [iTerm](https://iterm2.com/), [Ghostty](https://ghostty.org/), etc.
@@ -112,17 +113,17 @@ You can “subscribe” to that bookmark collection by using Linkler’s **File 
 When you subscribe to a Linkler bookmark collection, Linkler creates a new top-level folder of bookmarks from that file, maintaining the hierarchical structure specified there.
 
 By subscribing to a Markdown file of bookmarks:
-- The user will receive any changes made by others to the bookmarks in that file either (a) when Linkler launches, (b) whenever the user chooses Linkler’s **Refresh** command,[^REFRESH] or (c) whenever the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, which automatically triggers a **Refresh**..
+- The user will receive any changes made by others to the bookmarks in that file whenever a **Refresh** occurs. (See “[What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)” below.)
 - If the user adds, deletes, or makes a change to any of the bookmarks in the corresponding bookmark folder, Linkler will update the subscribed Linkler bookmark-collection file so that other users who subscribe to that Linkler bookmark-collection file will also see those changes.
-
-[^REFRESH]: The **Refresh** command re-reads all the Markdown files of bookmarks to which the user is subscribed, ensuring the user sees the latest versions of the files. The user can execute the **Refresh** command by either (a) `⌘R` when Linkler is the active app, (b) by choosing **File » Refresh** from Linkler’s application menuu, or (c) choosing **Refresh** from Linkler’s status menu.
 
 ### Organize and reorganize bookmarks
 
-You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s Manager window (not the status menu):
+You can organize and reorganize your Linkler bookmark collections by the following operations, all of which occur in Linkler’s Manager window (not the status menu):[^LACKING_WRITE_PERMISSION]
 - add, remove, or rename a folder of bookmarks
 - add or remove a bookmark or edit its title and/or URL
 - reorder bookmarks and folders of bookmarks and change the hierarchical relationships between folders of bookmarks using drag-and-drop
+
+[^LACKING_WRITE_PERMISSION]: If a folder of bookmarks corresponds to a Linkler bookmark-collection file to which the user cannot write, that folder will show **Editing disabled** when selected in the Manager window.
 
 #### Folder operations
 
@@ -142,17 +143,25 @@ Whichever mechanism you use to summon the Add Folder dialog box, you’ll enter 
 
 ##### Remove or unsubscribe from a folder
 
-If you don’t want to see a folder of bookmarks show up in your menus, simply remove it using the Manager window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select whichever of **Unsubscribe/Remove Folder** or **Remove Folder…** you see. (This depends on whether the folder is top level or a subfolder, respectively.[^REMOVE_UNSUBSCRIBE_DIFFERENCE])
+If you don’t want to see a folder of bookmarks show up in your menus, simply remove it using the Manager window: Navigate to and locate the folder you don’t want to see, and then right-click on it and select whichever of **Unsubscribe/Remove Folder** or **Remove Folder…** you see. (This depends on whether the folder is top level or a subfolder, respectively.[^REMOVE_FOLDER])
 
-[^REMOVE_UNSUBSCRIBE_DIFFERENCE]: Removing vis-à-vis unsubscribing from a folder typically looks the same to a user. If the folder of bookmarks is stored outside the user’s Linkler directory, it’s assumed that other users might want to subscribe to it. Thus, if one user wants to “remove” that folder, the source file is retained but the folder is simply not displayed to the removing user, i.e., that user unsubscribes from it. However, if a user removes a folder of bookmarks that corresponds to a Linkler bookmark collection Markdown file in that user’s Linkler directory, Linkler deletes that Markdown file. Therefore, it’s safer not to place any Linkler bookmark collection in a user’s Linkler directory if you want other users to be able to subscribe to it.
+The “⚡️ Quick Links” folder cannot be removed.
+
+[^REMOVE_FOLDER]: (A) If the folder being removed is a top-level folder, than you’re unsubscribing from it. (1) If that folder’s Linkler bookmark-collection file lies outside of the user’s Linkler directory, its path is removed from the subscription list (so that the user will not see these bookmarks), but the file is retained (so that users’ subscriptions don’t break). (2) If that folder’s Linkler bookmark-collection file lies inside the user’s Linkler directory, that file is moved to the trash. (Therefore, it’s safer not to place any Linkler bookmark collection in a user’s Linkler directory if you want other users to be able to subscribe to it.) (B) If the folder being removed is a subfolder, the corresponding Linkler bookmark-collection file is edited to remove that subfolder’s section from the file, removing the Markdown heading corresponding to the subfolder and removing all of the bookmarks within it.
 
 ##### Rename a folder
-To rename a folder, in the Manager window navigate to and locate the folder you want to rename. Then right-click on it and select **Rename Folder…**. This will present a dialog box showing the current folder name in an editable text field. Edit that text and click “Save” (or bail out with “Cancel”).
+To rename a folder, in the Manager window navigate to and locate the folder you want to rename. Then right-click on it and select **Rename Folder…**. This will present a dialog box showing the current folder name in an editable text field. Edit that text and click “Save” (or bail out with “Cancel”).[^RENAMING_FOLDER]
+
+[^RENAMING_FOLDER]: If you rename a top-level folder, this changes the level-1 Markdown heading inside its corresponding Linkler bookmark-collection file, without changing the filename of that file. If you rename a subfolder, this changes the corresponding level-2 or deeper Markdown heading in the Linkler bookmark-collection file corresponding to the subfolder’s highest ancestor.
+
+The “⚡️ Quick Links” folder cannot be renamed.
 
 #### Bookmark operations
 
 ##### Removing a bookmark
-To remove a bookmark, in the Manager window navigate to and locate the bookmark you want to remove. Right-click on that bookmark and select **Delete Bookmark…**. Before deleting, Linkler presents a “Delete Bookmark?” confirmation dialog.
+To remove a bookmark, in the Manager window navigate to and locate the bookmark you want to remove. Right-click on that bookmark and select **Delete Bookmark…**. Before deleting, Linkler presents a “Delete Bookmark?” confirmation dialog.[^REMOVE_BOOKMARK]
+
+[^REMOVE_BOOKMARK]: This edits the Linkler bookmark-collection file corresponding to this bookmark’s highest ancestor, removing the Markdown link associated with this bookmark.
 
 ##### Editing a bookmark’s title and/or URL
 To edit a bookmark’s title and/or URL, in the Manager window navigate to and locate the bookmark you want to edit. Right-click on that bookmark and select **Edit Bookmark…**. This presents a dialog box with two editable text fields: “Title” and “URL”.
@@ -160,9 +169,11 @@ To edit a bookmark’s title and/or URL, in the Manager window navigate to and l
 #### Reordering bookmarks and folders
 
 You can reorder folders and bookmarks, including moving folders into or out from other folders, using the Manager window:
-- Drag-and-drop a bookmark or folder onto a folder to move it inside.
+- Drag-and-drop a bookmark or folder onto a folder to move it inside.[^MOVE_FOLDER_INSIDE]
 - Drag-and-drop a bookmark or folder between rows to place an item before another of the same kind (i.e., folder or bookmark).
 - Drag-and-drop a subfolder either (a) between two top-level folders or (b) below the last top-level folder to promote it to a top-level folder.
+
+[^MOVE_FOLDER_INSIDE]: If a top-level folder is moved inside another folder, all of its contents are written into the enclosing folder and the path to that moved top-level folder is removed from the user’s Linkler subscription list. If the moved folder previously resided in the user’s Linkler directory, the corresponding Linkler bookmark-collection file is moved to the Trash.
 
 Note that, within a folder that has both bookmarks and subfolders, the bookmarks are necessarily listed first followed by the folders.[^WHY_BOOKMARKS_BEFORE_FOLDERS]
 
@@ -191,10 +202,10 @@ In either (a) Linkler’s status menu or (b) Linkler’s Manager window:
 - Hover over (or right-click on) the bookmark to open a submenu that gives you the following options:
 	- Open in Default Browser
 	- —————————————
-	- Open in Google Chrome
-	- Open in Helium
-	- Open in Safari
-	- Open in Waterfox
+	- Google Chrome
+	- Helium
+	- Safari
+	- Waterfox
 - Click the browser option you want, and that browser will display the site corresponding to that bookmark.
 
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
@@ -227,11 +238,13 @@ The main elements of Linkler’s bookmark-management architecture are:
 
 ### The user’s Linkler directory
 
-Each user has a designated Linkler directory. This is where the following reside:
+Each user has a designated Linkler directory, which is created automatically by Linkler.[^AUTO_CREATION_LINKLER_DIRECTORY] This is where the following reside:
 - The user’s subscription list, `0_Linkler_list_of_subscriptions.jsonl`. (See “[A user’s subscription list](#a-users-subscription-list).”)
 - `⚡️ Quick Links.md`, the Linkler bookmark collection corresponding to the “⚡️ Quick Links” folder.
 - Linkler bookmark-collection Markdown files corresponding to any top-level folder of bookmarks that Linkler itself creates, for example, if the user executes an **Add Folder…** command.
 - Optionally, Linkler bookmark-collection Markdown files created other ways, for example, manually created, or harvested from someone else’s Linkler installation, may reside in the user’s Linkler directory.[^OPTIONAL_LBCF_IN_LINKLER_DIRECTORY]
+
+[^AUTO_CREATION_LINKLER_DIRECTORY]: See “[What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)” below.
 
 [^OPTIONAL_LBCF_IN_LINKLER_DIRECTORY]: This type of file residing in this directory is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
 
@@ -241,8 +254,12 @@ The default location for a user’s Linkler directory is `~/Documents/Linkler`. 
 - in the **Configuration** tab of Linkler’s settings
 - from the terminal, by executing a command such as:
 ```sh
-defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/desired_Linkler_folder
+defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/desired_Linkler_folder"
 ```
+
+**Refresh** or relaunch Linkler after changing the location of the user’s Linkler directory.
+
+If a user changes the location of their Linkler directory, the contents of the former location remain there. The user would need to manually move contents from the former location to the new location if the user wanted those settings to follow.
 
 Note that a user can subscribe to a bookmark-collection Markdown file located elsewhere, not just in the user’s Linkler directory. This enables users to subscribe to shared bookmark collections that reside outside their home directories.
 
@@ -255,10 +272,10 @@ Every top-level folder of bookmarks corresponds to a Markdown-formated text file
 - in what folder each bookmark belongs
 
 A bookmark-collection file has the following characteristics:
-- its file extension is `.md`
-- it uses Markdown headings to indicate the top-level folder’s name and Markdown subheadings to indicate subfolders[^BOOKMARK_FOLDER_NAME_FROM_HEADINGS]
-- it uses Markdown-formatted links for each bookmark (e.g., `[Title](https://example.com)`)
-- it accepts but doesn’t require Markdown-list formatting for the lists of bookmarks (e.g., a `-` as the first character on a line, followed by a space and then the text of the bookmark specification)
+- its file extension is `.md` or `.markdown` (case insensitive)
+- it uses Markdown headings to indicate the top-level folder’s name and Markdown subheadings to indicate subfolders[^BOOKMARK_FOLDER_NAME_FROM_HEADINGS] A nonempty file must begin with level-1 heading. Subfolders can be nested to arbitrary depth (notwithstanding Markdown’s conventional maximum of six levels).
+- it uses Markdown-formatted links for each bookmark (e.g., `[Title](https://example.com)`). Each bookmark link must be on its own line. The URL can be `http:`, `https:`, or `file:`.
+- it accepts but doesn’t require Markdown-list formatting for the lists of bookmarks (e.g., a `-` or `*` as the first character on a line, followed by a space and then the text of the bookmark specification)
 
 [^BOOKMARK_FOLDER_NAME_FROM_HEADINGS]: The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file. (If the Markdown file is empty, an empty folder of bookmarks is created and its name is the filename of the empty Markdown file (sans extension). Its first edit creates a level-one heading. A later-provided level-1 heading different from the filename would rename the folder next time it reads the file.) Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
 
@@ -310,7 +327,7 @@ Here’s an example `0_Linkler_list_of_subscriptions.jsonl` subscription list:
 "📰 News sites.md"
 "💰 Accounts to review monthly.md"
 ```
-When Linkler launches, if there is no subscription-list file, Linkler creates one from a commented template. Linkler loads any specified Linkler bookmark-collection files and lists any subscription problems in one warning. (An empty subscriptions list opens an empty Manager window.) Files you can read but cannot write show **Editing disabled** when the corresponding folder is selected in the Manager window.
+Linkler frequently “refreshes” the user’s subscription list. See “[What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)” below.
 
 ## Miscellaneous advanced topics
 
@@ -364,7 +381,7 @@ subject to:
 
 **Refresh** or relaunch Linkler after changing this key in the terminal.
 
-To restore the default hotkey:
+To restore the default Quick Bookmark hotkey:
 ```sh
 defaults delete com.virtualperfection.linkler QuickBookmarkHotKey
 ```
@@ -377,14 +394,26 @@ A **Refresh** is triggered whenever:
 - the Manager window is opened or becomes the active window
 - before processing the global Quick Bookmark key
 
-Because Linkler executes a **Refresh** so frequently, it would be rare for a user to need to trigger one manually.
-
 When a **Refresh** occurs:
+- If the user’s Linkler directory doesn’t exist, it’s created (along, of course, with any necessary parent directories).
+- If the user’s Linkler subscription list doesn’t exist, it’s created from a commented template.
+- If the “⚡️ Quick Links” folder doesn’t exist, it is created.
 - Linkler consults the user’s Linkler subscription list to identify Linkler bookmark-collection files to process.
-- Linkler removes from the user’s Linkler subscription list any references to files within the user’s Linkler directory that don’t exist.
-- Linkler issues a warning if the user’s Linkler subscription list references a file outside the user’s Linkler directory that doesn’t exist, but retains that reference in the subscription list.
-- Linkler auto-discovers Markdown files directly within the user’s Linkler directory, even if they aren’t listed in the user’s Linkler subscription list. Any such newly discovered files are appended to that list.
+	- If a path in the subscription list points to a file that doesn’t exist, Linkler’s action depends on where the target of the link resides:
+		- if outside the user’s Linkler directory, the reference is preserved but Linkler issues a warning to the user.
+		- If inside the user’s Linkler directory, the reference is removed from the subscription list.
+- Linkler auto-discovers Markdown files directly within the user’s Linkler directory, even if they aren’t listed in the user’s Linkler subscription list. Any such newly discovered files are appended to the user’s Linkler subscription list.
 - The existing hierarchy of folders and bookmarks is preserved.
+
+### How to manually trigger a Refresh
+Because Linkler executes a **Refresh** so frequently (see “[What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)” above), it would be rare for a user to need to trigger one manually.
+
+Nevertheless, the user can execute the **Refresh** command by either:
+- `⌘R` when Linkler is the active app
+- choosing **File » Refresh** from Linkler’s application menuu,
+- choosing **Refresh** from Linkler’s status menu, or
+- choosing the Refresh icon from the toolbar in the Manage window.
+
 
 ## Developer topics
 ### Build
