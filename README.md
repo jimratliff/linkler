@@ -2,6 +2,16 @@
 
 <img src="docs/images/Linkler_in_action.png" alt="Linklerin action">
 
+## Overview
+Linkler is a native-macOS browser-independent bookmark-management app inspired by the UI and functionality of Otto Bruni’s [Bookmark Bar](https://www.8mobile.org/bookmarkbar/), but aimed at a very specific, perhaps idiosyncratic, use case:
+- Multiple users, each of whom wants to subscribe to a user-specific subset of shared bookmark collections—in addition to creating and opening the user’s private bookmarks.
+- Each user’s set of Linkler bookmark collections should be able to be synced across Macs by placeing the user’s Linkler configuration directory in a cloud-syncing directory (e.g., Dropbox).
+- Configuration of both Linkler and its associated bookmark collections should be amenable to declarative automation.[^DECLARATIVE-AUTOMATION]
+
+[^DECLARATIVE-AUTOMATION]: In my case, I use [GenoMac-user](https://github.com/jimratliff/GenoMac-user) to automate the configuration of these users.
+
+Rather than create and store bookmarks specifically in a particular browser, create and store them in Linkler, from which you can open them in any browser you want.
+
 - [Overview](#overview)
 - [Features](#features)
 - [Populate Linkler with bookmarks](#populate-linkler-with-bookmarks)
@@ -24,15 +34,6 @@
 - [Developer topics](#developer-topics)
 	- [Build](#build)
 
-## Overview
-Linkler is a native-macOS browser-independent bookmark-management app inspired by the UI and functionality of Otto Bruni’s [Bookmark Bar](https://www.8mobile.org/bookmarkbar/), but aimed at a very specific, perhaps idiosyncratic, use case:
-- Multiple users, each of whom wants to subscribe to a user-specific subset of shared bookmark collections—in addition to creating and opening the user’s private bookmarks.
-- Each user’s set of Linkler bookmark collections should be able to be synced across Macs by placeing the user’s Linkler configuration directory in a cloud-syncing directory (e.g., Dropbox).
-- Configuration of both Linkler and its associated bookmark collections should be amenable to declarative automation.[^DECLARATIVE-AUTOMATION]
-
-[^DECLARATIVE-AUTOMATION]: In my case, I use [GenoMac-user](https://github.com/jimratliff/GenoMac-user) to automate the configuration of these users.
-
-Rather than create and store bookmarks specifically in a particular browser, create and store them in Linkler, from which you can open them in any browser you want.
 
 ## Features
 - Free and open source, made available under [the MIT License](https://opensource.org/license/mit).
