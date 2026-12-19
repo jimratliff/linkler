@@ -1,6 +1,6 @@
 # Linkler
 
-<img src="docs/images/bookmark.png" alt="Linklerin action">
+<img src="docs/images/Linkler_in_action.png" alt="Linklerin action">
 
 - [Overview](#overview)
 - [Features](#features)
