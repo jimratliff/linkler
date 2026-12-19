@@ -25,6 +25,7 @@ struct Linkler: App {
                         statusMenu.showManager()
                         statusMenu.library.importBookmarks()
                     }
+                    Button("Export Bookmarks…", action: statusMenu.library.exportBookmarks)
                     Button("Open Configuration Folder", action: statusMenu.library.openConfigurationFolder)
                     Button("Refresh", action: statusMenu.refresh)
                         .keyboardShortcut("r")
@@ -219,6 +220,27 @@ final class Library {
             }
         } catch {
             fileNotice = ("Couldn’t Import Bookmarks", error.localizedDescription)
+        }
+    }
+
+    func exportBookmarks() {
+        refreshIfChanged()
+        let roots = files.map { file in
+            isQuickLinks(file)
+                ? BookmarkNode(line: file.root.line, title: Subscriptions.quickLinksName, children: file.root.children)
+                : file.root
+        }
+        let panel = NSSavePanel()
+        panel.title = "Export Bookmarks"
+        panel.prompt = "Export"
+        panel.allowedContentTypes = [.html]
+        panel.nameFieldStringValue = "Linkler Bookmarks.html"
+        NSApp.activate()
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try BrowserBookmarkExport.html(roots).write(to: url, atomically: true, encoding: .utf8)
+        } catch {
+            auxiliaryWindows.showError("Couldn’t Export Bookmarks", error.localizedDescription)
         }
     }
 

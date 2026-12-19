@@ -31,6 +31,11 @@ final class StatusMenu: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindo
         }
         if !library.files.isEmpty { menu.addItem(.separator()) }
         add("Manage Bookmarks…", to: menu, action: showManager)
+        add("Import Bookmarks…", to: menu) { [unowned self] in
+            showManager()
+            library.importBookmarks()
+        }
+        add("Export Bookmarks…", to: menu, action: library.exportBookmarks)
         add("Refresh", to: menu) { [unowned self] in
             refresh()
             if library.subscriptionWarning != nil { showManager() }

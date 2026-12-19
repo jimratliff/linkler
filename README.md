@@ -23,6 +23,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 - [Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)
 	- [Open a single bookmark in the default browser or a chosen browser](#open-a-single-bookmark-in-the-default-browser-or-a-chosen-browser)
 	- [Open a folder of bookmarks in a single window of the default browser or a chosen browser](#open-a-folder-of-bookmarks-in-a-single-window-of-the-default-browser-or-a-chosen-browser)
+- [Export bookmarks to a browser](#export-bookmarks-to-a-browser)
 - [Advanced: Linkler’s bookmark-management architecture](#advanced-linklers-bookmark-management-architecture)
 	- [The user’s Linkler directory](#the-users-linkler-directory)
 	- [Linkler bookmark collections](#linkler-bookmark-collections)
@@ -37,10 +38,11 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 ## Features
 - Free and open source, made available under [the MIT License](https://opensource.org/license/mit).
+- Linkler runs as a menu-bar app. It has no Dock icon and does not appear in the `⌘⇥` app switcher.
 - Linkler presents to the user three primary UI elements:
 	- a status menu (i.e., in the right-most side of the menu bar), labeled by an icon (viz., outline of a bookmark ribbon with a V-shaped notch at the bottom): <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
-	- a bookmark-management window (the Manager) that can be displayed by the user from either (a) the application menu: **Window » Manage Bookmarks…** or (b) the status menu’s **Manage Bookmarks…** item.
-	- Linkler’s settings, which can be accessed (a) from the **Linkler** application menu, (b) from Linkler’s status menu, or (c) by typing `⌘,` when Linkler is the active app.
+	- a bookmark-management window (the Manager) that can be displayed by choosing **Manage Bookmarks…** from the status menu.
+	- Linkler’s settings, which can be accessed by choosing **Settings…** from the status menu.
 - A user can open a bookmark (or folder of bookmarks) in the default browser or in any particular browser. (See “[Open bookmark(s) in the default browser or a chosen browser](#open-bookmarks-in-the-default-browser-or-a-chosen-browser)” below.)
 - By default, Linkler works with the following browsers: Google Chrome, Helium, Safari, and Waterfox. See the section “[Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)” below to add or subtract browsers from this list.
 - Bookmarks can be organized in a nested hierarchy of subfolders. These folders and their bookmarks can be renamed and reorganized (using drag-and-drop) in the Manager window. See “[Organize and reorganize bookmarks](#organize-and-reorganize-bookmarks)” below.
@@ -98,7 +100,7 @@ This presents a “New Bookmark” dialog box with two text fields: “Title” 
 
 ###  Import bookmarks exported from a browser
 
-You can import bookmarks from a browser, if you first export the bookmarks in that browser as an `.html` file: Use Linkler’s **File » Import Bookmarks…** command, which presents an Open file dialog.
+You can import bookmarks from a browser, if you first export the bookmarks in that browser as an `.html` file: Choose **Import Bookmarks…** from Linkler’s status menu, which presents an Open file dialog.
 
 After selecting the .html file in the Open dialog, Linkler creates a new top-level folder of bookmarks.
 
@@ -109,7 +111,7 @@ Note that, when browsers export their bookmarks, they often add one or two highe
 ### Subscribe to an existing Linkler bookmark collection
 You may have access to an existing Linkler bookmark collection. This would be a Markdown-formatted text file (extension `.md`) with links and perhaps hierarchical headings. (See “[Linkler bookmark collections](#linkler-bookmark-collections)” below.)
 
-You can “subscribe” to that bookmark collection by using Linkler’s **File » Subscribe…** command, or the Subscribe icon in the Manager window’s toolbar, which presents an Open file dialog. Then navigate to and choose the Markdown file you want to which you want to subscribe.[^DIRECTLY_EDIT_SUBSCRIPTION_LIST]
+You can “subscribe” to that bookmark collection by using the **Subscribe…** button in the Manager window’s toolbar, which presents an Open file dialog. Then navigate to and choose the Markdown file you want to which you want to subscribe.[^DIRECTLY_EDIT_SUBSCRIPTION_LIST]
 
 [^DIRECTLY_EDIT_SUBSCRIPTION_LIST]: Alternatively, you can directly edit the user’s subscriptions list and add the path to the Markdown file. (See “[A user’s subscription list](#a-users-subscription-list).”)
 
@@ -234,6 +236,10 @@ You can open all of a folder’s bookmarks in the browser of your choice using e
 
 
 
+## Export bookmarks to a browser
+
+To export all currently loaded Linkler bookmark collections, including the “⚡️ Quick Links” folder, choose **Export Bookmarks…** from Linkler’s status menu. Choose a name and location for the HTML file Linkler will create. The file uses the conventional browser bookmark-export format and preserves folder names, bookmark titles, URLs, and their ordering. You can import it using a browser’s bookmark-import feature.
+
 ## Advanced: Linkler’s bookmark-management architecture
 
 > [!TIP]
@@ -261,7 +267,7 @@ Each user has a designated Linkler directory, which is created automatically by 
 
 [^OPTIONAL_LBCF_IN_LINKLER_DIRECTORY]: This type of file residing in this directory is optional in two senses: (a) these manually created bookmark collections need not exist and (b) if they exist, then need not reside in the user’s Linkler directory.
 
-A user can open their Linkler directory with **File » Open Configuration Folder**, but typically there’s no reason for a user to directly view the contents of this folder.
+A user can open their Linkler directory by choosing **Open Configuration Folder** from Linkler’s status menu, but typically there’s no reason for a user to directly view the contents of this folder.
 
 The default location for a user’s Linkler directory is `~/Documents/Linkler`. The location of the user’s Linkler directory can be changed in two ways:
 - in the **Configuration** tab of Linkler’s settings
@@ -422,10 +428,8 @@ When a **Refresh** occurs:
 Because Linkler executes a **Refresh** so frequently (see “[What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)” above), it would be rare for a user to need to trigger one manually.
 
 Nevertheless, the user can execute the **Refresh** command by either:
-- `⌘R` when Linkler is the active app
-- choosing **File » Refresh** from Linkler’s application menuu,
 - choosing **Refresh** from Linkler’s status menu, or
-- choosing the Refresh icon from the toolbar in the Manage window.
+- choosing **Refresh** from the toolbar in the Manager window.
 
 
 ## Developer topics
