@@ -46,8 +46,8 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- Manually adding a bookmark in any subfolder by specifying a URL and the title you want to associate with that URL. (See “[Manually add a bookmark](#manually-add-a-bookmark)” below.)
 	- Importing an `.html` file of bookmarks exported by a browser. (See “[Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)” below.)
 	- Subscribing to one or more existing Linkler bookmark-collection files. (See “[Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)” below.)
-- All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are simply text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox. (See “[Advanced: Linkler’s bookmark-management architecture](#advanced-linklers-bookmark-management-architecture)” below.)
-- Linkler uses native SwiftUI menus and windows and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.)
+- All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are plain-text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox. (See “[Advanced: Linkler’s bookmark-management architecture](#advanced-linklers-bookmark-management-architecture)” below.)
+- Linkler uses native macOS interface components provided by AppKit and SwiftUI and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.)
 
 ## Populate Linkler with bookmarks
 
@@ -106,7 +106,7 @@ Note that, when browsers export their bookmarks, they often add one or two highe
 ### Subscribe to an existing Linkler bookmark collection
 You may have access to an existing Linkler bookmark collection. This would be a Markdown-formatted text file (extension `.md`) with links and perhaps hierarchical headings. (See “[Linkler bookmark collections](#linkler-bookmark-collections)” below.)
 
-You can “subscribe” to that bookmark collection by using Linkler’s **File » Subscribe…** command, which presents an Open file dialog. Then navigate to and choose the Markdown file you want to which you want to subscribe.[^DIRECTLY_EDIT_SUBSCRIPTION_LIST]
+You can “subscribe” to that bookmark collection by using Linkler’s **File » Subscribe…** command, or the Subscribe icon in the Manager window’s toolbar, which presents an Open file dialog. Then navigate to and choose the Markdown file you want to which you want to subscribe.[^DIRECTLY_EDIT_SUBSCRIPTION_LIST]
 
 [^DIRECTLY_EDIT_SUBSCRIPTION_LIST]: Alternatively, you can directly edit the user’s subscriptions list and add the path to the Markdown file. (See “[A user’s subscription list](#a-users-subscription-list).”)
 
@@ -123,7 +123,7 @@ You can organize and reorganize your Linkler bookmark collections by the followi
 - add or remove a bookmark or edit its title and/or URL
 - reorder bookmarks and folders of bookmarks and change the hierarchical relationships between folders of bookmarks using drag-and-drop
 
-[^LACKING_WRITE_PERMISSION]: If a folder of bookmarks corresponds to a Linkler bookmark-collection file to which the user cannot write, that folder will show **Editing disabled** when selected in the Manager window.
+[^LACKING_WRITE_PERMISSION]: If a folder of bookmarks corresponds to a Linkler bookmark-collection file to which the user cannot write, that folder will show **Editing disabled**.
 
 #### Folder operations
 
@@ -133,7 +133,7 @@ Adding a new top-level folder has slightly different options and instructions th
 
 To add a new top-level folder,[^NEW_FOLDER_CREATES_FILE] either:
 - Click the “Folder+” icon (<img src="docs/images/folder.badge.plus.png" width="16" alt="Linkler’s new-folder icon">) in the toolbar of the Manager window
-- Right-click in an empty region of the Manager window (e.g., either to the right of or below the displayed folders) and choose **Add folder…**.
+- Right-click in the empty region of the Manager window below the displayed folders and choose **Add folder…**.
 
 [^NEW_FOLDER_CREATES_FILE]: Whenever the user constructs a new top-level folder of bookmarks, that creates a new Linkler bookmark-collection Markdown file, in the user’s Linkler directory, to which the user is automatically subscribed. (See “[Linkler bookmark collections](#linkler-bookmark-collections).”)
 
@@ -171,9 +171,11 @@ To edit a bookmark’s title and/or URL, in the Manager window navigate to and l
 You can reorder folders and bookmarks, including moving folders into or out from other folders, using the Manager window:
 - Drag-and-drop a bookmark or folder onto a folder to move it inside.[^MOVE_FOLDER_INSIDE]
 - Drag-and-drop a bookmark or folder between rows to place an item before another of the same kind (i.e., folder or bookmark).
-- Drag-and-drop a subfolder either (a) between two top-level folders or (b) below the last top-level folder to promote it to a top-level folder.
+- Drag-and-drop a subfolder either (a) between two top-level folders or (b) below the last top-level folder to promote it to a top-level folder.[^PROMOTE_FOLDER]
 
 [^MOVE_FOLDER_INSIDE]: If a top-level folder is moved inside another folder, all of its contents are written into the enclosing folder and the path to that moved top-level folder is removed from the user’s Linkler subscription list. If the moved folder previously resided in the user’s Linkler directory, the corresponding Linkler bookmark-collection file is moved to the Trash.
+
+[^PROMOTE_FOLDER]: Promoting a subfolder to the top level creates a new Linkler bookmark collection file, to which the user is then automatically subscribed.
 
 Note that, within a folder that has both bookmarks and subfolders, the bookmarks are necessarily listed first followed by the folders.[^WHY_BOOKMARKS_BEFORE_FOLDERS]
 
@@ -199,7 +201,8 @@ using either
 
 In either (a) Linkler’s status menu or (b) Linkler’s Manager window:
 - Navigate through the folders and subfolders, if necessary, to find the bookmark you want to open.
-- Hover over (or right-click on) the bookmark to open a submenu that gives you the following options:
+- If you want to open the bookmark in the default browser, just double-click on it.
+- Alternatively, hover over (or right-click on) the bookmark to open a submenu that gives you the following options:
 	- Open in Default Browser
 	- —————————————
 	- Google Chrome
@@ -211,15 +214,22 @@ In either (a) Linkler’s status menu or (b) Linkler’s Manager window:
 ### Open a folder of bookmarks in a single window of the default browser or a chosen browser
 You can open all of a folder’s bookmarks in the browser of your choice using either (a) Linkler’s status menu or (b) Linkler’s Manager window. (This opens only those bookmarks that are at the root level of that folder. It doesn’t open bookmarks in subfolders of that folder.)
 
-#### In Linkler’s status menu
 - Navigate through the folders and subfolders, if necessary, to find the folder whose bookmarks you want to open.
-- Hover over that folder to open a submenu, split vertically.
-	- The top of that submenu shows you any bookmarks and any subfolders in that folder. 
-	- If that folder *does* have root-level bookmarks, you’ll see at the bottom the options:
-		- —————————————
+- In Linkler’s status menu
+	- Hover over that folder to open a submenu, split vertically.
+		- The top of that submenu shows you any bookmarks and any subfolders in that folder. 
+		- If that folder *does* have root-level bookmarks, you’ll see at the bottom the options:
+			- —————————————
+			- Open All in Default Browser
+			- Open All in > *(which opens a submenu to select the particular browser you want)*
+- In Linkler’s Manager window
+	- Right-click on that folder to open a submenu
+	- If that folder *does* have root-level bookmarks, you’ll see at the top the options:
 		- Open All in Default Browser
 		- Open All in > *(which opens a submenu to select the particular browser you want)*
 - Click the browser option you want, and that browser will open a new window and create a tab for each bookmark.
+
+
 
 ## Advanced: Linkler’s bookmark-management architecture
 
@@ -257,7 +267,7 @@ The default location for a user’s Linkler directory is `~/Documents/Linkler`. 
 defaults write com.virtualperfection.linkler ConfigPath -string "$HOME/Library/CloudStorage/Dropbox/path/to/desired_Linkler_folder"
 ```
 
-**Refresh** or relaunch Linkler after changing the location of the user’s Linkler directory.
+**Refresh** or relaunch Linkler after changing the location of the user’s Linkler directory via the terminal.
 
 If a user changes the location of their Linkler directory, the contents of the former location remain there. The user would need to manually move contents from the former location to the new location if the user wanted those settings to follow.
 
@@ -274,7 +284,7 @@ Every top-level folder of bookmarks corresponds to a Markdown-formated text file
 A bookmark-collection file has the following characteristics:
 - its file extension is `.md` or `.markdown` (case insensitive)
 - it uses Markdown headings to indicate the top-level folder’s name and Markdown subheadings to indicate subfolders[^BOOKMARK_FOLDER_NAME_FROM_HEADINGS] A nonempty file must begin with level-1 heading. Subfolders can be nested to arbitrary depth (notwithstanding Markdown’s conventional maximum of six levels).
-- it uses Markdown-formatted links for each bookmark (e.g., `[Title](https://example.com)`). Each bookmark link must be on its own line. The URL can be `http:`, `https:`, or `file:`.
+- it uses Markdown-formatted links for each bookmark (e.g., `[Title](https://example.com)`). Each bookmark link must be on its own line. The URL can be `http://`, `https://`, or `file:///`.
 - it accepts but doesn’t require Markdown-list formatting for the lists of bookmarks (e.g., a `-` or `*` as the first character on a line, followed by a space and then the text of the bookmark specification)
 
 [^BOOKMARK_FOLDER_NAME_FROM_HEADINGS]: The name of the bookmark folder is given by the level-1 heading (e.g., `# Accounts to review`) within the Markdown file. (If the Markdown file is empty, an empty folder of bookmarks is created and its name is the filename of the empty Markdown file (sans extension). Its first edit creates a level-one heading. A later-provided level-1 heading different from the filename would rename the folder next time it reads the file.) Second-level and deeper headings within the Markdown file correspond to subfolders of bookmarks.
@@ -356,7 +366,7 @@ by adding the bundle ID of a different browser,[^FIND_BUNDLE_ID] or deleting the
 
 [^FIND_BUNDLE_ID]: You’ll need the bundle ID of any browser you want to add. Either (a) see “[Get the bundle ID for a Mac app](https://support.apple.com/guide/deployment/get-the-bundle-id-for-a-mac-app-dep0af2cd611/web),” Apple Platform Development, or (b) in the terminal, the following command prints the bundle ID: `mdls -name kMDItemCFBundleIdentifier -r /Applications/Safari.app`, where `/Applications/Safari.app` would be replaced by the path to the browser you want to add.
 
-[^BROWSER_COMPATIBILITY_ISSUES]: To bookmark the current tab, Linkler uses (a) a browser-specific AppleScript for Safari, Chrome, and Helium and (b) macOS Accessibility to read the URL and title of the current tab for Waterfox. For opening all bookmarks in a folder in a single browser window, Linkler uses (a) Apple Events for Safari, Chrome, and Helium and (b) macOS Accessibility for Waterfox.
+[^BROWSER_COMPATIBILITY_ISSUES]: To bookmark the current tab, Linkler uses (a) a browser-specific AppleScript for Safari, Chrome, and Helium and (b) macOS Accessibility to read the URL and title of the current tab for Waterfox. For opening all bookmarks in a folder in a single browser window, Linkler (a) uses AppleScript for Safari and (b) directly invokes the browser’s executable, supplying browser-specific command-line arguments, to Chrome, Helium, and Waterfox.
 
 To restore the default set of targetable browsers:
 ```sh
@@ -403,7 +413,7 @@ When a **Refresh** occurs:
 		- if outside the user’s Linkler directory, the reference is preserved but Linkler issues a warning to the user.
 		- If inside the user’s Linkler directory, the reference is removed from the subscription list.
 - Linkler auto-discovers Markdown files directly within the user’s Linkler directory, even if they aren’t listed in the user’s Linkler subscription list. Any such newly discovered files are appended to the user’s Linkler subscription list.
-- The existing hierarchy of folders and bookmarks is preserved.
+- The relative ordering of top-level folders is preserved.
 
 ### How to manually trigger a Refresh
 Because Linkler executes a **Refresh** so frequently (see “[What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)” above), it would be rare for a user to need to trigger one manually.
