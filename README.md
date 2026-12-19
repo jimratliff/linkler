@@ -1,5 +1,7 @@
 # Linkler
 
+<img src="docs/images/bookmark.png" alt="Linklerin action">
+
 - [Overview](#overview)
 - [Features](#features)
 - [Populate Linkler with bookmarks](#populate-linkler-with-bookmarks)
