@@ -439,7 +439,7 @@ Nevertheless, the user can execute the **Refresh** command by either:
 
 ## Feedback and contributions
 - If there’s a bug in the context of the currently supported browsers, I’d like to know. Please [open an issue](https://github.com/jimratliff/linkler/issues). Once you point out a bug, I can deal with it. So I’m not looking for a PR.
-- This version (1.0) appears to cover my personal use cases (except maybe adding search would be helpful). So I’m not lookin for feature requests.
+- This version (1.0) appears to cover my personal use cases (except maybe adding search would be helpful). So I’m not looking for feature requests.
 - If you have feature suggestions or issues regarding browsers not currently explicitly reported, feel free to fork and ask an AI to make your fork bend to your will.
 
 
