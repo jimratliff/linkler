@@ -454,4 +454,4 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   -configuration Debug -derivedDataPath build build
 ```
 
-The resulting app is at `build/Build/Products/Debug/Linkler.app`. Safari may prompt for permission to let Linkler automate it.
+The resulting app is at `build/Build/Products/Debug/Linkler.app`.
