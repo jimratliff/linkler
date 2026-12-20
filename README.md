@@ -35,7 +35,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- [Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)
 	- [Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)
 	- [What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)
-- [Feedback and contributions](#feedback-and-contribution)
+- [Feedback and contributions](#feedback-and-contributions)
 - [Developer topics](#developer-topics)
 	- [Build](#build)
 
