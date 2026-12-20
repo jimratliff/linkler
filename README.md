@@ -2,6 +2,9 @@
 
 <img src="docs/images/Linkler_in_action.png" alt="Linklerin action">
 
+> [!TIP]
+> [**Download Linkler for macOS**](https://github.com/jimratliff/linkler/releases/latest)
+
 ## Overview
 Linkler is a native-macOS browser-independent bookmark-management app inspired by the UI and functionality of Otto Bruni’s [Bookmark Bar](https://www.8mobile.org/bookmarkbar/), but aimed at a very specific, perhaps idiosyncratic, use case:
 - Multiple users, each of whom wants to subscribe to a user-specific subset of shared bookmark collections—in addition to creating and opening the user’s private bookmarks.
@@ -37,8 +40,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 
 ## Features
-- Free and open source, made available under [the MIT License](https://opensource.org/license/mit).
-- Linkler runs as a menu-bar app. It has no Dock icon and does not appear in the `⌘⇥` app switcher.
+- Free and open source, made available under the [MIT License](https://opensource.org/license/mit).
 - Linkler presents to the user three primary UI elements:
 	- a status menu (i.e., in the right-most side of the menu bar), labeled by an icon (viz., outline of a bookmark ribbon with a V-shaped notch at the bottom): <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
 	- a bookmark-management window (the Manager) that can be displayed by choosing **Manage Bookmarks…** from the status menu.
@@ -52,7 +54,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- Importing an `.html` file of bookmarks exported by a browser. (See “[Import bookmarks exported from a browser](#import-bookmarks-exported-from-a-browser)” below.)
 	- Subscribing to one or more existing Linkler bookmark-collection files. (See “[Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are plain-text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox. (See “[Advanced: Linkler’s bookmark-management architecture](#advanced-linklers-bookmark-management-architecture)” below.)
-- Linkler uses native macOS interface components provided by AppKit and SwiftUI and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.)
+- Linkler uses native macOS interface components provided by AppKit and SwiftUI and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.) Linkler is macOS agent application, so it doesn’t clutter your Dock or show up when cycling through your running applications with `⌘⇥`.
 
 ## Populate Linkler with bookmarks
 
