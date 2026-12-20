@@ -35,6 +35,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- [Add or remove browsers as targets for opening bookmarks](#add-or-remove-browsers-as-targets-for-opening-bookmarks)
 	- [Change the keyboard shortcut for quickly bookmarking the active tab using the terminal](#change-the-keyboard-shortcut-for-quickly-bookmarking-the-active-tab-using-the-terminal)
 	- [What Linkler does during a Refresh](#what-linkler-does-during-a-refresh)
+- [Feedback and contributions](#feedback-and-contribution)
 - [Developer topics](#developer-topics)
 	- [Build](#build)
 
@@ -435,6 +436,11 @@ Because Linkler executes a **Refresh** so frequently (see “[What Linkler does 
 Nevertheless, the user can execute the **Refresh** command by either:
 - choosing **Refresh** from Linkler’s status menu, or
 - choosing **Refresh** from the toolbar in the Manager window.
+
+## Feedback and contributions
+- If there’s a bug in the context of the currently supported browsers, I’d like to know. Please [open an issue](https://github.com/jimratliff/linkler/issues). Once you point out a bug, I can deal with it. So I’m not looking for a PR.
+- This version (1.0) appears to cover my personal use cases (except maybe adding search would be helpful). So I’m not lookin for feature requests.
+- If you have feature suggestions or issues regarding browsers not currently explicitly reported, feel free to fork and ask an AI to make your fork bend to your will.
 
 
 ## Developer topics
