@@ -96,7 +96,7 @@
                 INFOPLIST_FILE = Info.plist;
                 INFOPLIST_KEY_NSAppleEventsUsageDescription = "Linkler uses browser automation to read the active tab when you bookmark it and to open groups of bookmarks.";
                 INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Jim Ratliff";
-                MARKETING_VERSION = 0.1;
+                MARKETING_VERSION = 1.0;
                 CURRENT_PROJECT_VERSION = 1;
                 MACOSX_DEPLOYMENT_TARGET = 14.0;
                 PRODUCT_BUNDLE_IDENTIFIER = com.virtualperfection.linkler;
@@ -113,7 +113,7 @@
                 INFOPLIST_FILE = Info.plist;
                 INFOPLIST_KEY_NSAppleEventsUsageDescription = "Linkler uses browser automation to read the active tab when you bookmark it and to open groups of bookmarks.";
                 INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Jim Ratliff";
-                MARKETING_VERSION = 0.1;
+                MARKETING_VERSION = 1.0;
                 CURRENT_PROJECT_VERSION = 1;
                 MACOSX_DEPLOYMENT_TARGET = 14.0;
                 PRODUCT_BUNDLE_IDENTIFIER = com.virtualperfection.linkler;
