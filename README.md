@@ -42,7 +42,7 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 
 ## Features
 - Free and open source, made available under the [MIT License](https://opensource.org/license/mit).
-- Signed with an Apple Developer ID certificate and notarized by Apple.
+- The downloadable app is compiled exclusively for Apple silicon (M-series processor), signed with an Apple Developer ID certificate, and notarized by Apple.[^INTEL_UNKNOWN]
 - Linkler presents to the user three primary UI elements:
 	- a status menu (i.e., in the right-most side of the menu bar), labeled by an icon (viz., outline of a bookmark ribbon with a V-shaped notch at the bottom): <img src="docs/images/bookmark.png" width="16" alt="Linkler’s outline bookmark icon">.
 	- a bookmark-management window (the Manager) that can be displayed by choosing **Manage Bookmarks…** from the status menu.
@@ -57,6 +57,8 @@ Rather than create and store bookmarks specifically in a particular browser, cre
 	- Subscribing to one or more existing Linkler bookmark-collection files. (See “[Subscribe to an existing Linkler bookmark collection](#subscribe-to-an-existing-linkler-bookmark-collection)” below.)
 - All of Linkler’s bookmark collections, and the list of bookmark collections to which a user subscribes, are plain-text files with Markdown-format links—easy for a human to read and create, and syncable through cloud-syncing services such as Dropbox. (See “[Advanced: Linkler’s bookmark-management architecture](#advanced-linklers-bookmark-management-architecture)” below.)
 - Linkler uses native macOS interface components provided by AppKit and SwiftUI and targets macOS 14 and later. (However, I have tested it only in macOS 27 Golden Gate.) Linkler is macOS agent application, so it doesn’t clutter your Dock or show up when cycling through your running applications with `⌘⇥`.
+
+[^INTEL_UNKNOWN]: Building Linkler from source for Intel-based Macs may be possible, but has not been tested.
 
 [**Download Linkler for macOS**](https://github.com/jimratliff/linkler/releases/latest)
 
@@ -455,3 +457,25 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ```
 
 The resulting app is at `build/Build/Products/Debug/Linkler.app`.
+
+## Changelog
+
+## 1.0.1 — December 25, 2026
+
+- Fixed: v1.0 enabled Hardened Runtime during signing but failed to include the entitlement allowing Apple Events automation. (Preventing Linkler from retrieving titles/URLs of open browser tabs in Google Chrome, Helium, and Safari. This affected bookmarking operations with these browsers that rely on browser automation, including **Bookmark Current URL Here** and the **Quick Bookmark** keyboard shortcut.)
+
+## 1.0 — December 20, 2026
+
+Initial public release.
+
+### Features
+
+- Browser-independent bookmark management through a native macOS application
+- Menu-bar access to bookmarks and bookmark collections
+- Bookmarking of open browser tabs, including via a configurable global keyboard shortcut
+- Opening individual bookmarks or entire folders of bookmarks in a selected browser
+- Import and export of bookmarks using browser-compatible HTML files
+- Support for private and shared bookmark collections, with user-specific subscriptions
+- Support for synchronization across Macs through a cloud-synchronized configuration directory
+- Declaratively configurable bookmark collections and subscriptions
+- Support for, and only for, Google Chrome, Helium, Safari, and Waterfox
